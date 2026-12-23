@@ -11,18 +11,12 @@
     max-width: 1600px;
     margin-inline: auto;
   }
+
   .primary-button {
     border: 1.5px solid transparent;
     border-radius: 8px;
     background:
       linear-gradient(180deg, #009344, #33b46f) padding-box,
       linear-gradient(180deg, #54c086, #009344) border-box;
-  }
-  .hero-review-card {
-    background: rgb(255 255 255 / 10%);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgb(255 255 255 / 20%);
-    border-radius: 20px;
-    box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
   }
 }
