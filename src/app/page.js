@@ -1,6 +1,7 @@
 import Navbar from "@/components/layout/Navbar";
 import HeroSection from "@/components/homepage/HeroSection";
 import BrandIntroduction from "@/components/homepage/BrandIntroduction";
+import ClinicalProof from "@/components/homepage/ClinicalProof";
 
 export default function Home() {
   return (
@@ -8,6 +9,7 @@ export default function Home() {
       <Navbar />
       <HeroSection />
       <BrandIntroduction />
+      <ClinicalProof />
     </main>
   );
 }

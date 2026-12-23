@@ -18,3 +18,10 @@ export const libreBaskervilleRegular = Libre_Baskerville({
   style: "normal",
   display: "swap",
 });
+
+export const libreBaskervilleSemiBold = Libre_Baskerville({
+  subsets: ["latin"],
+  weight: "600",
+  style: "normal",
+  display: "swap",
+});
