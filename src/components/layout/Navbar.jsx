@@ -1,0 +1,56 @@
+import Image from "next/image";
+import Link from "next/link";
+
+const navLinks = [
+  { label: "Products", href: "/product-collections" },
+  { label: "Brand Story", href: "/brand-story" },
+  { label: "Contact Us", href: "/contact-us" },
+];
+
+export default function Navbar() {
+  return (
+    <header className="absolute inset-x-0 top-6 z-20">
+      <div className="site-container flex h-[92px] items-center justify-between rounded-[64px] bg-white/90 px-10">
+        <Link href="/" aria-label="Innsaei Home">
+          <Image
+            src="/logos/innsaei.svg"
+            alt="Innsaei"
+            width={154}
+            height={54}
+            className="h-[54px] w-[154.29px]"
+          />
+        </Link>
+
+        <nav
+          aria-label="Main navigation"
+          className="flex items-center gap-6 text-ink"
+        >
+          <ul className="flex w-[372px] items-center justify-between px-4">
+            {navLinks.map(({ label, href }) => (
+              <li key={href}>
+                <Link
+                  href={href}
+                  className="text-lg leading-7 font-medium transition-colors hover:text-primary"
+                >
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          <label className="flex h-9 w-[164px] items-center gap-2.5 border-b border-ink focus-within:border-primary">
+            <Image src="/icons/search.svg" alt="" width={20} height={20} />
+
+            <input
+              type="text"
+              inputMode="search"
+              aria-label="Search for product"
+              placeholder="Search for product"
+              className="min-w-0 flex-1 bg-transparent text-sm leading-5 font-normal tracking-[-0.02em] outline-none placeholder:text-gray-500"
+            />
+          </label>
+        </nav>
+      </div>
+    </header>
+  );
+}
