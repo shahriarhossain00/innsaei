@@ -1,4 +1,4 @@
-import { Inter, Libre_Baskerville, Figtree } from "next/font/google";
+import { Inter, Libre_Baskerville, Figtree, Poppins } from "next/font/google";
 
 export const inter = Inter({
   subsets: ["latin"],
@@ -19,6 +19,13 @@ export const libreBaskervilleRegular = Libre_Baskerville({
   display: "swap",
 });
 
+export const libreBaskervilleMedium = Libre_Baskerville({
+  subsets: ["latin"],
+  weight: "500",
+  style: "normal",
+  display: "swap",
+});
+
 export const libreBaskervilleSemiBold = Libre_Baskerville({
   subsets: ["latin"],
   weight: "600",
@@ -29,5 +36,11 @@ export const libreBaskervilleSemiBold = Libre_Baskerville({
 export const figtree = Figtree({
   subsets: ["latin"],
   weight: "600",
+  display: "swap",
+});
+
+export const poppins = Poppins({
+  subsets: ["latin"],
+  weight: "400",
   display: "swap",
 });
