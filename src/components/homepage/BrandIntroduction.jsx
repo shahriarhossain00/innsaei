@@ -17,11 +17,9 @@ const customers = [
   },
 ];
 
-// Left Brand Care Card
 function BrandCareCard() {
   return (
     <article className="@container relative row-span-2 overflow-hidden rounded-3xl bg-[#F3F2F7]">
-      {/* Background Image */}
       <Image
         src="/images/homepage/brand-care.png"
         alt="Two women showcasing Korean skincare"
@@ -30,9 +28,7 @@ function BrandCareCard() {
         className="object-contain object-right"
       />
 
-      {/* White Content Card */}
       <div className="absolute inset-y-[3.571%] left-[3.571%] flex w-[55.485%] flex-col items-center justify-between rounded-2xl bg-white pt-[6.122cqw] pb-[3.571cqw] text-center shadow-[0_1px_2px_rgba(179,179,179,0.1)]">
-        {/* Heading */}
         <div className="flex w-full flex-col items-center gap-[2.041cqw]">
           <h3 className="bg-linear-to-b from-[#78D0A1] to-[#005527] bg-clip-text text-[5.612cqw] leading-[1.2] font-bold text-transparent">
             Korean care for
@@ -46,7 +42,6 @@ function BrandCareCard() {
           </p>
         </div>
 
-        {/* Skincare Bubbles */}
         <Image
           src="/images/homepage/skincare-bubbles.png"
           alt=""
@@ -56,7 +51,6 @@ function BrandCareCard() {
           className="h-auto w-[37.372cqw] -translate-x-[1.02cqw]"
         />
 
-        {/* Brand Logo and Description */}
         <div className="flex w-[90.8%] flex-col items-center gap-[0.765cqw]">
           <Image
             src="/logos/innsaei-dark.svg"
@@ -76,14 +70,12 @@ function BrandCareCard() {
   );
 }
 
-// Reusable Green and Blue Feature Card
 function BrandFeatureCard({
   title,
   subtitle,
   description,
   icon,
   image,
-  decoration,
   href,
   alignRight = false,
 }) {
@@ -93,40 +85,43 @@ function BrandFeatureCard({
         alignRight ? "bg-[#81CAE4]" : "bg-[#31A65B]"
       }`}
     >
-      {/* Blue Card Background */}
-      {alignRight && (
+      {alignRight ? (
         <>
           <div className="absolute inset-0 bg-[#429DB8]" />
 
           <div className="absolute inset-0 bg-[linear-gradient(120deg,#75BDD4_0%,#429DB8_42%,#429DB8_75%,#54ABC2_100%)]" />
 
-          <div className="absolute -top-[4.267%] left-[4.082%] size-[23.724cqw] rounded-full bg-[#FFD3D4] opacity-70 blur-[11.435cqw]" />
-
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_30%,rgba(255,255,255,0.14),transparent_45%)]" />
-        </>
-      )}
 
-      {/* Decorative Image */}
-      {decoration && (
-        <Image
-          src={decoration}
-          alt=""
-          width={alignRight ? 464 : 535}
-          height={alignRight ? 318 : 692}
-          sizes={
-            alignRight
-              ? "(min-width: 1920px) 232px, 13vw"
-              : "(min-width: 1920px) 535px, 28vw"
-          }
-          className={`pointer-events-none absolute h-auto mix-blend-luminosity ${
-            alignRight
-              ? "right-0 bottom-0 w-[29.592%] opacity-50"
-              : "-top-[35.467%] -left-[21.429%] w-[68.24%] rotate-180 opacity-[0.12]"
-          }`}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(circle 19cqw at 16% 21%, rgba(255,211,212,0.78), rgba(255,224,233,0.32) 48%, transparent 100%)",
+            }}
+          />
+
+          <Image
+            src="/images/homepage/every-skin-decoration.png"
+            alt=""
+            width={464}
+            height={318}
+            sizes="(min-width: 1920px) 232px, 13vw"
+            className="pointer-events-none absolute right-0 bottom-0 h-auto w-[29.592%] opacity-50 mix-blend-luminosity"
+          />
+        </>
+      ) : (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(circle at 0% 54%, transparent 12.7cqw, rgba(135,243,166,0.06) 13cqw 20cqw, rgba(135,243,166,0.12) 20.3cqw 33.5cqw, transparent 33.8cqw)",
+          }}
         />
       )}
 
-      {/* Product Image */}
       <Image
         src={image}
         alt=""
@@ -144,7 +139,6 @@ function BrandFeatureCard({
         }`}
       />
 
-      {/* Card Content */}
       <div
         className={`absolute top-[10.133%] flex flex-col gap-[3.061cqw] text-white ${
           alignRight
@@ -152,7 +146,6 @@ function BrandFeatureCard({
             : "left-[5.102%] w-[55.995%] items-start text-left"
         }`}
       >
-        {/* Card Icon */}
         <Image
           src={icon}
           alt=""
@@ -161,7 +154,6 @@ function BrandFeatureCard({
           className="size-[6.122cqw]"
         />
 
-        {/* Heading and Description */}
         <div className="flex w-full flex-col gap-[1.531cqw]">
           <h3>
             <span className="block text-[3.061cqw] leading-[1.3] font-semibold tracking-[-0.02em]">
@@ -182,7 +174,6 @@ function BrandFeatureCard({
           </p>
         </div>
 
-        {/* Explore Ingredients Button */}
         <Link
           href={href}
           className="group mt-[1.02cqw] inline-flex items-center gap-[1.531cqw] text-[2.551cqw] leading-[1.4] font-medium tracking-[-0.02em]"
@@ -204,13 +195,11 @@ function BrandFeatureCard({
   );
 }
 
-// Main Brand Introduction Section
 export default function BrandIntroduction() {
   return (
     <section className="bg-[#FBFFF6]">
       <div className="site-container @container">
         <div className="py-[5.5cqw]">
-          {/* Section Heading */}
           <div className="flex items-end justify-between gap-8">
             <h2 className="text-[#14153D]">
               <span className="block text-[3.75cqw] leading-[1.3] font-semibold tracking-[-0.02em]">
@@ -224,7 +213,6 @@ export default function BrandIntroduction() {
               </span>
             </h2>
 
-            {/* Customer Rating */}
             <div className="flex shrink-0 items-center gap-5">
               <div className="flex flex-col items-end gap-1">
                 <Image
@@ -240,7 +228,6 @@ export default function BrandIntroduction() {
                 </p>
               </div>
 
-              {/* Customer Images */}
               <div className="flex items-center gap-1">
                 {customers.map(({ image, rotation }) => (
                   <Image
@@ -256,12 +243,9 @@ export default function BrandIntroduction() {
             </div>
           </div>
 
-          {/* Brand Introduction Grid */}
           <div className="mt-[3cqw] grid aspect-[1600/784] grid-cols-2 grid-rows-2 gap-x-[2cqw] gap-y-[2.125cqw]">
-            {/* Left Card */}
             <BrandCareCard />
 
-            {/* Green Card */}
             <BrandFeatureCard
               title="100% Natural"
               subtitle={
@@ -277,18 +261,15 @@ export default function BrandIntroduction() {
               description="Discover everyday skincare made with premium Ingredients for soft, fresh, and naturally healthy-looking skin"
               icon="/icons/leaf.svg"
               image="/images/homepage/natural-ingredients.png"
-              decoration="/images/homepage/natural-decoration.png"
               href="/ingredients"
             />
 
-            {/* Blue Card */}
             <BrandFeatureCard
               title="Loved by Millions"
               subtitle="Made for Every Skin"
               description="Discover everyday skincare made with premium Ingredients for soft, fresh, and naturally healthy looking skin"
               icon="/icons/water-drop.svg"
               image="/images/homepage/every-skin-product.png"
-              decoration="/images/homepage/every-skin-decoration.png"
               href="/ingredients"
               alignRight
             />

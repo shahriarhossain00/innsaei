@@ -2,6 +2,7 @@ import Navbar from "@/components/layout/Navbar";
 import HeroSection from "@/components/homepage/HeroSection";
 import BrandIntroduction from "@/components/homepage/BrandIntroduction";
 import ClinicalProof from "@/components/homepage/ClinicalProof";
+import MostLovedProducts from "@/components/homepage/MostLovedProducts";
 
 export default function Home() {
   return (
@@ -10,6 +11,7 @@ export default function Home() {
       <HeroSection />
       <BrandIntroduction />
       <ClinicalProof />
+      <MostLovedProducts />
     </main>
   );
 }
