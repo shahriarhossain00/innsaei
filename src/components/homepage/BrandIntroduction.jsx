@@ -19,16 +19,19 @@ const customers = [
 
 function BrandCareCard() {
   return (
-    <article className="@container relative row-span-2 overflow-hidden rounded-3xl bg-[#F3F2F7]">
+    <article
+      data-no-animation
+      className="@container relative row-span-2 overflow-hidden rounded-3xl bg-[#F3F2F7]"
+    >
       <Image
         src="/images/homepage/brand-care.png"
         alt="Two women showcasing Korean skincare"
         fill
         sizes="(min-width: 1920px) 602px, 32vw"
-        className="object-contain object-right"
+        className="pointer-events-none object-contain object-right !scale-100"
       />
 
-      <div className="absolute inset-y-[3.571%] left-[3.571%] flex w-[55.485%] flex-col items-center justify-between rounded-2xl bg-white pt-[6.122cqw] pb-[3.571cqw] text-center shadow-[0_1px_2px_rgba(179,179,179,0.1)]">
+      <div className="group absolute inset-y-[3.571%] left-[3.571%] flex w-[55.485%] flex-col items-center justify-between overflow-hidden rounded-2xl bg-white pt-[6.122cqw] pb-[3.571cqw] text-center shadow-[0_1px_2px_rgba(179,179,179,0.1)] transition-[transform,box-shadow] duration-500 ease-out motion-safe:hover:-translate-y-1.5 hover:shadow-[0_16px_40px_rgba(0,0,0,0.14)]">
         <div className="flex w-full flex-col items-center gap-[2.041cqw]">
           <h3 className="bg-linear-to-b from-[#78D0A1] to-[#005527] bg-clip-text text-[5.612cqw] leading-[1.2] font-bold text-transparent">
             Korean care for
@@ -48,7 +51,7 @@ function BrandCareCard() {
           width={293}
           height={245}
           sizes="(min-width: 1920px) 293px, 16vw"
-          className="h-auto w-[37.372cqw] -translate-x-[1.02cqw]"
+          className="h-auto w-[37.372cqw] -translate-x-[1.02cqw] transition-transform duration-700 ease-out motion-safe:group-hover:scale-110"
         />
 
         <div className="flex w-[90.8%] flex-col items-center gap-[0.765cqw]">
@@ -81,7 +84,7 @@ function BrandFeatureCard({
 }) {
   return (
     <article
-      className={`@container relative isolate overflow-hidden rounded-3xl ${
+      className={`hover-card @container relative isolate cursor-default overflow-hidden rounded-3xl ${
         alignRight ? "bg-[#81CAE4]" : "bg-[#31A65B]"
       }`}
     >
@@ -132,7 +135,7 @@ function BrandFeatureCard({
             ? "(min-width: 1920px) 385px, 21vw"
             : "(min-width: 1920px) 375px, 20vw"
         }
-        className={`pointer-events-none absolute ${
+        className={`hover-image pointer-events-none absolute ${
           alignRight
             ? "top-0 left-0 h-auto w-[49%] object-contain"
             : "top-0 left-[53.699%] h-full w-auto object-cover [mask-image:linear-gradient(to_right,transparent_0%,black_32%)]"
@@ -176,7 +179,7 @@ function BrandFeatureCard({
 
         <Link
           href={href}
-          className="group mt-[1.02cqw] inline-flex items-center gap-[1.531cqw] text-[2.551cqw] leading-[1.4] font-medium tracking-[-0.02em]"
+          className="mt-[1.02cqw] inline-flex w-fit cursor-pointer items-center gap-[1.531cqw] text-[2.551cqw] leading-[1.4] font-medium tracking-[-0.02em]"
         >
           <span className="underline underline-offset-[0.2em]">
             Explore Ingredients
@@ -187,7 +190,7 @@ function BrandFeatureCard({
             alt=""
             width={24}
             height={24}
-            className="size-[3.061cqw] brightness-0 invert transition-transform duration-300 group-hover:translate-x-1"
+            className="size-[3.061cqw] brightness-0 invert"
           />
         </Link>
       </div>

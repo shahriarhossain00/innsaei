@@ -179,7 +179,7 @@ function TestimonialCard({ testimonial }) {
   const { name, designation, image, message } = testimonial;
 
   return (
-    <article className="flex min-h-[310px] w-[min(416px,85vw)] shrink-0 flex-col justify-between gap-[30px] rounded-[10px] border border-[#CFD4DB] bg-[#F0F1F3] p-[30px] text-[#12141D]">
+    <article className="testimonial-card flex min-h-[310px] w-[min(416px,85vw)] shrink-0 cursor-default flex-col justify-between gap-[30px] rounded-[10px] border border-[#CFD4DB] bg-[#F0F1F3] p-[30px] text-[#12141D]">
       <Image
         src="/icons/quote-blue.svg"
         alt=""
@@ -198,7 +198,7 @@ function TestimonialCard({ testimonial }) {
           alt=""
           width={70}
           height={70}
-          className="size-[70px] shrink-0 rounded-full object-cover shadow-[0_0_4px_rgba(0,0,0,0.1)]"
+          className="testimonial-avatar size-[70px] shrink-0 rounded-full object-cover shadow-[0_0_4px_rgba(0,0,0,0.1)]"
         />
 
         <div className="flex flex-col gap-0.5">
@@ -236,13 +236,13 @@ function TestimonialList() {
   }, []);
 
   return (
-    <div className="relative mx-auto w-full max-w-[1920px] overflow-hidden">
+    <div className="relative mx-auto -my-8 w-full max-w-[1920px]">
       <div
         ref={scrollRef}
         role="region"
         aria-label="Customer testimonials"
         tabIndex={0}
-        className="flex gap-6 overflow-x-auto px-5 [scrollbar-width:none] lg:px-[160px] [&::-webkit-scrollbar]:hidden"
+        className="flex gap-6 overflow-x-auto px-5 py-8 [scrollbar-width:none] lg:px-[160px] [&::-webkit-scrollbar]:hidden"
       >
         {testimonials.map((testimonial) => (
           <TestimonialCard key={testimonial.id} testimonial={testimonial} />

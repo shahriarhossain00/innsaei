@@ -101,23 +101,30 @@ function SocialLinks() {
 function FooterArtwork() {
   return (
     <div className="relative mx-auto aspect-[1920/664] w-full max-w-[1920px] overflow-hidden">
-      <Image
-        src="/logos/innsaei-green.svg"
-        alt="Innsaei"
-        width={1800}
-        height={475}
-        sizes="(min-width: 1920px) 1800px, 93.75vw"
-        className="absolute top-0 left-1/2 z-0 h-auto w-[93.75%] -translate-x-1/2"
-      />
+      <div data-reveal className="absolute inset-x-0 top-0 flex justify-center">
+        <Image
+          src="/logos/innsaei-green.svg"
+          alt="Innsaei"
+          width={1800}
+          height={475}
+          sizes="(min-width: 1920px) 1800px, 93.75vw"
+          className="h-auto w-[93.75%]"
+        />
+      </div>
 
-      <Image
-        src="/images/homepage/footer-people.png"
-        alt="People showcasing Innsaei skincare products"
-        width={2172}
-        height={724}
-        sizes="(min-width: 1920px) 1500px, 78.125vw"
-        className="absolute bottom-0 left-1/2 z-10 h-auto w-[78.125%] -translate-x-1/2"
-      />
+      <div
+        data-reveal
+        className="absolute inset-x-0 bottom-0 z-10 flex justify-center"
+      >
+        <Image
+          src="/images/homepage/footer-people.png"
+          alt="People showcasing Innsaei skincare products"
+          width={2172}
+          height={724}
+          sizes="(min-width: 1920px) 1500px, 78.125vw"
+          className="h-auto w-[78.125%]"
+        />
+      </div>
     </div>
   );
 }

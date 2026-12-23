@@ -1,7 +1,8 @@
 import { inter } from "./fonts";
 import "./globals.css";
 import Footer from "@/components/layout/Footer";
- 
+import ScrollReveal from "@/animation/ScrollReveal";
+
 export const metadata = {
   title: "Innsaei",
 };
@@ -13,7 +14,8 @@ export default function RootLayout({ children }) {
         className={`${inter.className} flex min-h-dvh flex-col antialiased`}
       >
         {children}
-        <Footer/>
+        <Footer />
+        <ScrollReveal />
       </body>
     </html>
   );
