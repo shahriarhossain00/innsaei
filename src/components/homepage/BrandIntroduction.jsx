@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { libreBaskerville } from "@/app/fonts";
+import BrandCareCard from "./BrandCareCard";
 
 const customers = [
   {
@@ -61,6 +62,14 @@ export default function BrandIntroduction() {
               ))}
             </div>
           </div>
+        </div>
+
+        <div className="mt-12 grid aspect-[1600/784] grid-cols-2 grid-rows-2 gap-x-8 gap-y-[34px]">
+          <BrandCareCard />
+
+          <div className="relative overflow-hidden rounded-3xl bg-[#32A45D]" />
+
+          <div className="relative overflow-hidden rounded-3xl bg-[#429DB8]" />
         </div>
       </div>
     </section>
