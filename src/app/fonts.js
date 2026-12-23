@@ -11,3 +11,10 @@ export const libreBaskerville = Libre_Baskerville({
   style: "italic",
   display: "swap",
 });
+
+export const libreBaskervilleRegular = Libre_Baskerville({
+  subsets: ["latin"],
+  weight: "400",
+  style: "normal",
+  display: "swap",
+});

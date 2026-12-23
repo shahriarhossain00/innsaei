@@ -7,8 +7,8 @@ export default function BrandCareCard() {
         src="/images/homepage/brand-care.png"
         alt="Two women showcasing Korean skincare"
         fill
-        sizes="(min-width: 1920px) 784px, 42vw"
-        className="object-cover object-center"
+        sizes="(min-width: 1920px) 602px, 32vw"
+        className="object-contain object-right"
       />
 
       <div className="absolute inset-y-[3.571%] left-[3.571%] flex w-[55.485%] flex-col items-center justify-between rounded-2xl bg-white pt-[6.122cqw] pb-[3.571cqw] text-center shadow-[0_1px_2px_rgba(179,179,179,0.1)]">
