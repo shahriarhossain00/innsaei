@@ -40,7 +40,8 @@ article:has(a[href]) {
   transition: box-shadow 450ms ease;
 }
 
-article.hover-card:has(a[href]) {
+article.hover-card:has(a[href]),
+article.product-card {
   transition:
     translate 550ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 550ms ease;
@@ -149,7 +150,8 @@ footer a img {
     box-shadow: 0 14px 36px rgba(0, 0, 0, 0.12);
   }
 
-  article.hover-card:has(a[href]):hover {
+  article.hover-card:has(a[href]):hover,
+  article.product-card:hover {
     box-shadow: 0 26px 54px rgba(0, 68, 32, 0.26);
   }
 
@@ -405,6 +407,36 @@ footer a img {
   article img,
   footer a[href] {
     transition: none;
+    animation: none;
+  }
+}
+
+.testimonial-marquee-track {
+  animation: testimonial-marquee 65s linear infinite;
+  will-change: transform;
+}
+
+.testimonial-marquee:hover .testimonial-marquee-track,
+.testimonial-marquee:focus-within .testimonial-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes testimonial-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .testimonial-marquee {
+    overflow-x: auto;
+  }
+
+  .testimonial-marquee-track {
     animation: none;
   }
 }

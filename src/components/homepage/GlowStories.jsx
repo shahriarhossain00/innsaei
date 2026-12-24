@@ -214,41 +214,35 @@ function TestimonialCard({ testimonial }) {
 }
 
 function TestimonialList() {
-  const scrollRef = useRef(null);
-
-  useEffect(() => {
-    const container = scrollRef.current;
-
-    if (!container) return;
-
-    function centerTestimonials() {
-      container.scrollLeft =
-        (container.scrollWidth - container.clientWidth) / 2;
-    }
-
-    centerTestimonials();
-
-    const observer = new ResizeObserver(centerTestimonials);
-
-    observer.observe(container);
-
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <div className="relative mx-auto -my-8 w-full max-w-[1920px]">
       <div
-        ref={scrollRef}
         role="region"
         aria-label="Customer testimonials"
         tabIndex={0}
-        className="flex gap-6 overflow-x-auto px-5 py-8 [scrollbar-width:none] lg:px-[160px] [&::-webkit-scrollbar]:hidden"
+        className="testimonial-marquee overflow-hidden px-5 py-8 lg:px-[160px]"
       >
-        {testimonials.map((testimonial) => (
-          <TestimonialCard key={testimonial.id} testimonial={testimonial} />
-        ))}
+        <div className="testimonial-marquee-track flex w-max">
+          {/* Original cards */}
+          <div className="flex shrink-0 gap-6 pr-6">
+            {testimonials.map((testimonial) => (
+              <TestimonialCard key={testimonial.id} testimonial={testimonial} />
+            ))}
+          </div>
+
+          {/* Duplicate cards for seamless looping */}
+          <div aria-hidden="true" className="flex shrink-0 gap-6 pr-6">
+            {testimonials.map((testimonial) => (
+              <TestimonialCard
+                key={`duplicate-${testimonial.id}`}
+                testimonial={testimonial}
+              />
+            ))}
+          </div>
+        </div>
       </div>
 
+      {/* Left fade */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-y-0 left-0 z-10 w-[8.333%]"
@@ -258,6 +252,7 @@ function TestimonialList() {
         }}
       />
 
+      {/* Right fade */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-y-0 right-0 z-10 w-[8.333%]"

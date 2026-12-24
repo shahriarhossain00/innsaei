@@ -42,7 +42,10 @@ export default function ScrollReveal() {
           return false;
         }
 
-        if (element.parentElement?.closest(selector)) {
+        if (
+          element.parentElement?.closest(selector) &&
+          !element.hasAttribute("data-reveal-content")
+        ) {
           return false;
         }
 
@@ -75,7 +78,15 @@ export default function ScrollReveal() {
 
     function handleEntries(entries, observer) {
       const visibleEntries = entries
-        .filter((entry) => entry.isIntersecting)
+        .filter((entry) => {
+          if (!entry.isIntersecting) return false;
+
+          if (entry.target.matches(".product-card")) {
+            return entry.intersectionRatio >= 0.65;
+          }
+
+          return true;
+        })
         .sort((a, b) => {
           const difference =
             a.boundingClientRect.top - b.boundingClientRect.top;
@@ -107,10 +118,19 @@ export default function ScrollReveal() {
       rootMargin: "0px 0px -10% 0px",
     });
 
+    const productObserver = new IntersectionObserver(handleEntries, {
+      threshold: 0.65,
+    });
+
     const footerObserver = new IntersectionObserver(handleEntries);
 
-    const getObserver = (element) =>
-      element.closest("footer") ? footerObserver : mainObserver;
+    const getObserver = (element) => {
+      if (element.closest("footer")) return footerObserver;
+
+      if (element.matches(".product-card")) return productObserver;
+
+      return mainObserver;
+    };
 
     const positions = elements.map((element) => ({
       element,
@@ -182,8 +202,9 @@ export default function ScrollReveal() {
     function handleMotionChange(event) {
       if (!event.matches) return;
 
-      mainObserver.disconnect();
+      mainOmainObserver.disconnect();
       footerObserver.disconnect();
+      productObserver.disconnect();
 
       animations.forEach((animation) => {
         animation.cancel();

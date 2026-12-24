@@ -14,7 +14,7 @@ export default function RootLayout({ children }) {
         className={`${inter.className} flex min-h-dvh flex-col antialiased`}
       >
         {children}
-        <Footer />
+
         <ScrollReveal />
       </body>
     </html>

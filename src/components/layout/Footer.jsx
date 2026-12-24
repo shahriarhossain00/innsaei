@@ -98,6 +98,58 @@ function SocialLinks() {
   );
 }
 
+function ListingFooterColumns() {
+  return (
+    <div className="grid grid-cols-3 gap-8 lg:gap-12 xl:gap-16">
+      <div className="flex flex-col items-start gap-4">
+        <h3 className="font-serif text-2xl italic leading-[1.3]">Navigation</h3>
+
+        <ul className={`${poppins.className} flex flex-col gap-4 text-xl`}>
+          {footerLinks.map(({ label, href }) => (
+            <li key={label}>
+              <Link href={href} className="footer-link">
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="flex flex-col items-start gap-6">
+        <h3 className="font-serif text-2xl italic leading-[1.3]">Support</h3>
+
+        <ul className="flex flex-col gap-4 text-xl">
+          <li>
+            <Link href="/privacy-policy" className="footer-link">
+              Privacy Policy
+            </Link>
+          </li>
+
+          <li>
+            <Link href="/terms-and-conditions" className="footer-link">
+              Terms & Condition
+            </Link>
+          </li>
+        </ul>
+      </div>
+
+      <div className="flex flex-col items-start gap-6">
+        <h3 className="font-serif text-2xl italic leading-[1.3]">Contact</h3>
+
+        <div className="flex flex-col gap-4 text-lg">
+          <a href="mailto:info@innsaei.skin" className="footer-link">
+            info@innsaei.skin
+          </a>
+
+          <a href="tel:+8801959499234" className="footer-link">
+            +8801959499234
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function FooterArtwork() {
   return (
     <div className="relative mx-auto aspect-[1920/664] w-full max-w-[1920px] overflow-hidden">
@@ -129,32 +181,54 @@ function FooterArtwork() {
   );
 }
 
-export default function Footer() {
+export default function Footer({ variant = "home" }) {
+  const isListing = variant === "listing";
+
   return (
-    <footer className="overflow-hidden bg-[#F4F3EF] pt-12 text-[#1A1A1A] lg:pt-16">
+    <footer
+      className={`overflow-hidden bg-[#F4F3EF] text-[#1A1A1A] ${
+        isListing ? "pt-12" : "pt-12 lg:pt-16"
+      }`}
+    >
       <div className="site-container">
-        <div className="flex flex-col gap-10 lg:gap-12">
-          <div className="flex flex-col items-center justify-between gap-6 lg:flex-row lg:gap-5">
-            <p className="max-w-[545px] text-center text-base leading-7 font-normal tracking-[-0.02em] lg:text-left xl:text-xl">
-              Discover everyday skincare made with premium
-              <br className="hidden xl:block" />
-              Ingredients for soft, fresh, and naturally healthy-looking skin
-            </p>
+        {isListing ? (
+          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+            <div className="flex flex-col items-start gap-12">
+              <p className="max-w-[545px] text-left text-base leading-7 font-normal tracking-[-0.02em] xl:text-xl">
+                Discover everyday skincare made with premium
+                <br />
+                Ingredients for soft, fresh, and naturally healthy-looking skin
+              </p>
 
-            <FooterNavigation />
+              <SocialLinks />
+            </div>
+
+            <ListingFooterColumns />
           </div>
+        ) : (
+          <div className="flex flex-col gap-10 lg:gap-12">
+            <div className="flex flex-col items-center justify-between gap-6 lg:flex-row lg:gap-5">
+              <p className="max-w-[545px] text-center text-base leading-7 font-normal tracking-[-0.02em] lg:text-left xl:text-xl">
+                Discover everyday skincare made with premium
+                <br className="hidden xl:block" />
+                Ingredients for soft, fresh, and naturally healthy-looking skin
+              </p>
 
-          <div className="flex flex-col items-center justify-center gap-6">
-            <a
-              href="mailto:info@innsaei.skin"
-              className="footer-link text-lg leading-7 font-medium tracking-[-0.02em]"
-            >
-              info@innsaei.skin
-            </a>
+              <FooterNavigation />
+            </div>
 
-            <SocialLinks />
+            <div className="flex flex-col items-center justify-center gap-6">
+              <a
+                href="mailto:info@innsaei.skin"
+                className="footer-link text-lg leading-7 font-medium tracking-[-0.02em]"
+              >
+                info@innsaei.skin
+              </a>
+
+              <SocialLinks />
+            </div>
           </div>
-        </div>
+        )}
       </div>
 
       <div className="mt-12 lg:mt-[min(2.708vw,52px)]">
