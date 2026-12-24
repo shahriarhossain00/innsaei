@@ -58,7 +58,7 @@ function FooterNavigation() {
           <li key={label}>
             <Link
               href={href}
-              className="underline underline-offset-[3px] transition-colors duration-300 hover:text-[#009344]"
+              className="footer-link underline underline-offset-[3px]"
             >
               {label}
             </Link>
@@ -82,7 +82,7 @@ function SocialLinks() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={name}
-            className="block transition-opacity duration-300 hover:opacity-70"
+            className="social-link"
           >
             <Image
               src={icon}
@@ -147,7 +147,7 @@ export default function Footer() {
           <div className="flex flex-col items-center justify-center gap-6">
             <a
               href="mailto:info@innsaei.skin"
-              className="text-lg leading-7 font-medium tracking-[-0.02em] transition-colors duration-300 hover:text-[#009344]"
+              className="footer-link text-lg leading-7 font-medium tracking-[-0.02em]"
             >
               info@innsaei.skin
             </a>

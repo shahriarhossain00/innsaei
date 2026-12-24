@@ -50,41 +50,67 @@ export default function ScrollReveal() {
       },
     );
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visibleEntries = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => {
-            const difference =
-              a.boundingClientRect.top - b.boundingClientRect.top;
+    function playWhenReady(element, animation) {
+      const image = element.querySelector("img");
 
-            if (Math.abs(difference) < 40) {
-              return a.boundingClientRect.left - b.boundingClientRect.left;
-            }
+      const play = () => {
+        if (animations.get(element) === animation) animation.play();
+      };
 
-            return difference;
-          });
+      if (!image || image.complete) {
+        play();
+        return;
+      }
 
-        visibleEntries.forEach((entry, index) => {
-          const element = entry.target;
-          const animation = animations.get(element);
+      const timer = setTimeout(play, 3000);
 
-          if (!animation) return;
+      const handleReady = () => {
+        clearTimeout(timer);
+        play();
+      };
 
-          observer.unobserve(element);
+      image.addEventListener("load", handleReady, { once: true });
+      image.addEventListener("error", handleReady, { once: true });
+    }
 
-          animation.effect.updateTiming({
-            delay: Math.min(index * 150, 600),
-          });
+    function handleEntries(entries, observer) {
+      const visibleEntries = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => {
+          const difference =
+            a.boundingClientRect.top - b.boundingClientRect.top;
 
-          animation.play();
+          if (Math.abs(difference) < 40) {
+            return a.boundingClientRect.left - b.boundingClientRect.left;
+          }
+
+          return difference;
         });
-      },
-      {
-        threshold: 0,
-        rootMargin: "0px 0px 40px 0px",
-      },
-    );
+
+      visibleEntries.forEach((entry, index) => {
+        const element = entry.target;
+        const animation = animations.get(element);
+
+        if (!animation) return;
+
+        observer.unobserve(element);
+
+        animation.effect.updateTiming({
+          delay: Math.min(index * 180, 720),
+        });
+
+        playWhenReady(element, animation);
+      });
+    }
+
+    const mainObserver = new IntersectionObserver(handleEntries, {
+      rootMargin: "0px 0px -10% 0px",
+    });
+
+    const footerObserver = new IntersectionObserver(handleEntries);
+
+    const getObserver = (element) =>
+      element.closest("footer") ? footerObserver : mainObserver;
 
     const positions = elements.map((element) => ({
       element,
@@ -102,22 +128,22 @@ export default function ScrollReveal() {
       const isFooterArtwork = element.matches("footer [data-reveal]");
 
       const duration = isFooterArtwork
-        ? 1600
+        ? 2200
         : isVideo
-          ? 1500
+          ? 1900
           : isCard
-            ? 1300
+            ? 1800
             : isHeading
-              ? 1200
-              : 1000;
+              ? 1600
+              : 1500;
 
-      const distance = isFooterArtwork ? 80 : isCard ? 45 : 30;
+      const distance = isFooterArtwork ? "35%" : isCard ? "60px" : "40px";
 
       const animation = element.animate(
         [
           {
             opacity: 0,
-            transform: `translate3d(0, ${distance}px, 0)`,
+            transform: `translate3d(0, ${distance}, 0)`,
           },
           {
             opacity: 1,
@@ -126,7 +152,7 @@ export default function ScrollReveal() {
         ],
         {
           duration,
-          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+          easing: "cubic-bezier(0.25, 0.7, 0.3, 1)",
           fill: "backwards",
         },
       );
@@ -140,13 +166,13 @@ export default function ScrollReveal() {
         animations.delete(element);
       };
 
-      observer.observe(element);
+      getObserver(element).observe(element);
     });
 
     function handleFocus(event) {
       animations.forEach((animation, element) => {
         if (element.contains(event.target)) {
-          observer.unobserve(element);
+          getObserver(element).unobserve(element);
           animation.cancel();
           animations.delete(element);
         }
@@ -156,7 +182,8 @@ export default function ScrollReveal() {
     function handleMotionChange(event) {
       if (!event.matches) return;
 
-      observer.disconnect();
+      mainObserver.disconnect();
+      footerObserver.disconnect();
 
       animations.forEach((animation) => {
         animation.cancel();
@@ -170,7 +197,8 @@ export default function ScrollReveal() {
     reducedMotion.addEventListener("change", handleMotionChange);
 
     return () => {
-      observer.disconnect();
+      mainObserver.disconnect();
+      footerObserver.disconnect();
 
       animations.forEach((animation) => {
         animation.cancel();

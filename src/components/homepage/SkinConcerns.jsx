@@ -42,21 +42,23 @@ function SkinConcernCard({ concern }) {
   const { title, image, imageClass = "", description, href } = concern;
 
   return (
-    <article>
+    <article className="concern-card">
       <Link href={href} className="group flex flex-col gap-6 rounded-2xl">
-        <div className="relative aspect-[376/618.5] w-full overflow-hidden rounded-2xl transition-shadow duration-300 group-hover:shadow-[0_103px_41px_rgba(143,143,143,0.01),0_58px_35px_rgba(143,143,143,0.05),0_26px_26px_rgba(143,143,143,0.09),0_6px_14px_rgba(143,143,143,0.1)]">
-          <Image
-            src={image}
-            alt=""
-            fill
-            sizes="(min-width: 1920px) 376px, (min-width: 1024px) 21vw, (min-width: 640px) 45vw, 90vw"
-            className={`object-cover ${imageClass}`}
-          />
+        <div className="concern-image relative aspect-[376/618.5] w-full overflow-hidden rounded-2xl transition-shadow duration-300 hover:shadow-[0_103px_41px_rgba(143,143,143,0.01),0_58px_35px_rgba(143,143,143,0.05),0_26px_26px_rgba(143,143,143,0.09),0_6px_14px_rgba(143,143,143,0.1)]">
+          <div className="concern-zoom absolute inset-0">
+            <Image
+              src={image}
+              alt=""
+              fill
+              sizes="(min-width: 1920px) 376px, (min-width: 1024px) 21vw, (min-width: 640px) 45vw, 90vw"
+              className={`object-cover ${imageClass}`}
+            />
+          </div>
         </div>
 
         <div className="flex flex-col gap-3">
           <h3
-            className={`${libreBaskervilleMedium.className} text-xl leading-[1.3] font-medium tracking-[-0.02em] text-[#2A313A] underline-offset-[3px] transition-colors duration-300 group-hover:text-[#009344] group-hover:underline group-focus-visible:text-[#009344] group-focus-visible:underline xl:text-2xl`}
+            className={`${libreBaskervilleMedium.className} text-xl leading-[1.3] font-medium tracking-[-0.02em] text-[#2A313A] underline-offset-[3px] group-focus-visible:text-[#009344] group-focus-visible:underline xl:text-2xl`}
           >
             {title}
           </h3>

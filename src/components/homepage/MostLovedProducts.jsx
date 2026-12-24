@@ -81,7 +81,7 @@ export default function MostLovedProducts() {
 
               <Link
                 href="/product-collections"
-                className="group inline-flex items-center gap-3 text-base leading-7 font-medium tracking-[-0.02em] text-[#004420] xl:text-xl"
+                className="text-link inline-flex items-center gap-3 text-base leading-7 font-medium tracking-[-0.02em] text-[#004420] xl:text-xl"
               >
                 <span className="underline underline-offset-[0.2em]">
                   Explore Products
@@ -92,7 +92,7 @@ export default function MostLovedProducts() {
                   alt=""
                   width={24}
                   height={24}
-                  className="size-6 transition-transform duration-300 group-hover:translate-x-1"
+                  className="size-6"
                 />
               </Link>
             </div>

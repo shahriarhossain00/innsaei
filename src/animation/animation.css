@@ -36,9 +36,67 @@ button:enabled {
     filter 300ms ease;
 }
 
-.hover-card,
 article:has(a[href]) {
   transition: box-shadow 450ms ease;
+}
+
+article.hover-card:has(a[href]) {
+  transition:
+    translate 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 550ms ease;
+}
+
+.hover-icon {
+  transition:
+    scale 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    rotate 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.concern-zoom {
+  transition: scale 800ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-logo {
+  display: inline-block;
+}
+
+.nav-link,
+.footer-link {
+  position: relative;
+  display: inline-block;
+}
+
+.nav-link::after {
+  position: absolute;
+  right: 0;
+  bottom: -4px;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #009344, #54c086);
+  content: "";
+  scale: 0 1;
+  transform-origin: left;
+  transition: scale 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.primary-button {
+  position: relative;
+  overflow: hidden;
+}
+
+.primary-button::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 70%
+  );
+  content: "";
+  pointer-events: none;
+  translate: -110% 0;
 }
 
 .hover-image,
@@ -83,9 +141,20 @@ footer a img {
     filter: brightness(1.06);
   }
 
-  .hover-card:hover,
-  article:has(a[href]):hover {
+  .primary-button:hover {
+    box-shadow: 0 16px 34px rgba(0, 147, 68, 0.42);
+  }
+
+  article:not(.concern-card):has(a[href]):hover {
     box-shadow: 0 14px 36px rgba(0, 0, 0, 0.12);
+  }
+
+  article.hover-card:has(a[href]):hover {
+    box-shadow: 0 26px 54px rgba(0, 68, 32, 0.26);
+  }
+
+  .text-link:hover {
+    color: #009344;
   }
 
   nav a[href]:hover,
@@ -93,15 +162,11 @@ footer a img {
     color: #009344;
   }
 
-  main a[href]:not(.primary-button):not(:has(h3)):hover {
+  main a[href]:not(.primary-button):not(.text-link):not(:has(h3)):hover {
     opacity: 0.8;
   }
 
-  footer a[href]:has(img):hover {
-    opacity: 0.8;
-  }
-
-  article a[href]:hover h3 {
+  article:not(.concern-card) a[href]:hover h3 {
     text-decoration: underline;
     text-underline-offset: 4px;
   }
@@ -126,22 +191,64 @@ footer a img {
     transform: translateY(0) scale(0.98);
   }
 
-  .hover-card:hover .hover-image {
-    scale: 1.045;
+  .primary-button:hover {
+    transform: translateY(-5px) scale(1.03);
   }
 
-  article:hover
+  .primary-button:hover::after {
+    translate: 110% 0;
+    transition: translate 800ms ease;
+  }
+
+  .text-link:hover {
+    transform: translateY(-3px);
+  }
+
+  .nav-logo:hover {
+    transform: scale(1.06);
+  }
+
+  .nav-link:hover {
+    transform: translateY(-2px);
+  }
+
+  .nav-link:hover::after {
+    scale: 1 1;
+  }
+
+  .footer-link:hover {
+    transform: translateY(-4px);
+  }
+
+  article.hover-card:hover {
+    translate: 0 -8px;
+  }
+
+  .hover-card:hover .hover-image {
+    scale: 1.08;
+  }
+
+  .hover-card:hover .hover-icon {
+    scale: 1.15;
+    rotate: -8deg;
+  }
+
+  .concern-image:hover .concern-zoom {
+    scale: 1.08;
+  }
+
+  article:not(.concern-card):hover
     > a
     img.object-cover:not([class*="group-hover:scale"]):not([class*="scale-"]) {
     scale: 1.05;
   }
 
   a[href]:hover img[src*="arrow-right"] {
-    translate: 6px 0;
+    translate: 8px 0;
   }
 
   footer a[href]:has(img):hover {
-    transform: translateY(-5px) scale(1.1);
+    transform: translateY(-6px) scale(1.18);
   }
 
   .testimonial-card:hover {
@@ -165,15 +272,80 @@ footer a img {
   }
 }
 
-@keyframes heroFadeRight {
+@keyframes headerFadeDown {
   from {
     opacity: 0;
-    transform: translate3d(55px, 0, 0);
+    transform: translate3d(0, -40px, 0);
   }
 
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroReviewFeed {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, calc(var(--review-step) * 3 + 60px), 0);
+  }
+
+  8%,
+  25% {
+    opacity: 1;
+    transform: translate3d(0, calc(var(--review-step) * 3), 0);
+  }
+
+  33%,
+  50% {
+    transform: translate3d(0, calc(var(--review-step) * 2), 0);
+  }
+
+  58%,
+  75% {
+    transform: translate3d(0, var(--review-step), 0);
+  }
+
+  83%,
+  94% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -40px, 0);
+  }
+}
+
+.hero-reviews {
+  --review-time: 1.8s;
+  --review-step: 84px;
+  height: calc(var(--review-step) * 4 - 16px);
+}
+
+.hero-reviews > li:nth-child(2) {
+  transform: translateY(var(--review-step));
+}
+
+.hero-reviews > li:nth-child(3) {
+  transform: translateY(calc(var(--review-step) * 2));
+}
+
+.hero-reviews > li:nth-child(4) {
+  transform: translateY(calc(var(--review-step) * 3));
+}
+
+@media (min-width: 768px) {
+  .hero-reviews {
+    --review-step: 92px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .hero-reviews {
+    --review-step: 102px;
+    height: calc(var(--review-step) * 4 - 26px);
   }
 }
 
@@ -190,24 +362,30 @@ footer a img {
     animation: heroFadeUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) 700ms backwards;
   }
 
+  .site-header {
+    animation: headerFadeDown 1.2s cubic-bezier(0.22, 1, 0.36, 1) 100ms
+      backwards;
+  }
+
   .hero-reviews > li {
-    animation: heroFadeRight 1.3s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation: heroReviewFeed calc(var(--review-time) * 4)
+      cubic-bezier(0.22, 1, 0.36, 1) infinite backwards;
   }
 
   .hero-reviews > li:nth-child(1) {
-    animation-delay: 500ms;
+    animation-delay: 0.8s;
   }
 
   .hero-reviews > li:nth-child(2) {
-    animation-delay: 700ms;
+    animation-delay: calc(0.8s + var(--review-time));
   }
 
   .hero-reviews > li:nth-child(3) {
-    animation-delay: 900ms;
+    animation-delay: calc(0.8s + var(--review-time) * 2);
   }
 
   .hero-reviews > li:nth-child(4) {
-    animation-delay: 1100ms;
+    animation-delay: calc(0.8s + var(--review-time) * 3);
   }
 }
 
@@ -218,6 +396,9 @@ footer a img {
   .hover-button,
   .hover-card,
   .hover-image,
+  .hover-icon,
+  .concern-zoom,
+  .nav-link::after,
   .testimonial-card,
   .testimonial-avatar,
   article,

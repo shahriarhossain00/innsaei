@@ -154,7 +154,7 @@ function BrandFeatureCard({
           alt=""
           width={48}
           height={48}
-          className="size-[6.122cqw]"
+          className="hover-icon size-[6.122cqw]"
         />
 
         <div className="flex w-full flex-col gap-[1.531cqw]">

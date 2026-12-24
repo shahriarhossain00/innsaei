@@ -9,9 +9,9 @@ const navLinks = [
 
 export default function Navbar() {
   return (
-    <header className="absolute inset-x-0 top-6 z-20">
+    <header className="site-header absolute inset-x-0 top-6 z-20">
       <div className="site-container flex h-[92px] items-center justify-between rounded-[64px] bg-white/90 px-10">
-        <Link href="/" aria-label="Innsaei Home">
+        <Link href="/" aria-label="Innsaei Home" className="nav-logo">
           <Image
             src="/logos/innsaei.svg"
             alt="Innsaei"
@@ -30,7 +30,7 @@ export default function Navbar() {
               <li key={href}>
                 <Link
                   href={href}
-                  className="text-lg leading-7 font-medium transition-colors hover:text-primary"
+                  className="nav-link text-lg leading-7 font-medium"
                 >
                   {label}
                 </Link>
