@@ -440,3 +440,383 @@ footer a img {
     animation: none;
   }
 }
+
+.product-gallery-window {
+  height: 16.5cqw;
+  clip-path: inset(0 -1.5cqw);
+}
+
+.product-gallery-track {
+  width: 100%;
+}
+
+.product-thumbnail:nth-child(2) {
+  border-color: #00c76a;
+}
+
+@keyframes productGallerySlide {
+  0%,
+  75% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(0, -25%, 0);
+  }
+}
+
+@keyframes productBorderOut {
+  0%,
+  75% {
+    border-color: #00c76a;
+  }
+
+  100% {
+    border-color: #ffffff;
+  }
+}
+
+@keyframes productBorderIn {
+  0%,
+  75% {
+    border-color: #ffffff;
+  }
+
+  100% {
+    border-color: #00c76a;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .product-gallery-track {
+    animation: productGallerySlide 3.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+
+  .product-thumbnail:nth-child(2) {
+    animation: productBorderOut 3.5s ease infinite;
+  }
+
+  .product-thumbnail:nth-child(3) {
+    animation: productBorderIn 3.5s ease infinite;
+  }
+
+  .product-gallery-window:hover .product-gallery-track,
+  .product-gallery-window:hover .product-thumbnail {
+    animation-play-state: paused;
+  }
+}
+
+.product-glass {
+  background-color: rgba(255, 255, 255, 0.1);
+  background-clip: padding-box;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+
+  -webkit-backdrop-filter: blur(20px) saturate(130%);
+  backdrop-filter: blur(20px) saturate(130%);
+
+  box-shadow:
+    inset 0 -3px 4px rgba(255, 255, 255, 0.15),
+    inset 0 3px 4px rgba(255, 255, 255, 0.15),
+    -27px 66px 29px rgba(145, 145, 145, 0.01),
+    -15px 37px 24px rgba(145, 145, 145, 0.03),
+    -7px 17px 18px rgba(145, 145, 145, 0.04),
+    -2px 4px 10px rgba(145, 145, 145, 0.05);
+}
+
+.product-preview {
+  transform-origin: center;
+}
+
+.product-preview-arrow {
+  background-color: #ffffff;
+  color: #38b47a;
+}
+
+.store-arrow {
+  background:
+    linear-gradient(172deg, #01843e, #00ad51) padding-box,
+    linear-gradient(121.04deg, rgba(1, 207, 97, 0.09), rgba(0, 163, 75, 0.57))
+      border-box;
+  border: 1.5px solid transparent;
+}
+
+.store-panel {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform-origin: bottom right;
+}
+
+.product-stores.is-open .store-panel {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.product-stores.is-open .store-trigger {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.product-stores .store-trigger:enabled:hover,
+.product-stores .store-panel-footer:enabled:hover {
+  transform: none;
+  translate: none;
+  filter: none;
+}
+
+.product-stores .store-panel-footer:enabled:hover {
+  box-shadow: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .product-preview:hover .product-preview-arrow {
+    background-color: #009e49;
+    color: #ffffff;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .product-preview {
+    transition:
+      scale 550ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 550ms ease;
+  }
+
+  .product-preview-arrow {
+    transition:
+      background-color 350ms ease,
+      color 350ms ease,
+      scale 450ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .product-stores .store-trigger {
+    transition:
+      opacity 250ms ease 180ms,
+      scale 400ms cubic-bezier(0.22, 1, 0.36, 1) 180ms;
+  }
+
+  .product-stores.is-open .store-trigger {
+    scale: 0.92;
+    transition-delay: 0ms;
+  }
+
+  .store-panel {
+    transform: translateY(12px) scale(0.88);
+    transition:
+      opacity 250ms ease,
+      transform 400ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 400ms;
+  }
+
+  .product-stores.is-open .store-panel {
+    transform: translateY(0) scale(1);
+    transition:
+      opacity 350ms ease 180ms,
+      transform 550ms cubic-bezier(0.22, 1, 0.36, 1) 180ms,
+      visibility 0s linear 180ms;
+  }
+
+  .store-arrow {
+    transition:
+      scale 350ms cubic-bezier(0.22, 1, 0.36, 1),
+      filter 350ms ease;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .product-preview:hover {
+    scale: 1.06;
+    box-shadow:
+      inset 0 -3px 4px rgba(255, 255, 255, 0.15),
+      inset 0 3px 4px rgba(255, 255, 255, 0.15),
+      0 18px 45px rgba(0, 0, 0, 0.12);
+  }
+
+  .product-preview:hover .product-preview-arrow {
+    scale: 1.08;
+  }
+
+  .store-trigger:hover .store-arrow,
+  .store-link[href]:hover .store-arrow {
+    scale: 1.12;
+    filter: brightness(1.08);
+  }
+}
+
+.product-stores .store-trigger {
+  background-color: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
+}
+
+.product-stores .store-panel {
+  background-color: rgba(0, 30, 48, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+
+  -webkit-backdrop-filter: blur(20px) saturate(130%);
+  backdrop-filter: blur(20px) saturate(130%);
+
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.15),
+    inset 0 -2px 4px rgba(255, 255, 255, 0.1),
+    0 16px 40px rgba(0, 0, 0, 0.08);
+}
+
+.product-stores .store-panel-footer {
+  background-color: rgba(255, 255, 255, 0.18);
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+
+  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.12);
+}
+
+.product-share-icon {
+  background-color: currentColor;
+  mask: url("/icons/share-arrow.svg") center / contain no-repeat;
+  -webkit-mask: url("/icons/share-arrow.svg") center / contain no-repeat;
+}
+
+.product-share-dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.35);
+}
+
+.product-share-dialog .share-option:enabled:hover {
+  transform: none;
+  box-shadow: none;
+  filter: none;
+}
+
+.product-share-dialog .share-close:enabled:hover {
+  background-color: #e2e8f0;
+  transform: none;
+  box-shadow: none;
+  filter: none;
+}
+
+.store-link[href],
+.store-link[href] .store-arrow,
+.store-trigger,
+.store-panel-footer {
+  cursor: pointer;
+}
+
+@keyframes sharePopupOpen {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes shareBackdropOpen {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .product-share-dialog[open] {
+    animation: sharePopupOpen 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .product-share-dialog[open]::backdrop {
+    animation: shareBackdropOpen 300ms ease;
+  }
+
+  .share-option img {
+    transition: scale 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .share-option:hover img {
+    scale: 1.12;
+  }
+
+  .store-link[href] .store-arrow {
+    transition:
+      scale 350ms cubic-bezier(0.22, 1, 0.36, 1),
+      filter 350ms ease;
+  }
+
+  .store-link[href]:hover .store-arrow {
+    scale: 1.15;
+    filter: brightness(1.1);
+  }
+}
+
+.product-preview-card {
+  transform-origin: center;
+}
+
+.product-preview-card .product-share-trigger,
+.product-preview-card .product-share-trigger:enabled:hover,
+.product-preview-card .product-share-trigger:enabled:active {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  transform: none;
+  translate: none;
+  scale: 1;
+  filter: none;
+  cursor: pointer;
+}
+
+.product-share-circle {
+  background-color: #ffffff;
+  color: #38b47a;
+}
+
+.product-preview-card .product-share-trigger:focus-visible {
+  outline: 2px solid #009344;
+  outline-offset: 5px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .product-preview-card:hover .product-share-circle {
+    background-color: #009e49;
+    color: #ffffff;
+    box-shadow: 0 6px 18px rgba(0, 158, 73, 0.22);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .product-preview-card {
+    transition:
+      scale 550ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 550ms ease;
+  }
+
+  .product-share-circle {
+    transition:
+      background-color 350ms ease,
+      color 350ms ease,
+      scale 450ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 350ms ease;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .product-preview-card:hover:not(:has(dialog[open])) {
+    scale: 1.04;
+    box-shadow:
+      inset 0 -3px 4px rgba(255, 255, 255, 0.15),
+      inset 0 3px 4px rgba(255, 255, 255, 0.15),
+      0 14px 36px rgba(0, 0, 0, 0.12);
+  }
+
+  .product-preview-card:hover .product-share-circle {
+    scale: 1.06;
+  }
+}
