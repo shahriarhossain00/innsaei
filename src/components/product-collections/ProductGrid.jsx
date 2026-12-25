@@ -1,53 +1,44 @@
 import ProductCard from "./ProductCard";
 
 const products = [
-  {
-    id: 1,
-    image: "Product1.png",
-    badge: "New Arrival",
-    price: 195,
-  },
+  { id: 1, image: "homepage/sunscreen.png", badge: "New Arrival", price: 195 },
   {
     id: 2,
-    image: "Product2.png",
+    image: "homepage/acne-cleanser.png",
     badge: "New Arrival",
     price: 812,
   },
   {
     id: 3,
-    image: "Product3.png",
+    image: "homepage/micellar-water.png",
     badge: "Bestseller",
     price: 571,
   },
-  {
-    id: 4,
-    image: "Product4.png",
-    badge: "New Arrival",
-    price: 694,
-  },
+  { id: 4, image: "homepage/body-oil.png", badge: "New Arrival", price: 694 },
   {
     id: 5,
-    image: "Product5.png",
+    image: "product-collections/low-ph-cleanser.png",
     badge: "Bestseller",
     price: 297,
   },
   {
     id: 6,
-    image: "Product6.png",
+    image: "product-collections/niacinamide-serum.png",
     badge: "New Arrival",
     price: 387,
   },
   {
     id: 7,
-    image: "Product7.png",
+    image: "product-collections/salicylic-serum.png",
     badge: "Bestseller",
     price: 220,
   },
+  { id: 8, image: "homepage/sunscreen.png", badge: "New Arrival", price: 517 },
   {
-    id: 8,
-    image: "Product1.png",
+    id: 9,
+    image: "homepage/acne-cleanser.png",
     badge: "New Arrival",
-    price: 517,
+    price: 812,
   },
 ];
 
@@ -62,18 +53,17 @@ function ProductLoader() {
   return (
     <div
       role="status"
-      className="flex flex-col items-center justify-center gap-2 pt-16 pb-20"
+      className="flex flex-col items-center justify-center gap-2 pt-8 pb-10 xl:pt-16 xl:pb-20"
     >
       <div
         aria-hidden="true"
-        className="relative size-14 motion-safe:animate-spin"
+        className="relative size-8 motion-safe:animate-spin xl:size-14"
       >
         {Array.from({ length: 10 }, (_, index) => (
           <span
             key={index}
-            className="absolute top-0 left-1/2 size-3 -translate-x-1/2 rounded-full bg-[#432818]"
+            className="absolute top-0 left-1/2 size-1.5 -translate-x-1/2 origin-[50%_16px] rounded-full bg-[#432818] xl:size-3 xl:origin-[50%_28px]"
             style={{
-              transformOrigin: "50% 28px",
               transform: `rotate(${index * 36}deg)`,
               opacity: 1 - index * 0.095,
             }}
@@ -81,7 +71,7 @@ function ProductLoader() {
         ))}
       </div>
 
-      <span className="text-xl leading-7 font-medium tracking-[-0.02em] text-[#432818]">
+      <span className="text-sm leading-5 font-medium xl:text-xl xl:leading-7 tracking-[-0.02em] text-[#432818]">
         Loading...
       </span>
     </div>
@@ -90,15 +80,15 @@ function ProductLoader() {
 
 export default function ProductGrid({ isLoading = false }) {
   return (
-    <section className="site-container pt-8">
-      <div className="grid grid-cols-4 gap-x-8 gap-y-12">
+    <section className="site-container pt-3 md:pt-5 xl:pt-8">
+      <div className="grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-3 md:gap-x-6 md:gap-y-8 xl:grid-cols-4 xl:gap-x-8 xl:gap-y-12 md:max-xl:[&>:last-child]:flex [&>:last-child]:hidden">
         {products.map((product) => (
           <ProductCard
             key={product.id}
             product={{
               ...productDetails,
               ...product,
-              image: `/images/product-collections/${product.image}`,
+              image: `/images/${product.image}`,
               price: product.price.toFixed(2),
             }}
           />

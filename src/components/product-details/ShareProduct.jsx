@@ -84,12 +84,12 @@ export default function ShareProduct() {
         aria-label="Share this product"
         aria-haspopup="dialog"
         onClick={openDialog}
-        className="product-share-trigger absolute inset-0 z-10 cursor-pointer rounded-[1.25cqw]"
+        className="absolute inset-0 z-10 rounded-xl xl:rounded-[1.25cqw]"
       >
-        <span className="product-share-circle absolute top-[-1.125cqw] right-[-1cqw] flex size-[3cqw] items-center justify-center rounded-full">
+        <span className="product-share-circle absolute -top-3.5 -right-3 flex size-[30px] items-center justify-center rounded-full bg-white text-[#38B47A] xl:top-[-1.125cqw] xl:right-[-1cqw] xl:size-[3cqw]">
           <span
             aria-hidden="true"
-            className="product-share-icon size-[1.625cqw]"
+            className="product-share-icon size-4 xl:size-[1.625cqw]"
           />
         </span>
       </button>
@@ -102,7 +102,7 @@ export default function ShareProduct() {
             closeDialog();
           }
         }}
-        className="product-share-dialog m-auto w-[568px] max-w-[95vw] rounded-xl border-0 bg-white p-0 text-[#14153D]"
+        className="m-auto w-[568px] max-w-[95vw] rounded-xl border-0 bg-white p-0 text-[#14153D]"
       >
         <div className="relative px-4 pt-5 pb-8">
           <h2
@@ -116,7 +116,7 @@ export default function ShareProduct() {
             type="button"
             aria-label="Close share popup"
             onClick={closeDialog}
-            className="share-close absolute top-3 right-4 flex size-8 cursor-pointer items-center justify-center rounded-md bg-[#F0F1F3] text-[#475263]"
+            className="absolute top-3 right-4 flex size-8 items-center justify-center rounded-md bg-[#F0F1F3] hover:bg-[#E2E8F0] text-[#475263]"
           >
             <svg
               width="18"
@@ -134,13 +134,13 @@ export default function ShareProduct() {
             </svg>
           </button>
 
-          <div className="mt-8 flex items-start justify-center gap-6">
+          <div className="mt-8 flex flex-wrap items-start justify-center gap-x-4 gap-y-5 sm:gap-x-6">
             {shareOptions.map(({ name, icon }) => (
               <button
                 key={name}
                 type="button"
                 onClick={() => handleShare(name)}
-                className="share-option flex w-14 shrink-0 cursor-pointer flex-col items-center gap-1"
+                className="share-option flex w-14 shrink-0 flex-col items-center gap-1"
               >
                 <Image
                   src={`/icons/${icon}`}

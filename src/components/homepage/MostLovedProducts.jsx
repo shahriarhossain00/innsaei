@@ -1,7 +1,6 @@
-import Image from "next/image";
-import Link from "next/link";
-import { libreBaskerville } from "@/app/fonts";
+import ExploreLink from "@/components/ui/ExploreLink";
 import ProductCard from "@/components/ui/ProductCard";
+import SectionHeading from "@/components/ui/SectionHeading";
 
 const products = [
   {
@@ -54,51 +53,29 @@ const products = [
   },
 ];
 
-export default function MostLovedProducts() {
+export default function MostLovedProducts({ className = "bg-white" }) {
   return (
-    <section className="bg-white">
+    <section className={className}>
       <div className="site-container @container">
-        <div className="flex flex-col gap-12 py-16 lg:gap-[3cqw] lg:py-[5.5cqw]">
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-            <h2 className="text-[#14153D]">
-              <span className="block text-3xl leading-[1.3] font-semibold tracking-[-0.02em] md:text-5xl lg:text-[3.75cqw]">
-                Most Loved Products
-              </span>
+        <div className="flex flex-col gap-5 py-8 md:gap-6 xl:gap-[3cqw] xl:py-[5.5cqw]">
+          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <SectionHeading
+              title="Most Loved Products"
+              accent="For Everyday Skin"
+            />
 
-              <span
-                className={`${libreBaskerville.className} block text-[36px] leading-[1.3] font-normal md:text-[54px] lg:text-[4.5cqw]`}
-              >
-                For Everyday Skin
-              </span>
-            </h2>
-
-            <div className="flex max-w-[444px] flex-col items-start gap-4 lg:items-end lg:text-right">
-              <p className="text-base leading-7 font-normal tracking-[-0.02em] text-[#2A313A] xl:text-xl">
+            <div className="flex max-w-[444px] flex-col items-start gap-3 md:items-end md:text-right xl:gap-4">
+              <p className="text-sm leading-[22px] font-normal tracking-[-0.02em] text-[#2A313A] xl:text-xl xl:leading-7">
                 Everyday skincare made with premium
                 <br />
                 Ingredients for soft, fresh, &amp; healthy-looking skin
               </p>
 
-              <Link
-                href="/product-collections"
-                className="text-link inline-flex items-center gap-3 text-base leading-7 font-medium tracking-[-0.02em] text-[#004420] xl:text-xl"
-              >
-                <span className="underline underline-offset-[0.2em]">
-                  Explore Products
-                </span>
-
-                <Image
-                  src="/icons/arrow-right-green.svg"
-                  alt=""
-                  width={24}
-                  height={24}
-                  className="size-6"
-                />
-              </Link>
+              <ExploreLink />
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-[2cqw]">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-3 md:gap-6 xl:grid-cols-4 xl:gap-[2cqw] md:max-xl:[&>:nth-child(3)]:hidden">
             {products.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}

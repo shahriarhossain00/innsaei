@@ -3,233 +3,153 @@
 import { useLayoutEffect } from "react";
 import { usePathname } from "next/navigation";
 
+const selector = [
+  "main :is(h1, h2, h3, p, article, figure, blockquote, button, a)",
+  "main section ul > li",
+  "main div:has(> video)",
+  "footer :is(p, nav, li, a)",
+  "[data-reveal]",
+].join(", ");
+
+const revealTypes = [
+  { match: "footer [data-reveal]", duration: 2200, distance: "35%" },
+  { match: "div:has(> video)", duration: 1900, distance: "40px" },
+  { match: "article, figure, li", duration: 1800, distance: "60px" },
+  { match: "h1, h2, h3", duration: 1600, distance: "40px" },
+  { match: "*", duration: 1500, distance: "40px" },
+];
+
+function shouldReveal(element) {
+  if (element.closest("header, dialog, [data-no-animation]")) return false;
+
+  if (element.getBoundingClientRect().top < window.innerHeight) return false;
+
+  return (
+    element.hasAttribute("data-reveal-content") ||
+    !element.parentElement?.closest(selector)
+  );
+}
+
+function createAnimation(element) {
+  const { duration, distance } = revealTypes.find(({ match }) =>
+    element.matches(match),
+  );
+
+  const animation = element.animate(
+    [
+      { opacity: 0, transform: `translateY(${distance})` },
+      { opacity: 1, transform: "none" },
+    ],
+    {
+      duration,
+      easing: "cubic-bezier(0.25, 0.7, 0.3, 1)",
+      fill: "backwards",
+    },
+  );
+
+  animation.pause();
+
+  return animation;
+}
+
+function sortByPosition(first, second) {
+  const a = first.boundingClientRect;
+  const b = second.boundingClientRect;
+
+  return Math.abs(a.top - b.top) < 40 ? a.left - b.left : a.top - b.top;
+}
+
+async function waitForImage(element) {
+  const image = element.querySelector("img");
+
+  if (!image || image.complete) return;
+
+  await new Promise((resolve) => {
+    image.addEventListener("load", resolve, { once: true });
+    image.addEventListener("error", resolve, { once: true });
+    setTimeout(resolve, 3000);
+  });
+}
+
 export default function ScrollReveal() {
   const pathname = usePathname();
 
   useLayoutEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    if (reducedMotion.matches || !("IntersectionObserver" in window)) {
-      return;
-    }
+    if (reducedMotion.matches) return;
 
     const animations = new Map();
 
-    const selector = [
-      "main h1",
-      "main h2",
-      "main h3",
-      "main p",
-      "main article",
-      "main figure",
-      "main blockquote",
-      "main button",
-      "main a",
-      "main section ul > li",
-      "main div:has(> video)",
-      "footer p",
-      "footer nav",
-      "footer li",
-      "footer a",
-      "[data-reveal]",
-    ].join(", ");
+    function revealEntries(entries, observer) {
+      entries
+        .filter(
+          ({ isIntersecting, intersectionRatio }) =>
+            isIntersecting && intersectionRatio >= observer.thresholds[0],
+        )
+        .sort(sortByPosition)
+        .forEach(async ({ target }, index) => {
+          const animation = animations.get(target);
 
-    const elements = Array.from(document.querySelectorAll(selector)).filter(
-      (element) => {
-        if (element.closest("header")) return false;
+          observer.unobserve(target);
 
-        if (element.closest("[data-no-animation]")) {
-          return false;
-        }
+          if (!animation) return;
 
-        if (
-          element.parentElement?.closest(selector) &&
-          !element.hasAttribute("data-reveal-content")
-        ) {
-          return false;
-        }
+          animation.effect.updateTiming({ delay: Math.min(index * 180, 720) });
 
-        return true;
-      },
-    );
+          await waitForImage(target);
 
-    function playWhenReady(element, animation) {
-      const image = element.querySelector("img");
-
-      const play = () => {
-        if (animations.get(element) === animation) animation.play();
-      };
-
-      if (!image || image.complete) {
-        play();
-        return;
-      }
-
-      const timer = setTimeout(play, 3000);
-
-      const handleReady = () => {
-        clearTimeout(timer);
-        play();
-      };
-
-      image.addEventListener("load", handleReady, { once: true });
-      image.addEventListener("error", handleReady, { once: true });
+          if (animations.get(target) === animation) animation.play();
+        });
     }
 
-    function handleEntries(entries, observer) {
-      const visibleEntries = entries
-        .filter((entry) => {
-          if (!entry.isIntersecting) return false;
-
-          if (entry.target.matches(".product-card")) {
-            return entry.intersectionRatio >= 0.65;
-          }
-
-          return true;
-        })
-        .sort((a, b) => {
-          const difference =
-            a.boundingClientRect.top - b.boundingClientRect.top;
-
-          if (Math.abs(difference) < 40) {
-            return a.boundingClientRect.left - b.boundingClientRect.left;
-          }
-
-          return difference;
-        });
-
-      visibleEntries.forEach((entry, index) => {
-        const element = entry.target;
-        const animation = animations.get(element);
-
-        if (!animation) return;
-
-        observer.unobserve(element);
-
-        animation.effect.updateTiming({
-          delay: Math.min(index * 180, 720),
-        });
-
-        playWhenReady(element, animation);
-      });
-    }
-
-    const mainObserver = new IntersectionObserver(handleEntries, {
-      rootMargin: "0px 0px -10% 0px",
-    });
-
-    const productObserver = new IntersectionObserver(handleEntries, {
-      threshold: 0.65,
-    });
-
-    const footerObserver = new IntersectionObserver(handleEntries);
-
-    const getObserver = (element) => {
-      if (element.closest("footer")) return footerObserver;
-
-      if (element.matches(".product-card")) return productObserver;
-
-      return mainObserver;
+    const observers = {
+      main: new IntersectionObserver(revealEntries, {
+        rootMargin: "0px 0px -10% 0px",
+      }),
+      product: new IntersectionObserver(revealEntries, { threshold: 0.65 }),
+      footer: new IntersectionObserver(revealEntries),
     };
 
-    const positions = elements.map((element) => ({
-      element,
-      rect: element.getBoundingClientRect(),
-    }));
+    [...document.querySelectorAll(selector)]
+      .filter(shouldReveal)
+      .forEach((element) => {
+        const animation = createAnimation(element);
 
-    positions.forEach(({ element, rect }) => {
-      if (rect.bottom <= 0) return;
+        animation.onfinish = () => animations.delete(element);
+        animations.set(element, animation);
 
-      if (rect.top < window.innerHeight) return;
+        const type = element.closest("footer")
+          ? "footer"
+          : element.matches(".product-card")
+            ? "product"
+            : "main";
 
-      const isCard = element.matches("article, figure, li");
-      const isHeading = element.matches("h1, h2, h3");
-      const isVideo = element.matches("div:has(> video)");
-      const isFooterArtwork = element.matches("footer [data-reveal]");
+        observers[type].observe(element);
+      });
 
-      const duration = isFooterArtwork
-        ? 2200
-        : isVideo
-          ? 1900
-          : isCard
-            ? 1800
-            : isHeading
-              ? 1600
-              : 1500;
-
-      const distance = isFooterArtwork ? "35%" : isCard ? "60px" : "40px";
-
-      const animation = element.animate(
-        [
-          {
-            opacity: 0,
-            transform: `translate3d(0, ${distance}, 0)`,
-          },
-          {
-            opacity: 1,
-            transform: "translate3d(0, 0, 0)",
-          },
-        ],
-        {
-          duration,
-          easing: "cubic-bezier(0.25, 0.7, 0.3, 1)",
-          fill: "backwards",
-        },
-      );
-
-      animation.pause();
-      animation.currentTime = 0;
-
-      animations.set(element, animation);
-
-      animation.onfinish = () => {
-        animations.delete(element);
-      };
-
-      getObserver(element).observe(element);
-    });
-
-    function handleFocus(event) {
+    function showFocused({ target }) {
       animations.forEach((animation, element) => {
-        if (element.contains(event.target)) {
-          getObserver(element).unobserve(element);
-          animation.cancel();
-          animations.delete(element);
-        }
+        if (!element.contains(target)) return;
+
+        animation.cancel();
+        animations.delete(element);
       });
     }
 
-    function handleMotionChange(event) {
-      if (!event.matches) return;
-
-      mainOmainObserver.disconnect();
-      footerObserver.disconnect();
-      productObserver.disconnect();
-
-      animations.forEach((animation) => {
-        animation.cancel();
-      });
-
+    function stop() {
+      Object.values(observers).forEach((observer) => observer.disconnect());
+      animations.forEach((animation) => animation.cancel());
       animations.clear();
     }
 
-    document.addEventListener("focusin", handleFocus);
-
-    reducedMotion.addEventListener("change", handleMotionChange);
+    document.addEventListener("focusin", showFocused);
+    reducedMotion.addEventListener("change", stop);
 
     return () => {
-      mainObserver.disconnect();
-      footerObserver.disconnect();
-
-      animations.forEach((animation) => {
-        animation.cancel();
-      });
-
-      animations.clear();
-
-      document.removeEventListener("focusin", handleFocus);
-
-      reducedMotion.removeEventListener("change", handleMotionChange);
+      stop();
+      document.removeEventListener("focusin", showFocused);
+      reducedMotion.removeEventListener("change", stop);
     };
   }, [pathname]);
 

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { libreBaskerville, libreBaskervilleRegular } from "@/app/fonts";
+import SectionHeading from "@/components/ui/SectionHeading";
 
 const customers = [
   {
@@ -21,13 +22,13 @@ function BrandCareCard() {
   return (
     <article
       data-no-animation
-      className="@container relative row-span-2 overflow-hidden rounded-3xl bg-[#F3F2F7]"
+      className="@container relative aspect-square overflow-hidden rounded-2xl md:col-span-2 xl:col-span-1 xl:row-span-2 xl:aspect-auto xl:rounded-3xl bg-[#F3F2F7]"
     >
       <Image
         src="/images/homepage/brand-care.png"
         alt="Two women showcasing Korean skincare"
         fill
-        sizes="(min-width: 1920px) 602px, 32vw"
+        sizes="(min-width: 1920px) 602px, (min-width: 1280px) 32vw, 80vw"
         className="pointer-events-none object-contain object-right !scale-100"
       />
 
@@ -39,7 +40,7 @@ function BrandCareCard() {
             every skin
           </h3>
 
-          <p className="w-[91%] text-[2.296cqw] leading-[1.556] tracking-[-0.02em] text-[#007235]">
+          <p className="w-[91%] text-[max(2.296cqw,11px)] leading-[1.3] md:leading-[1.556] tracking-[-0.02em] text-[#007235]">
             Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
             eiusmod tempor incididunt ut labore et dolore
           </p>
@@ -63,7 +64,7 @@ function BrandCareCard() {
             className="h-auto w-[14.54cqw]"
           />
 
-          <p className="text-[1.786cqw] leading-[1.43] tracking-[-0.02em] text-[#525D65]">
+          <p className="hidden text-[1.786cqw] md:block leading-[1.43] tracking-[-0.02em] text-[#525D65]">
             Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
             eiusmod tempor incididunt ut labore et dolore
           </p>
@@ -84,7 +85,7 @@ function BrandFeatureCard({
 }) {
   return (
     <article
-      className={`hover-card @container relative isolate cursor-default overflow-hidden rounded-3xl ${
+      className={`hover-card @container relative isolate aspect-[361/173] cursor-default overflow-hidden rounded-xl md:aspect-[352/257] md:rounded-2xl xl:aspect-auto xl:rounded-3xl ${
         alignRight ? "bg-[#81CAE4]" : "bg-[#31A65B]"
       }`}
     >
@@ -137,16 +138,16 @@ function BrandFeatureCard({
         }
         className={`hover-image pointer-events-none absolute ${
           alignRight
-            ? "top-0 left-0 h-auto w-[49%] object-contain"
-            : "top-0 left-[53.699%] h-full w-auto object-cover [mask-image:linear-gradient(to_right,transparent_0%,black_32%)]"
+            ? "top-0 left-0 h-auto w-[49%] object-contain md:max-xl:-left-[9%] md:max-xl:h-full md:max-xl:w-auto"
+            : "top-0 left-[53.699%] md:max-xl:left-[42%] h-full w-auto object-cover [mask-image:linear-gradient(to_right,transparent_0%,black_32%)]"
         }`}
       />
 
       <div
-        className={`absolute top-[10.133%] flex flex-col gap-[3.061cqw] text-white ${
+        className={`absolute top-[10.133%] flex flex-col gap-[2cqw] md:gap-[3.061cqw] text-white ${
           alignRight
-            ? "right-[5.102%] w-[55.357%] items-end text-right"
-            : "left-[5.102%] w-[55.995%] items-start text-left"
+            ? "right-[5.102%] w-[60%] xl:w-[55.357%] items-end text-right"
+            : "left-[5.102%] w-[60%] md:w-[76%] xl:w-[55.995%] items-start text-left"
         }`}
       >
         <Image
@@ -154,17 +155,17 @@ function BrandFeatureCard({
           alt=""
           width={48}
           height={48}
-          className="hover-icon size-[6.122cqw]"
+          className="hover-icon size-6 md:size-8 xl:size-[6.122cqw]"
         />
 
         <div className="flex w-full flex-col gap-[1.531cqw]">
           <h3>
-            <span className="block text-[3.061cqw] leading-[1.3] font-semibold tracking-[-0.02em]">
+            <span className="block text-sm leading-[1.3] md:text-lg md:leading-[1.3] xl:text-[3.061cqw] xl:leading-[1.3] font-semibold tracking-[-0.02em]">
               {title}
             </span>
 
             <span
-              className={`${libreBaskerville.className} mt-[0.51cqw] block text-[4.082cqw] leading-[1.3] font-normal ${
+              className={`${libreBaskerville.className} mt-[0.51cqw] block text-sm leading-[1.3] md:text-xl md:leading-[1.3] xl:text-[4.082cqw] xl:leading-[1.3] font-normal ${
                 alignRight ? "tracking-normal" : "tracking-[-0.02em]"
               }`}
             >
@@ -172,14 +173,14 @@ function BrandFeatureCard({
             </span>
           </h3>
 
-          <p className="text-[2.296cqw] leading-[1.444] font-normal tracking-[-0.02em] text-[#F0F1F3]">
+          <p className="text-[10px] leading-[13px] font-normal md:text-sm md:leading-[21px] xl:text-[2.296cqw] xl:leading-[1.444] tracking-[-0.02em] text-[#F0F1F3]">
             {description}
           </p>
         </div>
 
         <Link
           href={href}
-          className="mt-[1.02cqw] inline-flex w-fit cursor-pointer items-center gap-[1.531cqw] text-[2.551cqw] leading-[1.4] font-medium tracking-[-0.02em]"
+          className="mt-[1.02cqw] inline-flex w-fit cursor-pointer items-center gap-[1.531cqw] text-[10px] leading-[1.4] font-medium md:text-sm md:leading-[1.4] xl:text-[2.551cqw] xl:leading-[1.4] tracking-[-0.02em]"
         >
           <span className="underline underline-offset-[0.2em]">
             Explore Ingredients
@@ -190,7 +191,7 @@ function BrandFeatureCard({
             alt=""
             width={24}
             height={24}
-            className="size-[3.061cqw] brightness-0 invert"
+            className="size-3 brightness-0 md:size-5 xl:size-[3.061cqw] invert"
           />
         </Link>
       </div>
@@ -202,31 +203,25 @@ export default function BrandIntroduction() {
   return (
     <section className="bg-[#FBFFF6]">
       <div className="site-container @container">
-        <div className="py-[5.5cqw]">
-          <div className="flex items-end justify-between gap-8">
-            <h2 className="text-[#14153D]">
-              <span className="block text-[3.75cqw] leading-[1.3] font-semibold tracking-[-0.02em]">
-                Naturally Elevate Your Skin
-              </span>
+        <div className="py-8 md:pt-12 xl:py-[5.5cqw]">
+          <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between md:gap-8">
+            <SectionHeading
+              title="Naturally Elevate Your Skin"
+              accent="with Korean skincare formula"
+            />
 
-              <span
-                className={`${libreBaskerville.className} block text-[4.5cqw] leading-[1.3]`}
-              >
-                with Korean skincare formula
-              </span>
-            </h2>
-
-            <div className="flex shrink-0 items-center gap-5">
-              <div className="flex flex-col items-end gap-1">
+            <div className="flex shrink-0 items-center justify-between gap-5 md:max-xl:flex-col-reverse md:max-xl:items-end md:max-xl:gap-2">
+              <div className="flex flex-col gap-1 md:items-end">
                 <Image
                   src="/icons/rating-stars.svg"
                   alt="5 out of 5 stars"
                   width={76}
                   height={12}
+                  className="h-auto w-[52px] xl:w-[76px]"
                 />
 
-                <p className="whitespace-nowrap text-base leading-7 tracking-[-0.02em] text-[#2D363A]">
-                  <span className="text-lg font-medium">5.8M+</span> Happy
+                <p className="text-sm leading-5 tracking-[-0.02em] whitespace-nowrap text-[#2D363A] xl:text-base xl:leading-7">
+                  <span className="font-medium xl:text-lg">5.8M+</span> Happy
                   Customers
                 </p>
               </div>
@@ -239,14 +234,14 @@ export default function BrandIntroduction() {
                     alt=""
                     width={48}
                     height={48}
-                    className={`size-12 rounded-[3.84px] border-2 border-white object-cover ${rotation}`}
+                    className={`size-7 rounded-[3.84px] border-2 border-white object-cover md:size-9 xl:size-12 ${rotation}`}
                   />
                 ))}
               </div>
             </div>
           </div>
 
-          <div className="mt-[3cqw] grid aspect-[1600/784] grid-cols-2 grid-rows-2 gap-x-[2cqw] gap-y-[2.125cqw]">
+          <div className="mt-6 grid gap-3 md:grid-cols-2 md:gap-4 xl:mt-[3cqw] xl:aspect-[1600/784] xl:grid-rows-2 xl:gap-x-[2cqw] xl:gap-y-[2.125cqw]">
             <BrandCareCard />
 
             <BrandFeatureCard

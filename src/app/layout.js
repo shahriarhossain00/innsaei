@@ -1,6 +1,5 @@
 import { inter } from "./fonts";
 import "./globals.css";
-import Footer from "@/components/layout/Footer";
 import ScrollReveal from "@/animation/ScrollReveal";
 
 export const metadata = {

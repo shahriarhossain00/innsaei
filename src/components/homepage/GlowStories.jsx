@@ -2,61 +2,32 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
-import {
-  libreBaskerville,
-  libreBaskervilleRegular,
-  libreBaskervilleSemiBold,
-} from "@/app/fonts";
+import { libreBaskervilleRegular, libreBaskervilleSemiBold } from "@/app/fonts";
+import SectionHeading from "@/components/ui/SectionHeading";
+
+const robertFox = {
+  name: "Robert Fox",
+  designation: "Owner, Beards of Brothers",
+  image: "/images/homepage/robert-fox.png",
+  message:
+    "We were blown away when we saw Mixland. The combination of social, email, knowledge base, mobile, ets.",
+};
+
+const milaMcSabbu = {
+  name: "Mila McSabbu",
+  designation: "Marketing & Office Coordinator",
+  image: "/images/homepage/mila-mcsabbu.png",
+  message:
+    "Division of Labor’s creative ideas were great, and working with their team was truly easy they were very responsive.",
+};
 
 const testimonials = [
-  {
-    id: 1,
-    name: "Robert Fox",
-    designation: "Owner, Beards of Brothers",
-    image: "/images/homepage/robert-fox.png",
-    message:
-      "We were blown away when we saw Mixland. The combination of social, email, knowledge base, mobile, ets.",
-  },
-  {
-    id: 2,
-    name: "Mila McSabbu",
-    designation: "Marketing & Office Coordinator",
-    image: "/images/homepage/mila-mcsabbu.png",
-    message:
-      "Division of Labor’s creative ideas were great, and working with their team was truly easy they were very responsive.",
-  },
-  {
-    id: 3,
-    name: "Robert Fox",
-    designation: "Owner, Beards of Brothers",
-    image: "/images/homepage/robert-fox.png",
-    message:
-      "We were blown away when we saw Mixland. The combination of social, email, knowledge base, mobile, ets.",
-  },
-  {
-    id: 4,
-    name: "Robert Fox",
-    designation: "Owner, Beards of Brothers",
-    image: "/images/homepage/robert-fox.png",
-    message:
-      "We were blown away when we saw Mixland. The combination of social, email, knowledge base, mobile, ets.",
-  },
-  {
-    id: 5,
-    name: "Robert Fox",
-    designation: "Owner, Beards of Brothers",
-    image: "/images/homepage/robert-fox.png",
-    message:
-      "We were blown away when we saw Mixland. The combination of social, email, knowledge base, mobile, ets.",
-  },
-  {
-    id: 6,
-    name: "Robert Fox",
-    designation: "Owner, Beards of Brothers",
-    image: "/images/homepage/robert-fox.png",
-    message:
-      "We were blown away when we saw Mixland. The combination of social, email, knowledge base, mobile, ets.",
-  },
+  robertFox,
+  milaMcSabbu,
+  robertFox,
+  robertFox,
+  robertFox,
+  robertFox,
 ];
 
 function VideoTestimonial() {
@@ -87,7 +58,7 @@ function VideoTestimonial() {
   }, []);
 
   return (
-    <div className="@container relative aspect-[1600/695] w-full overflow-hidden rounded-3xl bg-[#2A313A]">
+    <div className="@container relative aspect-[1600/695] w-full overflow-hidden rounded-lg bg-[#2A313A] xl:rounded-3xl">
       <video
         ref={videoRef}
         src="/images/homepage/glow-stories.mp4"
@@ -117,19 +88,19 @@ function VideoTestimonial() {
 
         <div className="flex flex-col gap-[0.5cqw] tracking-[-0.02em]">
           <h3
-            className={`${libreBaskervilleSemiBold.className} text-[1.5625cqw] leading-[1.3] font-semibold`}
+            className={`${libreBaskervilleSemiBold.className} text-[max(1.5625cqw,8px)] leading-[1.3] font-semibold`}
           >
             Akash Basak
           </h3>
 
-          <p className="text-[1.40625cqw] leading-[1.5556] font-normal">
+          <p className="text-[max(1.40625cqw,6px)] leading-[1.5556] font-normal">
             Founder & CEO, BSK Group of Industries
           </p>
         </div>
       </div>
 
       <div
-        className="absolute top-[45.468%] left-[52.0625%] flex w-[42.8125%] flex-col gap-[1.5cqw] rounded-[1.25cqw] border border-transparent p-[3cqw] text-white backdrop-blur-[25px]"
+        className="absolute top-[37%] left-[52.0625%] flex w-[42.8125%] flex-col gap-[1.5cqw] md:top-[45.468%] rounded-[1.25cqw] border border-transparent p-[2.4cqw] md:p-[3cqw] text-white backdrop-blur-[25px]"
         style={{
           background:
             "linear-gradient(rgba(0,0,0,0.1),rgba(0,0,0,0.1)) padding-box, conic-gradient(from 102.21deg at 50% 50%, rgba(249,249,249,0.15) -32.95deg, rgba(64,64,64,0.25) 10.52deg, rgba(64,64,64,0.17) 32.12deg, rgba(255,255,255,0.15) 60.28deg, rgba(255,255,255,0.15) 107.79deg, rgba(64,64,64,0.17) 187.59deg, rgba(249,249,249,0.25) 207.58deg, rgba(255,255,255,0.15) 287.31deg, rgba(249,249,249,0.15) 327.05deg, rgba(64,64,64,0.25) 370.52deg) border-box",
@@ -158,7 +129,7 @@ function VideoTestimonial() {
           </span>
 
           <p
-            className={`${libreBaskervilleRegular.className} text-[2cqw] leading-[1.25] font-normal tracking-[-0.02em]`}
+            className={`${libreBaskervilleRegular.className} text-[max(2cqw,9.5px)] md:max-xl:text-[1.85cqw] leading-[1.25] font-normal tracking-[-0.02em]`}
           >
             Elementum delivered the site with inthe timeline as they requested.
             Inthe end, the client found a 50% increase in traffic with in
@@ -179,32 +150,34 @@ function TestimonialCard({ testimonial }) {
   const { name, designation, image, message } = testimonial;
 
   return (
-    <article className="testimonial-card flex min-h-[310px] w-[min(416px,85vw)] shrink-0 cursor-default flex-col justify-between gap-[30px] rounded-[10px] border border-[#CFD4DB] bg-[#F0F1F3] p-[30px] text-[#12141D]">
+    <article className="testimonial-card flex min-h-[165px] w-[240px] shrink-0 cursor-default flex-col justify-between gap-4 rounded-lg border border-[#CFD4DB] bg-[#F0F1F3] p-[18px] text-[#12141D] xl:min-h-[310px] xl:w-[416px] xl:gap-[30px] xl:rounded-[10px] xl:p-[30px]">
       <Image
         src="/icons/quote-blue.svg"
         alt=""
         width={40}
         height={30}
-        className="h-[30px] w-10 object-contain"
+        className="h-[18px] w-6 object-contain xl:h-[30px] xl:w-10"
       />
 
-      <blockquote className="flex-1 text-lg leading-[30px] font-semibold">
+      <blockquote className="flex-1 text-xs leading-[18px] font-semibold xl:text-lg xl:leading-[30px]">
         “{message}”
       </blockquote>
 
-      <div className="flex items-center gap-6">
+      <div className="flex items-center gap-3 xl:gap-6">
         <Image
           src={image}
           alt=""
           width={70}
           height={70}
-          className="testimonial-avatar size-[70px] shrink-0 rounded-full object-cover shadow-[0_0_4px_rgba(0,0,0,0.1)]"
+          className="testimonial-avatar size-9 shrink-0 xl:size-[70px] rounded-full object-cover shadow-[0_0_4px_rgba(0,0,0,0.1)]"
         />
 
         <div className="flex flex-col gap-0.5">
-          <h3 className="text-base leading-6 font-semibold">{name}</h3>
+          <h3 className="text-xs leading-4 font-semibold xl:text-base xl:leading-6">
+            {name}
+          </h3>
 
-          <p className="text-sm leading-6 font-normal opacity-70">
+          <p className="text-[10px] leading-4 font-normal opacity-70 xl:text-sm xl:leading-6">
             {designation}
           </p>
         </div>
@@ -220,46 +193,30 @@ function TestimonialList() {
         role="region"
         aria-label="Customer testimonials"
         tabIndex={0}
-        className="testimonial-marquee overflow-hidden px-5 py-8 lg:px-[160px]"
+        className="testimonial-marquee overflow-hidden px-5 py-8 xl:px-[160px]"
       >
         <div className="testimonial-marquee-track flex w-max">
-          {/* Original cards */}
-          <div className="flex shrink-0 gap-6 pr-6">
-            {testimonials.map((testimonial) => (
-              <TestimonialCard key={testimonial.id} testimonial={testimonial} />
-            ))}
-          </div>
-
-          {/* Duplicate cards for seamless looping */}
-          <div aria-hidden="true" className="flex shrink-0 gap-6 pr-6">
-            {testimonials.map((testimonial) => (
-              <TestimonialCard
-                key={`duplicate-${testimonial.id}`}
-                testimonial={testimonial}
-              />
-            ))}
-          </div>
+          {[false, true].map((isCopy) => (
+            <div
+              key={String(isCopy)}
+              aria-hidden={isCopy}
+              className="flex shrink-0 gap-3 pr-3 xl:gap-6 xl:pr-6"
+            >
+              {testimonials.map((testimonial, index) => (
+                <TestimonialCard key={index} testimonial={testimonial} />
+              ))}
+            </div>
+          ))}
         </div>
       </div>
-
-      {/* Left fade */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-[8.333%]"
-        style={{
-          background:
-            "linear-gradient(to right, #FFFFFF 0%, #FFFFFF 75%, rgba(255,255,255,0) 100%)",
-        }}
+        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-[8.333%] bg-linear-to-r from-white from-75% to-transparent"
       />
 
-      {/* Right fade */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-[8.333%]"
-        style={{
-          background:
-            "linear-gradient(to left, #FFFFFF 0%, #FFFFFF 75%, rgba(255,255,255,0) 100%)",
-        }}
+        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-[8.333%] bg-linear-to-l from-white from-75% to-transparent"
       />
     </div>
   );
@@ -267,26 +224,23 @@ function TestimonialList() {
 
 export default function GlowStories() {
   return (
-    <section className="overflow-hidden bg-white py-16 lg:py-[min(4.583vw,88px)]">
+    <section className="overflow-hidden bg-white py-8 xl:py-[min(4.583vw,88px)]">
       <div className="site-container @container">
-        <div className="flex flex-col items-center gap-10 lg:gap-[3.5cqw]">
-          <h2 className="text-center text-[#14153D]">
-            <span className="block text-3xl leading-[1.3333] font-semibold tracking-[-0.02em] md:text-5xl lg:text-[3.75cqw]">
-              Glow Stories from
-            </span>
+        <div className="flex flex-col items-center gap-6 xl:gap-[3.5cqw]">
+          <SectionHeading
+            relaxed
+            title="Glow Stories from"
+            accent="Happy Innsaei Users"
+            className="text-center"
+          />
 
-            <span
-              className={`${libreBaskerville.className} block text-[36px] leading-[1.4444] font-normal md:text-[54px] lg:text-[4.5cqw]`}
-            >
-              Happy Innsaei Users
-            </span>
-          </h2>
-
-          <VideoTestimonial />
+          <div className="w-full md:max-xl:w-[65%]">
+            <VideoTestimonial />
+          </div>
         </div>
       </div>
 
-      <div className="mt-12 lg:mt-[min(4.167vw,80px)]">
+      <div className="mt-6 xl:mt-[min(4.167vw,80px)]">
         <TestimonialList />
       </div>
     </section>

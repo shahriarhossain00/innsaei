@@ -52,13 +52,13 @@ function FooterNavigation() {
   return (
     <nav aria-label="Footer navigation">
       <ul
-        className={`${poppins.className} flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-base font-normal lg:gap-x-8 xl:text-xl`}
+        className={`${poppins.className} flex flex-wrap items-center justify-center gap-x-3 gap-y-3 text-[15px] font-normal max-[380px]:text-[13px] md:gap-x-5 md:text-base xl:gap-x-8 xl:text-xl`}
       >
         {footerLinks.map(({ label, href }) => (
           <li key={label}>
             <Link
               href={href}
-              className="footer-link underline underline-offset-[3px]"
+              className="footer-link underline underline-offset-[3px] md:max-xl:no-underline"
             >
               {label}
             </Link>
@@ -82,14 +82,13 @@ function SocialLinks() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={name}
-            className="social-link"
           >
             <Image
               src={icon}
               alt=""
               width={48}
               height={48}
-              className="size-9 md:size-10 xl:size-12"
+              className="size-7 xl:size-12"
             />
           </a>
         </li>
@@ -186,15 +185,15 @@ export default function Footer({ variant = "home" }) {
 
   return (
     <footer
-      className={`overflow-hidden bg-[#F4F3EF] text-[#1A1A1A] ${
-        isListing ? "pt-12" : "pt-12 lg:pt-16"
+      className={`overflow-hidden bg-[#F4F3EF] pt-6 text-[#1A1A1A] md:pt-8 ${
+        isListing ? "xl:pt-12" : "xl:pt-16"
       }`}
     >
       <div className="site-container">
-        {isListing ? (
-          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        {isListing && (
+          <div className="hidden grid-cols-2 items-start gap-12 xl:grid">
             <div className="flex flex-col items-start gap-12">
-              <p className="max-w-[545px] text-left text-base leading-7 font-normal tracking-[-0.02em] xl:text-xl">
+              <p className="max-w-[545px] text-xl leading-7 tracking-[-0.02em]">
                 Discover everyday skincare made with premium
                 <br />
                 Ingredients for soft, fresh, and naturally healthy-looking skin
@@ -205,33 +204,37 @@ export default function Footer({ variant = "home" }) {
 
             <ListingFooterColumns />
           </div>
-        ) : (
-          <div className="flex flex-col gap-10 lg:gap-12">
-            <div className="flex flex-col items-center justify-between gap-6 lg:flex-row lg:gap-5">
-              <p className="max-w-[545px] text-center text-base leading-7 font-normal tracking-[-0.02em] lg:text-left xl:text-xl">
-                Discover everyday skincare made with premium
-                <br className="hidden xl:block" />
-                Ingredients for soft, fresh, and naturally healthy-looking skin
-              </p>
-
-              <FooterNavigation />
-            </div>
-
-            <div className="flex flex-col items-center justify-center gap-6">
-              <a
-                href="mailto:info@innsaei.skin"
-                className="footer-link text-lg leading-7 font-medium tracking-[-0.02em]"
-              >
-                info@innsaei.skin
-              </a>
-
-              <SocialLinks />
-            </div>
-          </div>
         )}
+
+        <div
+          className={`flex flex-col gap-4 md:gap-8 xl:gap-12 ${
+            isListing ? "xl:hidden" : ""
+          }`}
+        >
+          <div className="flex flex-col-reverse items-center justify-between gap-8 md:flex-row md:gap-5">
+            <p className="max-w-[545px] text-center text-sm leading-5 tracking-[-0.02em] md:max-w-[290px] md:text-left md:text-base md:leading-[26px] xl:max-w-[545px] xl:text-xl xl:leading-7">
+              Discover everyday skincare made with premium
+              <br className="hidden xl:block" /> Ingredients for soft, fresh,
+              and naturally healthy-looking skin
+            </p>
+
+            <FooterNavigation />
+          </div>
+
+          <div className="flex flex-col items-center justify-center gap-4 xl:gap-6">
+            <a
+              href="mailto:info@innsaei.skin"
+              className="footer-link text-sm leading-7 font-medium tracking-[-0.02em] xl:text-lg"
+            >
+              info@innsaei.skin
+            </a>
+
+            <SocialLinks />
+          </div>
+        </div>
       </div>
 
-      <div className="mt-12 lg:mt-[min(2.708vw,52px)]">
+      <div className="mt-6 xl:mt-[min(2.708vw,52px)]">
         <FooterArtwork />
       </div>
     </footer>

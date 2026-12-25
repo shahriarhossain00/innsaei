@@ -33,6 +33,13 @@ export const libreBaskervilleSemiBold = Libre_Baskerville({
   display: "swap",
 });
 
+export const libreBaskervilleBoldItalic = Libre_Baskerville({
+  subsets: ["latin"],
+  weight: "700",
+  style: "italic",
+  display: "swap",
+});
+
 export const figtree = Figtree({
   subsets: ["latin"],
   weight: "600",

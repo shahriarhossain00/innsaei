@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
-import { inter } from "@/app/fonts";
+import { useCallback, useRef, useState } from "react";
+import useDismiss from "@/hooks/useDismiss";
 
 const stores = [
   {
@@ -54,8 +54,8 @@ function StoreArrow() {
 
 function ProductPrice() {
   return (
-    <span className="flex flex-col items-start gap-[0.25cqw]">
-      <span className="text-[1cqw] leading-[1.625] font-medium tracking-[-0.02em] text-[#F0F1F3]">
+    <span className="flex flex-col items-start xl:gap-[0.25cqw]">
+      <span className="text-xs leading-4 font-medium tracking-[-0.02em] text-[#F0F1F3] xl:text-[1cqw] xl:leading-[1.625]">
         Starting From
       </span>
 
@@ -65,10 +65,10 @@ function ProductPrice() {
           alt="Taka"
           width={16}
           height={24}
-          className="h-[1.5cqw] w-[1cqw] brightness-0 invert"
+          className="h-4 w-auto brightness-0 invert xl:h-[1.5cqw] xl:w-[1cqw]"
         />
 
-        <span className="text-[1.655cqw] leading-[1.2] font-medium text-white">
+        <span className="text-[17px] xl:text-[1.655cqw] leading-[1.2] font-medium text-white">
           390.00
         </span>
       </span>
@@ -81,35 +81,17 @@ export default function ProductStores() {
   const containerRef = useRef(null);
   const buttonRef = useRef(null);
 
-  useEffect(() => {
-    if (!isOpen) return;
+  const close = useCallback(() => {
+    setIsOpen(false);
+    buttonRef.current?.focus({ preventScroll: true });
+  }, []);
 
-    function handleOutsideClick(event) {
-      if (!containerRef.current?.contains(event.target)) {
-        setIsOpen(false);
-      }
-    }
-
-    function handleEscape(event) {
-      if (event.key === "Escape") {
-        setIsOpen(false);
-        buttonRef.current?.focus();
-      }
-    }
-
-    document.addEventListener("pointerdown", handleOutsideClick);
-    document.addEventListener("keydown", handleEscape);
-
-    return () => {
-      document.removeEventListener("pointerdown", handleOutsideClick);
-      document.removeEventListener("keydown", handleEscape);
-    };
-  }, [isOpen]);
+  useDismiss(containerRef, isOpen, close);
 
   return (
     <div
       ref={containerRef}
-      className={`${inter.className} product-stores absolute right-0 bottom-[10%] z-20 ${
+      className={`absolute right-0 bottom-[232px] min-[380px]:bottom-[212px] z-20 md:bottom-8 xl:bottom-[10%] ${
         isOpen ? "is-open" : ""
       }`}
     >
@@ -120,11 +102,11 @@ export default function ProductStores() {
         aria-controls="product-store-list"
         aria-label={isOpen ? "Close store list" : "View available stores"}
         onClick={() => setIsOpen((previous) => !previous)}
-        className="store-trigger product-glass flex h-[5.375cqw] w-[18.6875cqw] items-center justify-between rounded-[1.25cqw] py-[0.75cqw] pr-[0.75cqw] pl-[2cqw]"
+        className="store-trigger product-glass flex h-[50px] w-[195px] items-center justify-between rounded-full py-2 pr-2 pl-5 xl:h-[5.375cqw] xl:w-[18.6875cqw] xl:rounded-[1.25cqw] xl:py-[0.75cqw] xl:pr-[0.75cqw] xl:pl-[2cqw]"
       >
         <ProductPrice />
 
-        <span className="size-[3.875cqw] shrink-0 text-white">
+        <span className="size-8 shrink-0 xl:size-[3.875cqw]">
           <StoreArrow />
         </span>
       </button>
@@ -133,9 +115,9 @@ export default function ProductStores() {
         id="product-store-list"
         aria-hidden={!isOpen}
         inert={!isOpen}
-        className="store-panel product-glass absolute right-0 bottom-0 w-[20cqw] overflow-hidden rounded-[1.25cqw] text-white"
+        className="store-panel product-glass absolute right-0 bottom-0 w-[240px] overflow-hidden rounded-2xl xl:w-[20cqw] xl:rounded-[1.25cqw] text-white"
       >
-        <ul className="px-[1cqw] py-[0.75cqw]">
+        <ul className="px-4 py-2 xl:px-[1cqw] xl:py-[0.75cqw]">
           {stores.map(({ name, logo, icon, href }) => (
             <li
               key={name}
@@ -147,18 +129,16 @@ export default function ProductStores() {
                 rel="noopener noreferrer"
                 aria-label={name}
                 aria-disabled={!href}
-                className={`store-link flex h-[4cqw] items-center justify-between ${
-                  href ? "cursor-pointer" : "cursor-not-allowed"
-                }`}
+                className="store-link flex h-11 items-center justify-between xl:h-[4cqw]"
               >
-                <div className="flex items-center gap-[0.5cqw]">
+                <div className="flex items-center gap-2 xl:gap-[0.5cqw]">
                   {icon && (
                     <Image
                       src={icon}
                       alt=""
                       width={24}
                       height={24}
-                      className="size-[1.5cqw] object-contain brightness-0 invert"
+                      className="size-4 object-contain xl:size-[1.5cqw] brightness-0 invert"
                     />
                   )}
 
@@ -167,11 +147,11 @@ export default function ProductStores() {
                     alt={name}
                     width={150}
                     height={32}
-                    className="h-[2cqw] w-auto max-w-[10cqw] object-contain object-left brightness-0 invert"
+                    className="h-5 w-auto max-w-[130px] object-contain object-left xl:h-[2cqw] xl:max-w-[10cqw] brightness-0 invert"
                   />
                 </div>
 
-                <span className="size-[2cqw] shrink-0">
+                <span className="size-6 shrink-0 xl:size-[2cqw]">
                   <StoreArrow />
                 </span>
               </a>
@@ -181,11 +161,8 @@ export default function ProductStores() {
 
         <button
           type="button"
-          onClick={() => {
-            setIsOpen(false);
-            buttonRef.current?.focus();
-          }}
-          className="store-panel-footer flex h-[5.375cqw] w-full items-center justify-between border-t border-white/60 bg-white/10 px-[1cqw]"
+          onClick={close}
+          className="flex h-14 w-full items-center justify-between border-t border-white/30 bg-white/20 px-4 xl:h-[5.375cqw] xl:px-[1cqw]"
         >
           <ProductPrice />
 
@@ -195,10 +172,10 @@ export default function ProductStores() {
               alt="5 out of 5 stars"
               width={76}
               height={12}
-              className="h-auto w-[4.75cqw]"
+              className="h-auto w-16 xl:w-[4.75cqw]"
             />
 
-            <span className="text-[1cqw] leading-[1.3] text-white">
+            <span className="text-xs leading-4 text-white xl:text-[1cqw]">
               25.7M Reviews
             </span>
           </span>

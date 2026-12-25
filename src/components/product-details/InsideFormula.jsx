@@ -1,4 +1,5 @@
 import Image from "next/image";
+import SectionHeading from "@/components/ui/SectionHeading";
 
 const features = [
   "Daily Sun Protection",
@@ -12,11 +13,10 @@ const features = [
 function PlusIcon() {
   return (
     <svg
-      width="28"
-      height="28"
       viewBox="0 0 24 24"
       fill="none"
       aria-hidden="true"
+      className="size-3 shrink-0 md:size-4 xl:size-[1.75cqw]"
     >
       <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.5" />
       <path
@@ -31,55 +31,48 @@ function PlusIcon() {
 
 export default function InsideFormula() {
   return (
-    <section className="w-full bg-white px-5 py-16 md:px-10 md:py-20 lg:px-20">
-      
-      <div className="mb-12 text-center md:mb-16">
-        <h2 className="text-[38px] font-semibold tracking-tight text-[#14153D] md:text-[60px]">
-          Inside the Formula
-        </h2>
-
-        <p className="mt-1 font-serif text-[42px] italic text-[#14153D] md:text-[72px]">
-          Beyond the Freshness
-        </p>
-      </div>
-
-      {/* Main Panel */}
-      <div className="relative mx-auto grid w-full max-w-[1600px] grid-cols-1 items-center overflow-hidden rounded-[24px] px-6 py-10 md:aspect-[1.76/1] md:min-h-0 md:grid-cols-[42%_58%] md:px-16 md:py-12">
-        {/* Background */}
-        <Image
-          src="/images/product-details/formula-background.png"
-          alt=""
-          fill
-          priority
-          sizes="(max-width: 768px) 100vw, 90vw"
-          className="absolute inset-0 z-0 object-cover"
-        />
-
-        {/* Features */}
-        <div className="relative z-10 flex w-full flex-col items-start justify-center gap-8 md:gap-9">
-          {features.map((feature) => (
-            <div
-              key={feature}
-              className="flex min-h-16 items-center gap-3 rounded-full bg-white px-4 py-2 shadow-[0_2px_10px_rgba(0,0,0,0.08)] transition-transform duration-200 hover:scale-[1.03]"
-            >
-              <PlusIcon />
-
-              <span className="whitespace-nowrap text-[18px] font-medium text-[#292929] md:text-[24px]">
-                {feature}
-              </span>
-            </div>
-          ))}
-        </div>
-
-        {/* Product Image */}
-        <div className="relative z-10 mt-8 h-[300px] w-full md:mt-0 md:h-full">
-          <Image
-            src="/images/product-details/formula-products.png"
-            alt="Morecore skincare serum and sunscreen"
-            fill
-            sizes="(max-width: 768px) 90vw, 58vw"
-            className="scale-[1.05] object-contain object-center"
+    <section className="py-8 md:bg-white md:py-12 xl:py-0">
+      <div className="site-container @container md:max-xl:max-w-[calc(100%-128px)]">
+        <div className="flex flex-col gap-6 xl:gap-[3cqw] xl:py-[5cqw]">
+          <SectionHeading
+            title="Inside the Formula"
+            accent="Beyond the Freshness"
+            className="text-center"
           />
+
+          <div
+            data-reveal
+            className="@container relative aspect-[361/234] overflow-hidden rounded-xl md:aspect-[1600/907] md:rounded-2xl xl:rounded-[2cqw]"
+          >
+            <Image
+              src="/images/product-details/formula-background.png"
+              alt=""
+              fill
+              sizes="(min-width: 1280px) 84vw, 100vw"
+              className="object-cover"
+            />
+
+            <Image
+              src="/images/product-details/formula-products.png"
+              alt="Morecore skincare serum and sunscreen"
+              width={1691}
+              height={1745}
+              sizes="(min-width: 768px) 46vw, 55vw"
+              className="absolute top-[-4%] left-[23%] h-auto w-[53%] md:top-[2.2%] md:left-[42.4%] md:w-[52.8%]"
+            />
+
+            <ul className="no-scrollbar absolute inset-x-0 bottom-[12%] flex gap-2 overflow-x-auto px-4 md:inset-x-auto md:inset-y-0 md:left-[5%] md:flex-col md:items-start md:justify-center md:gap-[1.9cqw] md:overflow-visible md:px-0 xl:left-[4cqw] xl:gap-[2cqw]">
+              {features.map((feature) => (
+                <li
+                  key={feature}
+                  className="formula-pill flex h-5 shrink-0 items-center gap-1 rounded-full bg-white px-2 text-[10px] font-medium tracking-[-0.02em] text-[#292929] shadow-[0_2px_10px_rgba(0,0,0,0.08)] md:h-[4.2cqw] md:gap-1.5 md:text-[max(1.5cqw,12px)] xl:h-[4cqw] xl:gap-[0.75cqw] xl:px-[1cqw] xl:text-[1.5cqw]"
+                >
+                  <PlusIcon />
+                  {feature}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>

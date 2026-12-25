@@ -8,9 +8,25 @@
 
 @layer components {
   .site-container {
-    width: 83.333333%;
+    width: calc(100% - 32px);
     max-width: 1600px;
     margin-inline: auto;
+
+    @media (min-width: 768px) {
+      width: calc(100% - 48px);
+    }
+
+    @media (min-width: 1280px) {
+      width: 83.333333%;
+    }
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
   }
 
   .primary-button {
@@ -19,5 +35,55 @@
     background:
       linear-gradient(180deg, #009344, #33b46f) padding-box,
       linear-gradient(180deg, #54c086, #009344) border-box;
+  }
+
+  .soft-glow {
+    background:
+      radial-gradient(
+        circle at 100% 18%,
+        rgba(190, 232, 206, 0.45),
+        transparent 32%
+      ),
+      radial-gradient(
+        circle at 22% 62%,
+        rgba(196, 240, 232, 0.5),
+        transparent 34%
+      );
+  }
+
+  .product-glass {
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    background: rgba(255, 255, 255, 0.1) padding-box;
+    box-shadow:
+      var(--glass-shine),
+      -7px 17px 18px rgba(145, 145, 145, 0.04),
+      -2px 4px 10px rgba(145, 145, 145, 0.05);
+    backdrop-filter: blur(20px) saturate(130%);
+  }
+
+  .store-trigger {
+    border-color: rgba(255, 255, 255, 0.85);
+  }
+
+  .store-panel {
+    border-color: rgba(255, 255, 255, 0.35);
+    background-color: rgba(0, 30, 48, 0.24);
+  }
+
+  .store-arrow {
+    border: 1.5px solid transparent;
+    background:
+      linear-gradient(172deg, #01843e, #00ad51) padding-box,
+      linear-gradient(121.04deg, rgba(1, 207, 97, 0.09), rgba(0, 163, 75, 0.57))
+        border-box;
+  }
+
+  .product-share-icon {
+    background-color: currentColor;
+    mask: url("/icons/share-arrow.svg") center / contain no-repeat;
+  }
+
+  dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.35);
   }
 }

@@ -15,7 +15,7 @@ export default function ProductCard({ product }) {
   return (
     <article
       data-reveal-on-load
-      className="hover-card product-card group flex h-full flex-col rounded-lg bg-white p-4"
+      className="hover-card product-card group flex h-full flex-col rounded-lg bg-white p-2 md:p-3 xl:p-4"
     >
       <Link href="/product-details" className="flex flex-1 flex-col">
         <div className="relative aspect-square w-full overflow-hidden rounded-md bg-white">
@@ -23,13 +23,13 @@ export default function ProductCard({ product }) {
             src={image}
             alt={name}
             fill
-            sizes="25vw"
+            sizes="(min-width: 1280px) 25vw, (min-width: 768px) 30vw, 45vw"
             className="hover-image object-contain"
           />
 
           {badge && (
             <span
-              className={`absolute top-3 left-3 z-10 rounded-full px-3 py-1 text-xs font-medium text-white ${
+              className={`absolute top-2 left-2 z-10 rounded-full px-2 py-0.5 text-xs xl:top-3 xl:left-3 xl:px-3 xl:py-1 font-medium text-white ${
                 badge === "Bestseller" ? "bg-[#F5A623]" : "bg-[#14153D]"
               }`}
             >
@@ -42,19 +42,27 @@ export default function ProductCard({ product }) {
           data-reveal
           data-reveal-content
           data-reveal-on-load
-          className="mt-4 flex flex-1 flex-col"
+          className="mt-2 flex flex-1 flex-col px-1 md:mt-3 xl:mt-4 xl:px-0"
         >
-          <h3 className="min-h-12 text-base leading-6 font-medium text-[#14153D] underline-offset-4 group-hover:underline">
+          <h3 className="line-clamp-2 text-sm leading-5 font-medium text-[#14153D] underline-offset-4 group-hover:underline md:text-base md:leading-[26px] xl:line-clamp-none xl:min-h-12 xl:leading-6">
             {name}
           </h3>
 
-          <p className="mt-1 text-sm leading-5 text-[#7A8491]">{description}</p>
+          <p className="mt-1 text-xs leading-5 text-[#7A8491] md:text-sm">
+            {description}
+          </p>
 
-          <div className="mt-auto flex items-end justify-between pt-5">
+          <div className="mt-auto flex items-end justify-between pt-3 xl:pt-5">
             <div className="flex items-center gap-1">
-              <Image src="/icons/taka.svg" alt="Taka" width={16} height={20} />
+              <Image
+                src="/icons/taka.svg"
+                alt="Taka"
+                width={16}
+                height={20}
+                className="h-4 w-auto xl:h-5"
+              />
 
-              <span className="text-lg font-medium text-[#1A1A1A]">
+              <span className="text-base font-medium text-[#1A1A1A] xl:text-lg">
                 {price}
               </span>
             </div>
@@ -67,7 +75,7 @@ export default function ProductCard({ product }) {
                 alt={`${rating} out of 5 stars`}
                 width={76}
                 height={12}
-                className="h-3 w-[76px] object-contain"
+                className="h-2.5 w-14 object-contain xl:h-3 xl:w-[76px]"
               />
             </div>
           </div>

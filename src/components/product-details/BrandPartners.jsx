@@ -1,73 +1,55 @@
 import Image from "next/image";
 
 const brands = [
-  {
-    name: "Chardike",
-    logo: "/logos/chardike_logo.png",
-    width: 150,
-  },
-  {
-    name: "Arogga",
-    logo: "/logos/arogga_logo.png",
-    width: 75,
-  },
-  {
-    name: "Shopno",
-    logo: "/logos/shopno_logo.png",
-    width: 65,
-  },
-  {
-    name: "AKS Pharmacy",
-    logo: "/logos/aks_logo.png",
-    width: 85,
-  },
+  { name: "Chardike", logo: "chardike_logo.png", width: 482 },
+  { name: "Arogga", logo: "arogga_logo.png", width: 192 },
+  { name: "Shwapno", logo: "shopno_logo.png", width: 183 },
+  { name: "AKS Pharmacy", logo: "aks_logo.png", width: 267 },
   {
     name: "Shajgoj",
-    logo: "/logos/shajgoj_logo.png",
-    icon: "/logos/shajgoj_logo_small.png",
-    width: 150,
+    logo: "shajgoj_logo.png",
+    icon: "shajgoj_logo_small.png",
+    width: 523,
   },
-  {
-    name: "Daraz",
-    logo: "/logos/daraz_logo.png",
-    width: 85,
-  },
+  { name: "Daraz", logo: "daraz_logo.png", width: 265 },
 ];
+
+const logoSize = "h-6 w-auto xl:h-[2.5vw] xl:max-h-12";
 
 export default function BrandPartners() {
   return (
-    <section className="w-full bg-white px-5 py-8 md:px-10 md:py-10">
-      <div className="mx-auto max-w-[1200px]">
-        <p className="mb-3 text-center text-[12px] text-[#1A1A1A]">
-          Find us on
-        </p>
+    <section className="py-6 md:py-8 xl:pt-[4.5vw] xl:pb-0">
+      <p className="mb-2 text-center text-xs leading-5 tracking-[-0.02em] text-[#1A1A1A] xl:mb-4 xl:text-lg xl:leading-7">
+        Find us on
+      </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-6 md:gap-x-12 lg:gap-x-16">
-          {brands.map((brand) => (
-            <div
-              key={brand.name}
-              className="flex shrink-0 items-center justify-center"
+      <div data-reveal className="no-scrollbar -my-3 overflow-x-auto py-3">
+        <ul className="mx-auto flex w-max items-center gap-6 px-4 md:gap-8 xl:gap-[3.33vw]">
+          {brands.map(({ name, logo, icon, width }) => (
+            <li
+              key={name}
+              className="brand-logo flex shrink-0 items-center gap-2"
             >
-              {brand.icon && (
+              {icon && (
                 <Image
-                  src={brand.icon}
+                  src={`/logos/${icon}`}
                   alt=""
-                  width={22}
-                  height={22}
-                  className="mr-2 h-5 w-auto object-contain"
+                  width={96}
+                  height={96}
+                  className={logoSize}
                 />
               )}
 
               <Image
-                src={brand.logo}
-                alt={brand.name}
-                width={brand.width}
-                height={45}
-                className="h-auto max-h-[38px] object-contain"
+                src={`/logos/${logo}`}
+                alt={name}
+                width={width}
+                height={96}
+                className={logoSize}
               />
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );
