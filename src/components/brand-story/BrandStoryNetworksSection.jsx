@@ -32,12 +32,12 @@ function SliderButton({ direction, onClick, disabled }) {
       aria-label={isPrevious ? "Previous partnership" : "Next partnership"}
       onClick={onClick}
       disabled={disabled}
-      className={`flex size-[52px] items-center justify-center rounded-full border border-[#1A1A1A] bg-white text-[#1A1A1A] enabled:hover:border-[#00A14B] enabled:hover:bg-[#00A14B] enabled:hover:text-white enabled:hover:shadow-[0_7px_15px_rgba(0,161,75,0.4)] disabled:opacity-40 disabled:shadow-none ${
+      className={`flex size-8 items-center justify-center rounded-full border border-[#1A1A1A] bg-white text-[#1A1A1A] xl:size-[52px] enabled:hover:border-[#00A14B] enabled:hover:bg-[#00A14B] enabled:hover:text-white enabled:hover:shadow-[0_7px_15px_rgba(0,161,75,0.4)] disabled:opacity-40 disabled:shadow-none ${
         isPrevious ? "" : "shadow-[0_7px_15px_rgba(0,161,75,0.4)]"
       }`}
     >
       <ChevronIcon
-        className={`size-[22px] ${isPrevious ? "rotate-90" : "-rotate-90"}`}
+        className={`size-4 xl:size-[22px] ${isPrevious ? "rotate-90" : "-rotate-90"}`}
       />
     </button>
   );
@@ -45,7 +45,7 @@ function SliderButton({ direction, onClick, disabled }) {
 
 function NetworkCard({ item, onOpen }) {
   return (
-    <article className="w-[82%] shrink-0 snap-start md:w-[65%] xl:w-[37.5cqw]">
+    <article className="w-[80%] shrink-0 snap-start md:w-[70%] xl:w-[37.5cqw]">
       <div className="concern-image relative aspect-square w-full overflow-hidden rounded-xl">
         <Image
           src={item.image}
@@ -57,15 +57,15 @@ function NetworkCard({ item, onOpen }) {
         />
       </div>
 
-      <div className="mt-4 flex items-start justify-between gap-5 rounded-xl bg-white p-4">
-        <div className="flex max-w-[485px] flex-col gap-[18px]">
+      <div className="mt-3 flex items-start justify-between gap-3 rounded-xl bg-white p-3 md:mt-1.5 md:p-2 xl:mt-4 xl:gap-5 xl:p-4">
+        <div className="flex max-w-[485px] flex-col gap-2 xl:gap-[18px]">
           <h3
-            className={`${libreBaskervilleMedium.className} text-lg leading-[1.3] tracking-[-0.02em] text-[#1A1A1A] xl:text-[clamp(18px,1.5cqw,24px)]`}
+            className={`${libreBaskervilleMedium.className} text-base leading-[1.3] tracking-[-0.02em] text-[#1A1A1A] md:text-sm lg:text-lg xl:text-[clamp(18px,1.5cqw,24px)]`}
           >
             {item.title}
           </h3>
 
-          <p className="text-sm leading-[26px] tracking-[-0.02em] text-[#5B6A7E] xl:text-base">
+          <p className="text-sm leading-5 tracking-[-0.02em] text-[#5B6A7E] md:max-xl:line-clamp-2 xl:text-base xl:leading-[26px]">
             {item.description}
           </p>
         </div>
@@ -75,14 +75,13 @@ function NetworkCard({ item, onOpen }) {
           onClick={onOpen}
           aria-label={`View ${item.title}`}
           aria-haspopup="dialog"
-          className="formula-pill flex size-10 shrink-0 items-center justify-center rounded-full bg-[#00A14B] text-white hover:bg-[#007F3B]"
+          className="formula-pill flex size-8 shrink-0 items-center justify-center rounded-full bg-[#00A14B] xl:size-10 text-white hover:bg-[#007F3B]"
         >
           <svg
-            width="22"
-            height="22"
             viewBox="0 0 24 24"
             fill="none"
             aria-hidden="true"
+            className="size-[18px] xl:size-[22px]"
           >
             <path
               d="M5 19L19 5M7 5H19V17"
@@ -254,23 +253,24 @@ export default function BrandStoryNetworksSection() {
   }
 
   return (
-    <section className="relative w-full overflow-hidden bg-white pb-20 xl:pb-[100px]">
+    <section className="relative w-full overflow-hidden bg-white pb-8 md:pb-14 xl:pb-[100px]">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-0 -left-[10%] h-full w-[65%] bg-[radial-gradient(ellipse_at_center,rgba(231,248,238,0.6),transparent_72%)]"
       />
 
-      <div className="site-container relative @container">
-        <div className="grid grid-cols-1 items-start gap-12 xl:grid-cols-[38.6875%_minmax(0,1fr)] xl:gap-[7cqw]">
-          <div className="flex flex-col items-start justify-between gap-10 xl:h-[37.5cqw]">
-            <div className="flex flex-col items-start gap-6">
+      <div className="site-container @container relative md:max-xl:w-[82.5%]">
+        <div className="grid grid-cols-1 items-start gap-6 md:grid-cols-[39%_minmax(0,1fr)] md:gap-[7%] xl:grid-cols-[38.6875%_minmax(0,1fr)] xl:gap-[7cqw]">
+          <div className="flex flex-col items-start justify-between gap-6 md:h-full xl:h-[37.5cqw] xl:gap-10">
+            <div className="flex flex-col items-start gap-3 xl:gap-6">
               <SectionHeading
                 title="Creating"
                 accent="Stronger Networks"
                 relaxed
+                className="md:max-xl:whitespace-nowrap md:max-xl:[&>span:first-child]:text-2xl md:max-xl:[&>span:last-child]:text-[32px]"
               />
 
-              <p className="max-w-[473px] text-base font-normal leading-[1.5] tracking-[-0.03em] text-[#2A313A] xl:text-[18px]">
+              <p className="max-w-[473px] text-sm leading-5 font-normal tracking-[-0.02em] text-[#2A313A] xl:text-[18px] xl:leading-[1.5] xl:tracking-[-0.03em]">
                 Innsaei continues to expand through strategic partnerships,
                 collaborative meetings, and meaningful agreements with trusted
                 brands and leading super shops.
@@ -279,17 +279,17 @@ export default function BrandStoryNetworksSection() {
 
             <div
               data-reveal
-              className="flex w-full items-center justify-between"
+              className="hidden w-full items-center justify-between md:flex"
             >
               <div
                 aria-live="polite"
                 aria-atomic="true"
-                className={`${libreBaskervilleRegular.className} text-2xl tracking-[-0.04em] text-[#2A313A] xl:text-[29px]`}
+                className={`${libreBaskervilleRegular.className} text-base tracking-[-0.04em] text-[#2A313A] xl:text-[29px] xl:leading-[1.3333]`}
               >
                 {activeIndex + 1}/ {networks.length}
               </div>
 
-              <div className="flex items-center gap-[29px]">
+              <div className="flex items-center gap-3 xl:gap-[29px]">
                 <SliderButton
                   direction="previous"
                   onClick={() => scrollToSlide(activeIndex - 1)}
@@ -307,7 +307,7 @@ export default function BrandStoryNetworksSection() {
 
           <div
             data-reveal
-            className="relative min-w-0 xl:w-[calc(100%+max(0px,(100vw-100cqw)/2))]"
+            className="relative min-w-0 max-md:-mr-4 xl:w-[calc(100%+max(0px,(100vw-100cqw)/2))]"
           >
             <div
               ref={sliderRef}
@@ -322,7 +322,7 @@ export default function BrandStoryNetworksSection() {
               onPointerUp={handlePointerUp}
               onPointerCancel={handlePointerUp}
               onKeyDown={handleKeyDown}
-              className="flex w-full cursor-grab snap-x snap-mandatory items-start gap-5 overflow-x-auto overscroll-x-contain select-none [scrollbar-width:none] md:gap-8 xl:gap-[3cqw] [&::-webkit-scrollbar]:hidden"
+              className="flex w-full cursor-grab snap-x snap-mandatory items-start gap-4 overflow-x-auto overscroll-x-contain select-none [scrollbar-width:none] xl:gap-[3cqw] [&::-webkit-scrollbar]:hidden"
             >
               {networks.map((item) => (
                 <NetworkCard
@@ -334,13 +334,13 @@ export default function BrandStoryNetworksSection() {
 
               <div
                 aria-hidden="true"
-                className="w-[calc(18%-20px)] shrink-0 md:w-[calc(35%-32px)] xl:w-[calc(100%-40.5cqw)]"
+                className="w-[calc(20%-16px)] shrink-0 md:w-[calc(30%-16px)] xl:w-[calc(100%-40.5cqw)]"
               />
             </div>
 
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute top-0 right-0 z-10 hidden h-[38.125cqw] w-[10cqw] bg-gradient-to-r from-transparent to-white xl:block"
+              className="pointer-events-none absolute top-0 right-0 z-10 hidden h-full w-12 bg-gradient-to-r from-transparent to-white md:block xl:h-[38.125cqw] xl:w-[10cqw]"
             />
           </div>
         </div>

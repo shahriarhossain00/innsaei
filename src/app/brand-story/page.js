@@ -14,7 +14,7 @@ export default function BrandStoryPage() {
 
         <div
           aria-hidden="true"
-          className="pointer-events-none relative z-20 -mb-[92px] h-[92px] w-full"
+          className="pointer-events-none relative z-20 -mb-[92px] hidden h-[92px] w-full xl:block"
         >
           <div
             className="h-full w-full"
@@ -33,7 +33,7 @@ export default function BrandStoryPage() {
 
         <div
           aria-hidden="true"
-          className="h-16 w-full bg-[#FBFFF6] md:h-24 xl:h-[130px]"
+          className="hidden h-[130px] w-full bg-[#FBFFF6] xl:block"
         />
       </main>
 

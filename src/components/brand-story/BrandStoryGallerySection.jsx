@@ -2,12 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { libreBaskerville } from "@/app/fonts";
 import PrimaryButton from "@/components/ui/PrimaryButton";
+import GalleryTiles from "./GalleryTiles";
 
 function GalleryDecoration() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute top-0 left-1/2 z-0 h-[600px] w-full max-w-[1000px] -translate-x-1/2 select-none"
+      className="pointer-events-none absolute top-0 left-1/2 z-0 h-[240px] w-full max-w-[1000px] md:h-[320px] xl:h-[600px] -translate-x-1/2 select-none"
     >
       <Image
         src="/images/brand-story/gallery-leaf-decoration.svg"
@@ -28,7 +29,7 @@ function GalleryActions() {
   return (
     <div
       data-reveal
-      className="mt-10 flex flex-wrap items-center justify-center gap-4 md:gap-6"
+      className="mt-8 grid w-full max-w-[364px] grid-cols-2 gap-4 max-xl:*:w-full max-xl:*:min-w-0 max-xl:*:justify-center max-xl:*:gap-1.5! max-xl:*:px-2! max-xl:*:whitespace-nowrap max-md:*:text-sm! xl:mt-10 xl:flex xl:w-auto xl:max-w-none xl:flex-wrap xl:items-center xl:justify-center xl:gap-6"
     >
       <PrimaryButton href="/product-collections">
         Explore Products
@@ -36,7 +37,7 @@ function GalleryActions() {
 
       <Link
         href="/contact-us"
-        className="text-link inline-flex h-11 min-w-[180px] items-center justify-center gap-3 rounded-lg border-[1.5px] border-[#E5E5E5] bg-gradient-to-b from-[#E8E8E8] to-white px-6 text-base font-medium tracking-[-0.02em] text-[#1A1A1A] shadow-[0_4px_4px_rgba(186,186,186,0.2)] hover:shadow-[0_10px_24px_rgba(0,0,0,0.12)] md:h-12 xl:h-14 xl:w-[213px] xl:text-lg"
+        className="text-link inline-flex h-11 min-w-[180px] items-center justify-center gap-3 rounded-lg border-[1.5px] border-[#E5E5E5] bg-gradient-to-b from-[#E8E8E8] to-white px-6 text-base font-medium tracking-[-0.02em] text-[#1A1A1A] shadow-[0_4px_4px_rgba(186,186,186,0.2)] max-md:px-3 hover:shadow-[0_10px_24px_rgba(0,0,0,0.12)] md:h-12 xl:h-14 xl:w-[213px] xl:text-lg"
       >
         Contact Us
         <span aria-hidden="true" className="text-xl leading-none">
@@ -49,7 +50,10 @@ function GalleryActions() {
 
 function GalleryCollage() {
   return (
-    <div data-reveal className="relative mx-auto mt-16 w-full max-w-[1600px]">
+    <div
+      data-reveal
+      className="relative mx-auto mt-16 hidden w-full max-w-[1600px] xl:block"
+    >
       <Image
         src="/images/brand-story/gallery-collage.png"
         alt="Innsaei community, customers and skincare products"
@@ -79,24 +83,24 @@ function GalleryCollage() {
 
 export default function BrandStoryGallerySection() {
   return (
-    <section className="relative w-full overflow-hidden bg-white pt-20 pb-12 md:pt-28 md:pb-16 xl:pt-[140px] xl:pb-[min(5.15625vw,99px)]">
+    <section className="relative w-full overflow-hidden bg-white pt-8 pb-6 max-xl:bg-[radial-gradient(circle_at_100%_12%,rgba(208,234,250,0.45),transparent_42%)] md:pb-10 xl:pt-[140px] xl:pb-[min(5.15625vw,99px)]">
       <GalleryDecoration />
 
       <div className="site-container relative z-10">
         <div className="mx-auto flex max-w-[1000px] flex-col items-center text-center">
           <div data-reveal>
-            <h2 className="text-[clamp(32px,3.125vw,60px)] font-semibold leading-[1.3] tracking-[-0.02em] text-[#14153D]">
+            <h2 className="text-2xl leading-[1.3] font-semibold tracking-[-0.02em] text-[#14153D] md:text-[32px] md:leading-[1.3] xl:text-[clamp(32px,3.125vw,60px)]">
               Innovating For
             </h2>
 
             <p
-              className={`${libreBaskerville.className} text-[clamp(38px,3.75vw,72px)] italic leading-[1.3] tracking-[-0.03em] text-[#14153D]`}
+              className={`${libreBaskerville.className} text-[28px] leading-[1.3] text-[#14153D] italic md:text-4xl md:leading-[1.3] xl:text-[clamp(38px,3.75vw,72px)] xl:tracking-[-0.03em]`}
             >
               Skin That Glows
             </p>
           </div>
 
-          <p className="mt-5 max-w-[800px] text-[14px] leading-6 text-[#475263] md:text-[18px] md:leading-7">
+          <p className="mt-3 max-w-[415px] text-sm leading-5 text-[#475263] xl:mt-5 xl:max-w-[800px] xl:text-[18px] xl:leading-7">
             Webflow is a powerful visual development platform that allows
             designers to build fully responsive websites without writing a
             single line of code.
@@ -105,6 +109,7 @@ export default function BrandStoryGallerySection() {
           <GalleryActions />
         </div>
 
+        <GalleryTiles />
         <GalleryCollage />
       </div>
     </section>
