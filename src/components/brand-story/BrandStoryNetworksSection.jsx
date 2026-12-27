@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import SectionHeading from "@/components/ui/SectionHeading";
+import ChevronIcon from "@/components/product-collections/ChevronIcon";
 import { libreBaskervilleRegular, libreBaskervilleMedium } from "@/app/fonts";
 
 const networks = [
@@ -22,38 +23,37 @@ const networks = [
   },
 ];
 
-function ChevronIcon({ direction }) {
+function SliderButton({ direction, onClick, disabled }) {
+  const isPrevious = direction === "previous";
+
   return (
-    <svg
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      aria-hidden="true"
-      className={direction === "left" ? "rotate-180" : ""}
+    <button
+      type="button"
+      aria-label={isPrevious ? "Previous partnership" : "Next partnership"}
+      onClick={onClick}
+      disabled={disabled}
+      className={`flex size-[52px] items-center justify-center rounded-full border border-[#1A1A1A] bg-white text-[#1A1A1A] enabled:hover:border-[#00A14B] enabled:hover:bg-[#00A14B] enabled:hover:text-white enabled:hover:shadow-[0_7px_15px_rgba(0,161,75,0.4)] disabled:opacity-40 disabled:shadow-none ${
+        isPrevious ? "" : "shadow-[0_7px_15px_rgba(0,161,75,0.4)]"
+      }`}
     >
-      <path
-        d="M9 6L15 12L9 18"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+      <ChevronIcon
+        className={`size-[22px] ${isPrevious ? "rotate-90" : "-rotate-90"}`}
       />
-    </svg>
+    </button>
   );
 }
 
 function NetworkCard({ item, onOpen }) {
   return (
     <article className="w-[82%] shrink-0 snap-start md:w-[65%] xl:w-[37.5cqw]">
-      <div className="relative aspect-square w-full overflow-hidden rounded-xl">
+      <div className="concern-image relative aspect-square w-full overflow-hidden rounded-xl">
         <Image
           src={item.image}
           alt={item.alt}
           fill
           draggable={false}
           sizes="(min-width: 1920px) 600px, (min-width: 1280px) 31.25vw, 80vw"
-          className="pointer-events-none select-none object-cover"
+          className="concern-zoom pointer-events-none select-none object-cover"
         />
       </div>
 
@@ -74,7 +74,8 @@ function NetworkCard({ item, onOpen }) {
           type="button"
           onClick={onOpen}
           aria-label={`View ${item.title}`}
-          className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#00A14B] text-white transition-all duration-300 hover:scale-105 hover:bg-[#007F3B]"
+          aria-haspopup="dialog"
+          className="formula-pill flex size-10 shrink-0 items-center justify-center rounded-full bg-[#00A14B] text-white hover:bg-[#007F3B]"
         >
           <svg
             width="22"
@@ -97,6 +98,42 @@ function NetworkCard({ item, onOpen }) {
   );
 }
 
+function NetworkPreview({ dialogRef, item }) {
+  return (
+    <dialog
+      ref={dialogRef}
+      aria-label={item?.title || "Partnership image preview"}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) {
+          dialogRef.current?.close();
+        }
+      }}
+      className="fixed inset-0 m-auto w-[90vw] max-w-[800px] overflow-hidden rounded-2xl bg-white p-3 backdrop:bg-black/60"
+    >
+      {item && (
+        <div className="relative">
+          <Image
+            src={item.image}
+            alt={item.alt}
+            width={800}
+            height={800}
+            className="max-h-[80vh] w-full rounded-xl object-contain"
+          />
+
+          <button
+            type="button"
+            aria-label="Close image"
+            onClick={() => dialogRef.current?.close()}
+            className="formula-pill absolute top-3 right-3 flex size-10 items-center justify-center rounded-full bg-white text-2xl text-black shadow-md hover:bg-[#009344] hover:text-white"
+          >
+            ×
+          </button>
+        </div>
+      )}
+    </dialog>
+  );
+}
+
 export default function BrandStoryNetworksSection() {
   const sliderRef = useRef(null);
   const dialogRef = useRef(null);
@@ -108,9 +145,13 @@ export default function BrandStoryNetworksSection() {
   function getSlideWidth() {
     const slider = sliderRef.current;
 
-    if (!slider || slider.children.length < 2) return 0;
+    if (!slider || networks.length < 2) return 0;
 
     return slider.children[1].offsetLeft - slider.children[0].offsetLeft;
+  }
+
+  function clampIndex(index) {
+    return Math.max(0, Math.min(index, networks.length - 1));
   }
 
   function scrollToSlide(index) {
@@ -118,7 +159,7 @@ export default function BrandStoryNetworksSection() {
 
     if (!slider) return;
 
-    const nextIndex = Math.max(0, Math.min(index, networks.length - 1));
+    const nextIndex = clampIndex(index);
 
     slider.scrollTo({
       left: nextIndex * getSlideWidth(),
@@ -136,7 +177,7 @@ export default function BrandStoryNetworksSection() {
 
     const index = Math.round(slider.scrollLeft / slideWidth);
 
-    setActiveIndex(Math.max(0, Math.min(index, networks.length - 1)));
+    setActiveIndex(clampIndex(index));
   }
 
   function handlePointerDown(event) {
@@ -149,6 +190,8 @@ export default function BrandStoryNetworksSection() {
     }
 
     const slider = sliderRef.current;
+
+    if (!slider) return;
 
     dragRef.current = {
       startX: event.clientX,
@@ -186,9 +229,23 @@ export default function BrandStoryNetworksSection() {
     slider.style.cursor = "";
 
     const nextIndex =
-      Math.abs(distance) > 50 ? index + Math.sign(distance) : index;
+      event.type !== "pointercancel" && Math.abs(distance) > 50
+        ? index + Math.sign(distance)
+        : index;
 
     scrollToSlide(nextIndex);
+  }
+
+  function handleKeyDown(event) {
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      scrollToSlide(activeIndex + 1);
+    }
+
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      scrollToSlide(activeIndex - 1);
+    }
   }
 
   function openImage(item) {
@@ -200,7 +257,7 @@ export default function BrandStoryNetworksSection() {
     <section className="relative w-full overflow-hidden bg-white pb-20 xl:pb-[100px]">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-[10%] top-0 h-full w-[65%] bg-[radial-gradient(ellipse_at_center,rgba(231,248,238,0.6),transparent_72%)]"
+        className="pointer-events-none absolute top-0 -left-[10%] h-full w-[65%] bg-[radial-gradient(ellipse_at_center,rgba(231,248,238,0.6),transparent_72%)]"
       />
 
       <div className="site-container relative @container">
@@ -220,63 +277,51 @@ export default function BrandStoryNetworksSection() {
               </p>
             </div>
 
-            <div className="flex w-full items-center justify-between">
+            <div
+              data-reveal
+              className="flex w-full items-center justify-between"
+            >
               <div
                 aria-live="polite"
+                aria-atomic="true"
                 className={`${libreBaskervilleRegular.className} text-2xl tracking-[-0.04em] text-[#2A313A] xl:text-[29px]`}
               >
                 {activeIndex + 1}/ {networks.length}
               </div>
 
               <div className="flex items-center gap-[29px]">
-                <button
-                  type="button"
-                  aria-label="Previous partnership"
+                <SliderButton
+                  direction="previous"
                   onClick={() => scrollToSlide(activeIndex - 1)}
                   disabled={activeIndex === 0}
-                  className="flex size-[52px] cursor-pointer items-center justify-center rounded-full border border-[#1A1A1A] bg-white text-[#1A1A1A] transition-all duration-300 enabled:hover:border-[#00A14B] enabled:hover:bg-[#00A14B] enabled:hover:text-white enabled:hover:shadow-[0_7px_15px_rgba(0,161,75,0.4)] disabled:cursor-default disabled:opacity-40"
-                >
-                  <ChevronIcon direction="left" />
-                </button>
+                />
 
-                <button
-                  type="button"
-                  aria-label="Next partnership"
+                <SliderButton
+                  direction="next"
                   onClick={() => scrollToSlide(activeIndex + 1)}
                   disabled={activeIndex === networks.length - 1}
-                  className="flex size-[52px] cursor-pointer items-center justify-center rounded-full border border-[#1A1A1A] bg-white text-[#1A1A1A] shadow-[0_7px_15px_rgba(0,161,75,0.4)] transition-all duration-300 enabled:hover:border-[#00A14B] enabled:hover:bg-[#00A14B] enabled:hover:text-white disabled:cursor-default disabled:opacity-40 disabled:shadow-none"
-                >
-                  <ChevronIcon direction="right" />
-                </button>
+                />
               </div>
             </div>
           </div>
 
           <div
-            data-no-animation
+            data-reveal
             className="relative min-w-0 xl:w-[calc(100%+max(0px,(100vw-100cqw)/2))]"
           >
             <div
               ref={sliderRef}
+              data-no-animation
               role="region"
               aria-label="Innsaei partnerships"
+              aria-roledescription="carousel"
               tabIndex={0}
               onScroll={handleScroll}
               onPointerDown={handlePointerDown}
               onPointerMove={handlePointerMove}
               onPointerUp={handlePointerUp}
               onPointerCancel={handlePointerUp}
-              onKeyDown={(event) => {
-                if (event.key === "ArrowRight") {
-                  event.preventDefault();
-                  scrollToSlide(activeIndex + 1);
-                }
-
-                if (event.key === "ArrowLeft") {
-                  event.preventDefault();
-                  scrollToSlide(activeIndex - 1);
-                }
-              }}
+              onKeyDown={handleKeyDown}
               className="flex w-full cursor-grab snap-x snap-mandatory items-start gap-5 overflow-x-auto overscroll-x-contain select-none [scrollbar-width:none] md:gap-8 xl:gap-[3cqw] [&::-webkit-scrollbar]:hidden"
             >
               {networks.map((item) => (
@@ -301,36 +346,7 @@ export default function BrandStoryNetworksSection() {
         </div>
       </div>
 
-      <dialog
-        ref={dialogRef}
-        onClick={(event) => {
-          if (event.target === event.currentTarget) {
-            dialogRef.current?.close();
-          }
-        }}
-        className="fixed inset-0 m-auto w-[90vw] max-w-[800px] overflow-hidden rounded-2xl bg-white p-3 backdrop:bg-black/60"
-      >
-        {selectedItem && (
-          <div className="relative">
-            <Image
-              src={selectedItem.image}
-              alt={selectedItem.alt}
-              width={800}
-              height={800}
-              className="max-h-[80vh] w-full rounded-xl object-contain"
-            />
-
-            <button
-              type="button"
-              aria-label="Close image"
-              onClick={() => dialogRef.current?.close()}
-              className="absolute top-3 right-3 flex size-10 cursor-pointer items-center justify-center rounded-full bg-white text-2xl text-black shadow-md"
-            >
-              ×
-            </button>
-          </div>
-        )}
-      </dialog>
+      <NetworkPreview dialogRef={dialogRef} item={selectedItem} />
     </section>
   );
 }
