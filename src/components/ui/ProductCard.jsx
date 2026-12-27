@@ -26,25 +26,19 @@ function ProductRating({ rating }) {
 }
 
 export default function ProductCard({ product }) {
-  const {
-    name,
-    image,
-    imageAlt,
-    description,
-    price,
-    volume,
-    rating,
-    badge,
-    href,
-  } = product;
+  const { slug, name, image, description, price, volume, rating, badge } =
+    product;
 
   return (
     <article className="group flex h-full flex-col rounded-lg bg-white p-2 transition-shadow duration-300 md:p-3 hover:shadow-[0_112px_45px_rgba(158,158,158,0.01),0_63px_38px_rgba(158,158,158,0.05),0_28px_28px_rgba(158,158,158,0.09),0_7px_15px_rgba(158,158,158,0.1)]">
-      <Link href={href} className="flex h-full flex-col gap-2 rounded-lg">
+      <Link
+        href={`/product-collections/${slug}`}
+        className="flex h-full flex-col gap-2 rounded-lg"
+      >
         <div className="relative aspect-square w-full overflow-hidden rounded-t-[8.28px] bg-[#F0F1F3]">
           <Image
             src={image}
-            alt={imageAlt}
+            alt={name}
             fill
             sizes="(min-width: 1920px) 352px, (min-width: 1280px) 22vw, (min-width: 768px) 30vw, 45vw"
             className="object-cover object-[center_75%] transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.098]"

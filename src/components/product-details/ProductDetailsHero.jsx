@@ -4,7 +4,7 @@ import ProductGallery from "./ProductGallery";
 import ProductPreview from "./ProductPreview";
 import ProductStores from "./ProductStores";
 
-export default function ProductDetailsHero() {
+export default function ProductDetailsHero({ product }) {
   return (
     <section
       data-no-animation
@@ -24,12 +24,12 @@ export default function ProductDetailsHero() {
       >
         <ProductGallery />
 
-        <ProductPreview />
+        <ProductPreview product={product} />
 
         <div className="absolute inset-x-0 bottom-4 flex flex-col gap-3 rounded-lg bg-[#4B5B63]/40 px-4 py-5 backdrop-blur-[12px] md:right-auto md:bottom-8 md:w-[480px] md:rounded-none md:bg-transparent md:p-0 md:backdrop-blur-none xl:bottom-[10%] xl:w-[42%] xl:gap-[1.5cqw]">
           <div className="flex flex-col xl:gap-[0.5cqw]">
-            <p className="hero-heading text-sm leading-[1.3] font-medium tracking-[-0.02em] text-[#14153D] xl:text-[1.75cqw]">
-              Innsaei Salicylic Acid Acne Cleansing Foam
+            <p className="hero-heading text-xs md:text-sm leading-[1.3] font-medium tracking-[-0.02em] text-[#14153D] xl:text-[1.75cqw]">
+              {product.name}
             </p>
 
             <h1
@@ -47,7 +47,7 @@ export default function ProductDetailsHero() {
           </p>
         </div>
 
-        <ProductStores />
+        <ProductStores price={product.price} />
       </div>
     </section>
   );

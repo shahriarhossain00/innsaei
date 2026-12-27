@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import MostLovedProducts from "@/components/homepage/MostLovedProducts";
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
@@ -6,13 +7,23 @@ import FrequentQuestions from "@/components/product-details/FrequentQuestions";
 import InsideFormula from "@/components/product-details/InsideFormula";
 import ProductDetailsHero from "@/components/product-details/ProductDetailsHero";
 import ThoughtfulCare from "@/components/product-details/ThoughtfulCare";
+import { getProduct, products } from "@/data/products";
 
-export default function ProductDetailsPage() {
+export function generateStaticParams() {
+  return products.map(({ slug }) => ({ slug }));
+}
+
+export default async function ProductDetailsPage({ params }) {
+  const { slug } = await params;
+  const product = getProduct(slug);
+
+  if (!product) notFound();
+
   return (
     <>
       <main className="relative flex-1 bg-[#FBFFF6]">
         <Navbar />
-        <ProductDetailsHero />
+        <ProductDetailsHero product={product} />
         <InsideFormula />
         <div className="soft-glow">
           <BrandPartners />

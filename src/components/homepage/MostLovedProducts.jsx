@@ -1,57 +1,9 @@
 import ExploreLink from "@/components/ui/ExploreLink";
 import ProductCard from "@/components/ui/ProductCard";
 import SectionHeading from "@/components/ui/SectionHeading";
+import { products } from "@/data/products";
 
-const products = [
-  {
-    id: 1,
-    name: "Innsaei Salicylic Acid Acne Solution Cleanser 250ml",
-    image: "/images/homepage/sunscreen.png",
-    imageAlt: "Innsaei Lightweight UV Sunscreen SPF 50+",
-    description: "Plumps, smooths, oil control",
-    price: 195,
-    volume: "250ml",
-    rating: 5,
-    badge: "New Arrival",
-    href: "/product-details/sunscreen",
-  },
-  {
-    id: 2,
-    name: "Innsaei Salicylic Acid Acne Solution Cleanser 250ml",
-    image: "/images/homepage/acne-cleanser.png",
-    imageAlt: "Innsaei Salicylic Acid Acne Cleansing Foam",
-    description: "Plumps, smooths, oil control",
-    price: 812,
-    volume: "250ml",
-    rating: 5,
-    badge: "New Arrival",
-    href: "/product-details/acne-cleanser",
-  },
-  {
-    id: 3,
-    name: "Innsaei Salicylic Acid Acne Solution Cleanser 250ml",
-    image: "/images/homepage/micellar-water.png",
-    imageAlt: "Innsaei Low pH Micellar Cleansing Water",
-    description: "Plumps, smooths, oil control",
-    price: 571,
-    volume: "250ml",
-    rating: 5,
-    badge: "Bestseller",
-    href: "/product-details/micellar-water",
-  },
-  {
-    id: 4,
-    name: "Innsaei Salicylic Acid Acne Solution Cleanser 250ml",
-    image: "/images/homepage/body-oil.png",
-    imageAlt: "Innsaei Pure Radiance Body Oil",
-    description: "Plumps, smooths, oil control",
-    price: 694,
-    volume: "250ml",
-    rating: 5,
-    badge: "New Arrival",
-    href: "/product-details/body-oil",
-  },
-];
+const mostLoved = products.slice(0, 4);
 
 export default function MostLovedProducts({ className = "bg-white" }) {
   return (
@@ -76,8 +28,8 @@ export default function MostLovedProducts({ className = "bg-white" }) {
           </div>
 
           <div className="grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-3 md:gap-6 xl:grid-cols-4 xl:gap-[2cqw] md:max-xl:[&>:nth-child(3)]:hidden">
-            {products.map((product) => (
-              <ProductCard key={product.id} product={product} />
+            {mostLoved.map((product) => (
+              <ProductCard key={product.slug} product={product} />
             ))}
           </div>
         </div>

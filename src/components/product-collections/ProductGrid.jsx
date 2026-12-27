@@ -1,53 +1,5 @@
 import ProductCard from "./ProductCard";
-
-const products = [
-  { id: 1, image: "homepage/sunscreen.png", badge: "New Arrival", price: 195 },
-  {
-    id: 2,
-    image: "homepage/acne-cleanser.png",
-    badge: "New Arrival",
-    price: 812,
-  },
-  {
-    id: 3,
-    image: "homepage/micellar-water.png",
-    badge: "Bestseller",
-    price: 571,
-  },
-  { id: 4, image: "homepage/body-oil.png", badge: "New Arrival", price: 694 },
-  {
-    id: 5,
-    image: "product-collections/low-ph-cleanser.png",
-    badge: "Bestseller",
-    price: 297,
-  },
-  {
-    id: 6,
-    image: "product-collections/niacinamide-serum.png",
-    badge: "New Arrival",
-    price: 387,
-  },
-  {
-    id: 7,
-    image: "product-collections/salicylic-serum.png",
-    badge: "Bestseller",
-    price: 220,
-  },
-  { id: 8, image: "homepage/sunscreen.png", badge: "New Arrival", price: 517 },
-  {
-    id: 9,
-    image: "homepage/acne-cleanser.png",
-    badge: "New Arrival",
-    price: 812,
-  },
-];
-
-const productDetails = {
-  name: "Innsaei Salicylic Acid Acne Solution Cleanser 250ml",
-  description: "Plumps, smooths, oil control",
-  volume: "250ml",
-  rating: 5,
-};
+import { products } from "@/data/products";
 
 function ProductLoader() {
   return (
@@ -83,15 +35,7 @@ export default function ProductGrid({ isLoading = false }) {
     <section className="site-container pt-3 md:pt-5 xl:pt-8">
       <div className="grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-3 md:gap-x-6 md:gap-y-8 xl:grid-cols-4 xl:gap-x-8 xl:gap-y-12 md:max-xl:[&>:last-child]:flex [&>:last-child]:hidden">
         {products.map((product) => (
-          <ProductCard
-            key={product.id}
-            product={{
-              ...productDetails,
-              ...product,
-              image: `/images/${product.image}`,
-              price: product.price.toFixed(2),
-            }}
-          />
+          <ProductCard key={product.slug} product={product} />
         ))}
       </div>
 

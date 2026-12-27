@@ -52,7 +52,7 @@ function StoreArrow() {
   );
 }
 
-function ProductPrice() {
+function ProductPrice({ price }) {
   return (
     <span className="flex flex-col items-start xl:gap-[0.25cqw]">
       <span className="text-xs leading-4 font-medium tracking-[-0.02em] text-[#F0F1F3] xl:text-[1cqw] xl:leading-[1.625]">
@@ -69,14 +69,14 @@ function ProductPrice() {
         />
 
         <span className="text-[17px] xl:text-[1.655cqw] leading-[1.2] font-medium text-white">
-          390.00
+          {price.toFixed(2)}
         </span>
       </span>
     </span>
   );
 }
 
-export default function ProductStores() {
+export default function ProductStores({ price }) {
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef(null);
   const buttonRef = useRef(null);
@@ -104,7 +104,7 @@ export default function ProductStores() {
         onClick={() => setIsOpen((previous) => !previous)}
         className="store-trigger product-glass flex h-[50px] w-[195px] items-center justify-between rounded-full py-2 pr-2 pl-5 xl:h-[5.375cqw] xl:w-[18.6875cqw] xl:rounded-[1.25cqw] xl:py-[0.75cqw] xl:pr-[0.75cqw] xl:pl-[2cqw]"
       >
-        <ProductPrice />
+        <ProductPrice price={price} />
 
         <span className="size-8 shrink-0 xl:size-[3.875cqw]">
           <StoreArrow />
@@ -164,7 +164,7 @@ export default function ProductStores() {
           onClick={close}
           className="flex h-14 w-full items-center justify-between border-t border-white/30 bg-white/20 px-4 xl:h-[5.375cqw] xl:px-[1cqw]"
         >
-          <ProductPrice />
+          <ProductPrice price={price} />
 
           <span className="flex flex-col items-end gap-[0.25cqw]">
             <Image

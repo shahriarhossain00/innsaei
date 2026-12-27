@@ -13,7 +13,7 @@ const shareOptions = [
   { name: "Imo", icon: "share-imo.png" },
 ];
 
-export default function ShareProduct() {
+export default function ShareProduct({ title }) {
   const dialogRef = useRef(null);
   const [message, setMessage] = useState("");
 
@@ -38,7 +38,6 @@ export default function ShareProduct() {
   async function handleShare(platform) {
     const url = window.location.href;
     const encodedUrl = encodeURIComponent(url);
-    const title = "Innsaei Salicylic Acid Acne Cleansing Foam";
 
     const links = {
       WhatsApp: `https://wa.me/?text=${encodeURIComponent(`${title} ${url}`)}`,
