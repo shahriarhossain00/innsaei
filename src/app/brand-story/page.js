@@ -1,25 +1,43 @@
 import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
 import BrandStoryHero from "@/components/brand-story/BrandStoryHero";
+import BrandStoryStatsSection from "@/components/brand-story/BrandStoryStatsSection";
+import BrandStoryAboutSection from "@/components/brand-story/BrandStoryAboutSection";
+import BrandStoryGallerySection from "@/components/brand-story/BrandStoryGallerySection";
+import BrandStoryNetworksSection from "@/components/brand-story/BrandStoryNetworksSection";
 
 export default function BrandStoryPage() {
   return (
-    <main className="relative flex-1">
-      <Navbar variant="brand-story" />
+    <>
+      <main className="relative flex-1 bg-[#FBFFF6]">
+        <Navbar variant="brand-story" />
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none relative z-20 -mb-[92px] h-[92px] w-full"
-      >
         <div
-          className="h-full w-full"
-          style={{
-            filter: "blur(93.5px)",
-            backgroundColor: "rgba(0, 0, 0, 0.15)",
-          }}
-        />
-      </div>
+          aria-hidden="true"
+          className="pointer-events-none relative z-20 -mb-[92px] h-[92px] w-full"
+        >
+          <div
+            className="h-full w-full"
+            style={{
+              filter: "blur(93.5px)",
+              backgroundColor: "rgba(0, 0, 0, 0.15)",
+            }}
+          />
+        </div>
 
-      <BrandStoryHero />
-    </main>
+        <BrandStoryHero />
+        <BrandStoryStatsSection />
+        <BrandStoryAboutSection />
+        <BrandStoryGallerySection />
+        <BrandStoryNetworksSection />
+
+        <div
+          aria-hidden="true"
+          className="h-16 w-full bg-[#FBFFF6] md:h-24 xl:h-[130px]"
+        />
+      </main>
+
+      <Footer />
+    </>
   );
 }

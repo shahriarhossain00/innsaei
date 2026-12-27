@@ -8,32 +8,32 @@ const galleryItems = [
     image: "/images/brand-story/hydration.png",
     mask: "/images/brand-story/hydration-mask.svg",
     labelClass: "bg-[#F284AE]",
-    position: "top-[45%] -left-[35%] -translate-y-1/2",
-    rotation: "md:-rotate-2",
+    imagePosition: "md:left-0",
+    labelPosition: "md:top-[59.5%] md:-left-[9%]",
   },
   {
     label: "Skincare",
     image: "/images/brand-story/skincare.png",
     mask: "/images/brand-story/skincare-mask.svg",
     labelClass: "bg-[#60C6FD]",
-    position: "top-[9%] -left-[4%]",
-    rotation: "md:rotate-2",
+    imagePosition: "md:left-[24.23%]",
+    labelPosition: "md:top-[16.5%] md:-left-[4%]",
   },
   {
     label: "Movement",
     image: "/images/brand-story/movement.png",
     mask: "/images/brand-story/movement-mask.svg",
     labelClass: "bg-[#CBBB1D]",
-    position: "top-[52%] -left-[35%] -translate-y-1/2",
-    rotation: "md:-rotate-2",
+    imagePosition: "md:left-[48.47%]",
+    labelPosition: "md:top-[62%] md:-left-[4.5%]",
   },
   {
     label: "Preparation",
     image: "/images/brand-story/preparation.png",
     mask: "/images/brand-story/preparation-mask.svg",
     labelClass: "bg-[#2FCD95]",
-    position: "top-[18%] -left-[35%]",
-    rotation: "md:rotate-2",
+    imagePosition: "md:left-[72.71%]",
+    labelPosition: "md:top-[27%] md:left-[3.5%]",
   },
 ];
 
@@ -82,13 +82,12 @@ function CustomerProof() {
 
 function BrandGallery() {
   return (
-    <div className="relative mx-auto mt-10 w-full max-w-[1088px] px-5 md:px-0">
-      <div className="grid grid-cols-2 items-center gap-5 md:grid-cols-4 md:gap-0">
-        {galleryItems.map((item, index) => (
+    <div className="relative mx-auto mt-10 w-full md:w-[85%] md:max-w-[995.1px]">
+      <div className="relative grid grid-cols-2 gap-4 md:block md:aspect-[995.1/320]">
+        {galleryItems.map((item) => (
           <div
             key={item.label}
-            className={`relative aspect-[272/320] overflow-visible md:-mr-3 ${item.rotation}`}
-            style={{ zIndex: index + 1 }}
+            className={`relative aspect-[271.6/320] overflow-visible md:absolute md:top-0 md:h-full md:w-[27.29%] ${item.imagePosition}`}
           >
             <div
               className="relative size-full overflow-hidden"
@@ -107,13 +106,13 @@ function BrandGallery() {
                 src={item.image}
                 alt={item.label}
                 fill
-                sizes="(max-width: 768px) 45vw, 272px"
-                className="object-cover"
+                sizes="(max-width: 767px) 45vw, 272px"
+                className="object-cover object-center"
               />
             </div>
 
             <span
-              className={`absolute ${item.position} z-50 whitespace-nowrap rounded-[32px] px-4 py-[10px] text-2xl leading-[1.3] text-white shadow-sm ${libreBaskerville.className} ${item.labelClass}`}
+              className={`${libreBaskerville.className} ${item.labelClass} ${item.labelPosition} absolute z-20 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center whitespace-nowrap rounded-[32px] px-3 py-1.5 text-center text-sm font-normal italic leading-[1.3] tracking-[-0.02em] text-white max-md:left-1/2 max-md:top-[80%] md:px-4 md:py-[10px] md:text-[18px] lg:text-[22px] xl:text-[24px]`}
             >
               {item.label}
             </span>
@@ -127,9 +126,8 @@ function BrandGallery() {
 function BrandIntroduction() {
   return (
     <div className="flex w-full flex-col items-start justify-between gap-8 xl:min-h-[293px] xl:flex-row xl:items-end xl:gap-5">
-      
       <div className="w-full max-w-[423px] shrink-0">
-        <p className="text-[18px] leading-[28px] font-normal tracking-[-0.02em] text-[#2A313A]">
+        <p className="text-[18px] font-normal leading-[28px] tracking-[-0.02em] text-[#2A313A]">
           Innsaei was born from a simple belief that everyone deserves skincare
           that is honest, effective, and kind to the earth.
         </p>
@@ -142,7 +140,6 @@ function BrandIntroduction() {
         </Link>
       </div>
 
-      
       <Image
         src="/images/brand-story/innsaei-mask.png"
         alt=""
@@ -162,11 +159,11 @@ export default function BrandStoryHero() {
 
       <div className="site-container">
         <div className="flex flex-col gap-7 xl:flex-row xl:items-start xl:justify-between">
-          <h1 className="max-w-[1100px] text-[clamp(38px,3.125vw,60px)] leading-[1.2] font-semibold tracking-[-0.035em] text-[#14153D]">
+          <h1 className="max-w-[1100px] text-[clamp(38px,3.125vw,60px)] font-semibold leading-[1.2] tracking-[-0.035em] text-[#14153D]">
             <span className="block">True beauty flows from harmony</span>
 
             <span
-              className={`${libreBaskerville.className} mt-1 block text-[clamp(36px,3.75vw,72px)] leading-[1.3] font-normal tracking-[-0.025em]`}
+              className={`${libreBaskerville.className} mt-1 block text-[clamp(36px,3.75vw,72px)] font-normal leading-[1.3] tracking-[-0.025em]`}
             >
               between nature, science, &amp; self
             </span>
