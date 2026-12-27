@@ -19,7 +19,6 @@ function SearchField({ className = "", autoFocus = false }) {
       className={`h-9 items-center gap-2.5 border-b border-ink focus-within:border-primary ${className}`}
     >
       <Image src="/icons/search.svg" alt="" width={20} height={20} />
-
       <input
         type="text"
         inputMode="search"
@@ -63,7 +62,16 @@ export default function Navbar({ variant = "home" }) {
   const [openPanel, setOpenPanel] = useState(null);
   const headerRef = useRef(null);
   const closePanel = useCallback(() => setOpenPanel(null), []);
+
   const isListing = variant === "listing";
+  const isBrandStory = variant === "brand-story";
+  const isFullWidth = isListing || isBrandStory;
+
+  const activeHref = isListing
+    ? "/product-collections"
+    : isBrandStory
+      ? "/brand-story"
+      : null;
 
   useDismiss(headerRef, openPanel !== null, closePanel);
 
@@ -74,14 +82,14 @@ export default function Navbar({ variant = "home" }) {
     <header
       ref={headerRef}
       className={`site-header z-30 ${
-        isListing
+        isFullWidth
           ? "relative w-full bg-white"
           : "absolute inset-x-0 top-4 xl:top-6"
       }`}
     >
       <div
         className={`site-container relative flex h-12 items-center justify-between xl:h-[92px] ${
-          isListing ? "" : "rounded-[64px] bg-white/90 px-5 md:px-7 xl:px-10"
+          isFullWidth ? "" : "rounded-[64px] bg-white/90 px-5 md:px-7 xl:px-10"
         }`}
       >
         <Link href="/" aria-label="Innsaei Home" className="nav-logo">
@@ -100,7 +108,7 @@ export default function Navbar({ variant = "home" }) {
         >
           <ul className="hidden items-center gap-6 xl:flex">
             {navLinks.map(({ label, href }) => {
-              const active = isListing && href === "/product-collections";
+              const active = href === activeHref;
 
               return (
                 <li key={href}>
