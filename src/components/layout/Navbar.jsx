@@ -116,9 +116,7 @@ export default function Navbar({ variant = "home" }) {
                     href={href}
                     aria-current={active ? "page" : undefined}
                     className={`nav-link text-lg leading-7 font-medium ${
-                      active
-                        ? "text-[#007235] underline decoration-[#004420] underline-offset-4"
-                        : ""
+                      active ? "text-[#007235]" : ""
                     }`}
                   >
                     {label}

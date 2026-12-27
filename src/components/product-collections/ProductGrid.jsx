@@ -32,7 +32,7 @@ function ProductLoader() {
 
 export default function ProductGrid({ isLoading = false }) {
   return (
-    <section className="site-container pt-3 md:pt-5 xl:pt-8">
+    <section className="site-container pt-3 pb-10 md:pt-5 xl:pt-8 xl:pb-20">
       <div className="grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-3 md:gap-x-6 md:gap-y-8 xl:grid-cols-4 xl:gap-x-8 xl:gap-y-12 md:max-xl:[&>:last-child]:flex [&>:last-child]:hidden">
         {products.map((product) => (
           <ProductCard key={product.slug} product={product} />

@@ -12,7 +12,7 @@ export default function ProductCollectionsPage() {
       <main className="flex-1 bg-[#FBFFF6]">
         <ProductListingHero />
         <ProductFilters />
-        <ProductGrid isLoading />
+        <ProductGrid/>
       </main>
 
       <Footer variant="listing" />
