@@ -20,12 +20,12 @@ const featureImages = [
   {
     src: "/images/product-details/formula-face.png",
     alt: "Smiling woman with a sun drawn in sunscreen on her cheek",
-    className: "h-[87%] w-[42%]",
+    className: "right-[3.2%] w-[72.4%]",
   },
   {
     src: "/images/product-details/formula-hand.png",
     alt: "Cream being applied to the back of a hand",
-    className: "h-[81%] w-[44%]",
+    className: "right-[2.3%] w-[66.8%]",
   },
 ];
 
@@ -167,16 +167,15 @@ export default function InsideFormula() {
                 data-visible={
                   isOpen && activeIndex % featureImages.length === index
                 }
-                className={[
-                  "formula-image absolute right-[8%] bottom-0",
-                  className,
-                ].join(" ")}
+                className={["formula-image absolute inset-y-0", className].join(
+                  " ",
+                )}
               >
                 <Image
                   src={src}
                   alt={alt}
                   fill
-                  sizes="(min-width: 768px) 38vw, 45vw"
+                  sizes="(min-width: 1280px) 61vw, 73vw"
                   className="object-contain object-bottom"
                 />
               </div>
