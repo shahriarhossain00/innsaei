@@ -51,3 +51,17 @@ export const poppins = Poppins({
   weight: "400",
   display: "swap",
 });
+
+export const libreBaskervilleSemiBoldItalic = Libre_Baskerville({
+  subsets: ["latin"],
+  weight: "600",
+  style: "italic",
+  display: "swap",
+});
+
+export const libreBaskervilleMediumItalic = Libre_Baskerville({
+  subsets: ["latin"],
+  weight: "500",
+  style: "italic",
+  display: "swap",
+});

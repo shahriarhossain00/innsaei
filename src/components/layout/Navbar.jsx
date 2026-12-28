@@ -10,7 +10,7 @@ const navLinks = [
   { label: "Brand Story", href: "/brand-story" },
   { label: "Ingredients", href: "/ingredients" },
   { label: "Articles", href: "/articles" },
-  { label: "Contact Us", href: "/contact-us" },
+  { label: "Contact Us", href: "/contact" },
 ];
 
 function SearchField({ className = "", autoFocus = false }) {
@@ -63,15 +63,14 @@ export default function Navbar({ variant = "home" }) {
   const headerRef = useRef(null);
   const closePanel = useCallback(() => setOpenPanel(null), []);
 
-  const isListing = variant === "listing";
-  const isBrandStory = variant === "brand-story";
-  const isFullWidth = isListing || isBrandStory;
+  const activeRoutes = {
+    listing: "/product-collections",
+    "brand-story": "/brand-story",
+    contact: "/contact",
+  };
 
-  const activeHref = isListing
-    ? "/product-collections"
-    : isBrandStory
-      ? "/brand-story"
-      : null;
+  const activeHref = activeRoutes[variant] ?? null;
+  const isFullWidth = Boolean(activeHref);
 
   useDismiss(headerRef, openPanel !== null, closePanel);
 

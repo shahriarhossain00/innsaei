@@ -186,7 +186,7 @@ export default function BrandStoryStatsSection() {
             <ExploreLink className="mt-3 md:mt-1.5 xl:hidden" />
 
             <Link
-              href="/contact-us"
+              href="/contact"
               className="text-link mt-3 hidden xl:inline-flex items-center gap-2 border-b-2 border-current py-2 text-sm font-medium leading-none text-[#004420] no-underline"
             >
               Contact Us

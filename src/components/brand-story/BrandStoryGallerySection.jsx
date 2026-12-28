@@ -36,7 +36,7 @@ function GalleryActions() {
       </PrimaryButton>
 
       <Link
-        href="/contact-us"
+        href="/contact"
         className="text-link inline-flex h-11 min-w-[180px] items-center justify-center gap-3 rounded-lg border-[1.5px] border-[#E5E5E5] bg-gradient-to-b from-[#E8E8E8] to-white px-6 text-base font-medium tracking-[-0.02em] text-[#1A1A1A] shadow-[0_4px_4px_rgba(186,186,186,0.2)] max-md:px-3 hover:shadow-[0_10px_24px_rgba(0,0,0,0.12)] md:h-12 xl:h-14 xl:w-[213px] xl:text-lg"
       >
         Contact Us

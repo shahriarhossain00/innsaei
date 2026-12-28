@@ -62,7 +62,7 @@ function QuestionItem({ title, answer, isOpen, onToggle }) {
   );
 }
 
-export default function FrequentQuestions() {
+export default function FrequentQuestions({ contactHref = "/contact" }) {
   const [category, setCategory] = useState(categories[0]);
   const [openId, setOpenId] = useState(0);
 
@@ -110,7 +110,7 @@ export default function FrequentQuestions() {
                 </p>
 
                 <Link
-                  href="/contact-us"
+                  href={contactHref}
                   className="text-link mt-[0.75cqw] text-[1.25cqw] tracking-[-0.02em] text-[#00A14B] underline underline-offset-4"
                 >
                   Contact Us &gt;
