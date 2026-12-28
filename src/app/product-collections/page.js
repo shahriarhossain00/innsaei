@@ -15,7 +15,7 @@ export default function ProductCollectionsPage() {
         <ProductGrid />
       </main>
 
-      <Footer variant="listing" />
+      <Footer />
     </>
   );
 }

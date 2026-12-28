@@ -98,58 +98,6 @@ function SocialLinks() {
   );
 }
 
-function ListingFooterColumns() {
-  return (
-    <div className="grid grid-cols-3 gap-8 lg:gap-12 xl:gap-16">
-      <div className="flex flex-col items-start gap-4">
-        <h3 className="font-serif text-2xl italic leading-[1.3]">Navigation</h3>
-
-        <ul className={`${poppins.className} flex flex-col gap-4 text-xl`}>
-          {footerLinks.map(({ label, href }) => (
-            <li key={label}>
-              <Link href={href} className="footer-link">
-                {label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <div className="flex flex-col items-start gap-6">
-        <h3 className="font-serif text-2xl italic leading-[1.3]">Support</h3>
-
-        <ul className="flex flex-col gap-4 text-xl">
-          <li>
-            <Link href="/privacy-policy" className="footer-link">
-              Privacy Policy
-            </Link>
-          </li>
-
-          <li>
-            <Link href="/terms-and-conditions" className="footer-link">
-              Terms & Condition
-            </Link>
-          </li>
-        </ul>
-      </div>
-
-      <div className="flex flex-col items-start gap-6">
-        <h3 className="font-serif text-2xl italic leading-[1.3]">Contact</h3>
-
-        <div className="flex flex-col gap-4 text-lg">
-          <a href="mailto:info@innsaei.skin" className="footer-link">
-            info@innsaei.skin
-          </a>
-
-          <a href="tel:+8801959499234" className="footer-link">
-            +8801959499234
-          </a>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function FooterArtwork() {
   return (
     <div className="relative mx-auto aspect-[1920/664] w-full max-w-[1920px] overflow-hidden">
@@ -181,37 +129,11 @@ function FooterArtwork() {
   );
 }
 
-export default function Footer({ variant = "home" }) {
-  const isListing = variant === "listing";
-
+export default function Footer() {
   return (
-    <footer
-      className={`overflow-hidden bg-[#F4F3EF] pt-6 text-[#1A1A1A] md:pt-8 ${
-        isListing ? "xl:pt-12" : "xl:pt-16"
-      }`}
-    >
+    <footer className="overflow-hidden bg-[#F4F3EF] pt-6 text-[#1A1A1A] md:pt-8 xl:pt-16">
       <div className="site-container">
-        {isListing && (
-          <div className="hidden grid-cols-2 items-start gap-12 xl:grid">
-            <div className="flex flex-col items-start gap-12">
-              <p className="max-w-[545px] text-xl leading-7 tracking-[-0.02em]">
-                Discover everyday skincare made with premium
-                <br />
-                Ingredients for soft, fresh, and naturally healthy-looking skin
-              </p>
-
-              <SocialLinks />
-            </div>
-
-            <ListingFooterColumns />
-          </div>
-        )}
-
-        <div
-          className={`flex flex-col gap-4 md:gap-8 xl:gap-12 ${
-            isListing ? "xl:hidden" : ""
-          }`}
-        >
+        <div className="flex flex-col gap-4 md:gap-8 xl:gap-12">
           <div className="flex flex-col-reverse items-center justify-between gap-8 md:flex-row md:gap-5">
             <p className="max-w-[545px] text-center text-sm leading-5 tracking-[-0.02em] md:max-w-[290px] md:text-left md:text-base md:leading-[26px] xl:max-w-[545px] xl:text-xl xl:leading-7">
               Discover everyday skincare made with premium
