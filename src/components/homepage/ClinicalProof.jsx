@@ -66,7 +66,7 @@ export default function ClinicalProof() {
           <span
             className={`${libreBaskerville.className} block font-normal italic`}
           >
-            by Dermatologists
+            by Dermatologist
           </span>
         </h2>
 

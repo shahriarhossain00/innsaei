@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
-import ChevronIcon from "./ChevronIcon";
+import ChevronIcon from "@/components/ui/ChevronIcon";
 
 export default function FilterSheet({ filters, total }) {
   const dialogRef = useRef(null);

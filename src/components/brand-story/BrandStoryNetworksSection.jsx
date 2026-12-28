@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import SectionHeading from "@/components/ui/SectionHeading";
-import ChevronIcon from "@/components/product/ChevronIcon";
+import ChevronIcon from "@/components/ui/ChevronIcon";
 import { libreBaskervilleRegular, libreBaskervilleMedium } from "@/app/fonts";
 
 const networks = [

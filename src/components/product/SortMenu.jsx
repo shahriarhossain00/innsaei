@@ -2,7 +2,7 @@
 
 import { useCallback, useRef, useState } from "react";
 import useDismiss from "@/hooks/useDismiss";
-import ChevronIcon from "./ChevronIcon";
+import ChevronIcon from "@/components/ui/ChevronIcon";
 
 const sortOptions = ["All Products", "New Arrival", "Best Seller"];
 

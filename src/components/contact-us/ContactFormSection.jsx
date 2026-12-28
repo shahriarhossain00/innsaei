@@ -1,5 +1,6 @@
 "use client";
 
+import { socialUrls } from "@/data/socialLinks";
 import Image from "next/image";
 import { useState } from "react";
 import {
@@ -11,17 +12,17 @@ const socialLinks = [
   {
     name: "Instagram",
     icon: "/images/contact-us/contact-instagram.svg",
-    href: "https://www.instagram.com/",
+    href: socialUrls.Instagram,
   },
   {
     name: "Facebook",
     icon: "/images/contact-us/contact-facebook.svg",
-    href: "https://www.facebook.com/",
+    href: socialUrls.Facebook,
   },
   {
     name: "LinkedIn",
     icon: "/images/contact-us/contact-linkedin.svg",
-    href: "https://www.linkedin.com/",
+    href: socialUrls.LinkedIn,
   },
 ];
 

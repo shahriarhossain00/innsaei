@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { inter } from "@/app/fonts";
-import ChevronIcon from "./ChevronIcon";
+import ChevronIcon from "@/components/ui/ChevronIcon";
 import FilterSheet from "./FilterSheet";
 import SortMenu from "./SortMenu";
 

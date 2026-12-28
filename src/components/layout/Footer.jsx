@@ -1,3 +1,4 @@
+import { socialUrls } from "@/data/socialLinks";
 import Image from "next/image";
 import Link from "next/link";
 import { poppins } from "@/app/fonts";
@@ -29,22 +30,22 @@ const socialLinks = [
   {
     name: "Facebook",
     icon: "/icons/facebook.svg",
-    href: "https://www.facebook.com/",
+    href: socialUrls.Facebook,
   },
   {
     name: "TikTok",
     icon: "/icons/tiktok.svg",
-    href: "https://www.tiktok.com/",
+    href: socialUrls.TikTok,
   },
   {
     name: "Instagram",
     icon: "/icons/instagram.svg",
-    href: "https://www.instagram.com/",
+    href: socialUrls.Instagram,
   },
   {
     name: "X",
     icon: "/icons/x.svg",
-    href: "https://x.com/",
+    href: socialUrls.X,
   },
 ];
 
