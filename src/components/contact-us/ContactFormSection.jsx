@@ -51,7 +51,7 @@ const formFields = [
 
 function SocialLinks() {
   return (
-    <div className="flex items-center gap-4">
+    <div className="flex items-center gap-1.5 md:gap-2 xl:gap-4">
       {socialLinks.map(({ name, icon, href }) => (
         <a
           key={name}
@@ -59,14 +59,14 @@ function SocialLinks() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={name}
-          className="flex size-12 shrink-0 items-center justify-center rounded-full border border-[#475263]"
+          className="flex size-6 shrink-0 items-center justify-center rounded-full border border-[#475263] md:size-8 xl:size-12"
         >
           <Image
             src={icon}
             alt=""
             width={24}
             height={24}
-            className="size-6 object-contain"
+            className="size-3 object-contain md:size-4 xl:size-6"
           />
         </a>
       ))}
@@ -76,19 +76,18 @@ function SocialLinks() {
 
 function ContactInformation() {
   return (
-    <div className="flex w-full flex-col items-start justify-between gap-16 xl:min-h-[710px] xl:w-[49.2143%] xl:gap-5">
-      <div className="flex w-full flex-col items-start gap-8">
-        <h2 className="w-full text-[36px] font-medium leading-[1.3] tracking-[-0.02em] text-[#14153D] xl:text-[4cqw]">
-          <span className="block">We are always ready to</span>
-
+    <div className="flex w-full min-w-0 flex-col items-start justify-between gap-6 md:flex-1 md:gap-5 xl:min-h-[710px] xl:w-[49.2143%] xl:flex-none">
+      <div className="flex w-full flex-col items-start gap-2 md:gap-4 xl:gap-8">
+        <h2 className="w-full text-[24px] font-medium leading-[1.3] tracking-[-0.02em] text-[#14153D] md:text-[32px] lg:text-[40px] xl:text-[4cqw]">
+          <span className="xl:block">We are always ready to</span>{" "}
           <span
-            className={`${libreBaskervilleSemiBoldItalic.className} block font-semibold italic`}
+            className={`${libreBaskervilleSemiBoldItalic.className} font-semibold italic xl:block`}
           >
             answer your questions
           </span>
         </h2>
 
-        <p className="w-full text-[18px] font-normal leading-7 tracking-[-0.02em] text-[#475263]">
+        <p className="w-full text-[14px] font-normal leading-5 tracking-[-0.02em] text-[#475263] md:text-[16px] md:leading-[26px] xl:text-[18px] xl:leading-7">
           Innsaei was born from a simple belief that everyone deserves skincare
           that is honest, effective, and kind to the earth.
         </p>
@@ -96,40 +95,40 @@ function ContactInformation() {
 
       <div
         data-no-animation
-        className="relative z-10 flex w-full flex-col items-start gap-10"
+        className="relative z-10 flex w-full flex-col items-start gap-4 md:gap-6 xl:gap-10"
       >
-        <div className="flex w-full max-w-[403px] flex-col items-start gap-3">
+        <div className="flex w-full flex-col items-start gap-2 md:max-w-[312px] xl:max-w-[403px] xl:gap-3">
           <h3
-            className={`${libreBaskervilleMediumItalic.className} text-[20px] font-medium italic leading-[1.3] tracking-[-0.02em] text-[#5B6A7E]`}
+            className={`${libreBaskervilleMediumItalic.className} text-[16px] font-medium italic leading-[1.3] tracking-[-0.02em] text-[#5B6A7E] md:text-[18px] xl:text-[20px]`}
           >
             Location
           </h3>
 
-          <address className="text-[18px] font-medium not-italic leading-7 tracking-[-0.02em] text-[#2A313A]">
+          <address className="text-[14px] font-medium not-italic leading-5 tracking-[-0.02em] text-[#2A313A] md:text-[16px] md:leading-[26px] xl:text-[18px] xl:leading-7">
             Chardike Limited, Floor 11 (Lift 10), 163-164, Sonargaon Road,
             Hatirpool, Dhaka 1205
           </address>
         </div>
 
-        <div className="flex w-full flex-wrap items-center gap-8 xl:flex-nowrap xl:gap-[4.357cqw]">
-          <div className="flex flex-col items-start gap-3 xl:w-[49.64%]">
+        <div className="flex w-full flex-wrap items-end justify-between gap-5 xl:flex-nowrap xl:items-center xl:justify-start xl:gap-[4.357cqw]">
+          <div className="flex flex-col items-start gap-2 xl:w-[49.64%] xl:gap-3">
             <h3
-              className={`${libreBaskervilleMediumItalic.className} text-[20px] font-medium italic leading-[1.3] tracking-[-0.02em] text-[#5B6A7E]`}
+              className={`${libreBaskervilleMediumItalic.className} text-[16px] font-medium italic leading-[1.3] tracking-[-0.02em] text-[#5B6A7E] md:text-[18px] xl:text-[20px]`}
             >
               Email Us
             </h3>
 
             <a
               href="mailto:info@chardike.com"
-              className="text-link inline-block text-[18px] font-medium leading-7 tracking-[-0.02em] text-[#2A313A]"
+              className="text-link inline-block text-[14px] font-medium leading-5 tracking-[-0.02em] text-[#2A313A] md:text-[16px] md:leading-[26px] xl:text-[18px] xl:leading-7"
             >
               info@chardike.com
             </a>
           </div>
 
-          <div className="flex flex-col items-start gap-3">
+          <div className="flex flex-col items-start gap-1 md:gap-2 xl:gap-3">
             <h3
-              className={`${libreBaskervilleMediumItalic.className} text-[20px] font-medium italic leading-[1.3] tracking-[-0.02em] text-[#5B6A7E]`}
+              className={`${libreBaskervilleMediumItalic.className} text-[16px] font-medium italic leading-[1.3] tracking-[-0.02em] text-[#5B6A7E] md:text-[18px] xl:text-[20px]`}
             >
               Follow us on
             </h3>
@@ -173,7 +172,7 @@ function ContactForm() {
     <form
       onSubmit={handleSubmit}
       onChange={() => setFormNotice("")}
-      className="flex w-full flex-col items-start gap-12 rounded-2xl border border-transparent p-8 backdrop-blur-[25px] xl:w-[45.3571%]"
+      className="flex w-full min-w-0 flex-col items-start gap-6 rounded-2xl border border-transparent p-3 backdrop-blur-[25px] md:w-[48.6111%] md:shrink-0 md:gap-8 md:p-4 xl:w-[45.3571%] xl:gap-12 xl:p-8"
       style={{
         background: `
           linear-gradient(#FFFFFF, #FFFFFF) padding-box,
@@ -200,29 +199,29 @@ function ContactForm() {
         `,
       }}
     >
-      <div className="flex w-full flex-col items-start gap-3">
-        <h2 className="text-[32px] font-medium leading-[1.3] tracking-[-0.02em] text-[#2A313A]">
+      <div className="flex w-full flex-col items-start gap-1 md:gap-2 xl:gap-3">
+        <h2 className="text-[16px] font-medium leading-[1.3] tracking-[-0.02em] text-[#2A313A] md:text-[24px] xl:text-[32px]">
           Tell us more what you need
         </h2>
 
-        <p className="text-[16px] font-normal leading-[26px] tracking-[-0.02em] text-[#5B6A7E]">
+        <p className="text-[12px] font-normal leading-5 tracking-[-0.02em] text-[#5B6A7E] md:text-[14px] xl:text-[16px] xl:leading-[26px]">
           Innsaei is a Bangladeshi skincare brand committed to making skincare
           simple, effective, and accessible
         </p>
       </div>
 
-      <div className="flex w-full flex-col gap-6">
+      <div className="flex w-full flex-col gap-5 xl:gap-6">
         {formFields.map((field) => (
           <label
             key={field.name}
-            className="flex h-14 w-full cursor-text items-center gap-3 rounded-lg border border-[#97A2B1] bg-[#F9F9F9] px-6 py-2.5 transition-colors duration-300 focus-within:border-[#009344] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#009344]/10"
+            className="flex h-10 w-full cursor-text items-center gap-3 rounded-lg border border-[#97A2B1] bg-[#F9F9F9] px-4 transition-colors duration-300 focus-within:border-[#009344] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#009344]/10 md:h-12 xl:h-14 xl:px-6"
           >
             <Image
               src={field.icon}
               alt=""
               width={24}
               height={24}
-              className="size-6 shrink-0 object-contain"
+              className="size-5 shrink-0 object-contain xl:size-6"
             />
 
             <input
@@ -232,7 +231,7 @@ function ContactForm() {
               aria-label={field.placeholder}
               autoComplete={field.autoComplete}
               required
-              className="h-full min-w-0 flex-1 bg-transparent text-[16px] font-normal leading-[26px] tracking-[-0.02em] text-[#2A313A] outline-none placeholder:text-[#64748B]"
+              className="h-full min-w-0 flex-1 bg-transparent text-[14px] font-normal leading-5 tracking-[-0.02em] text-[#2A313A] outline-none placeholder:text-[#64748B] xl:text-[16px] xl:leading-[26px]"
             />
           </label>
         ))}
@@ -242,14 +241,14 @@ function ContactForm() {
           placeholder="Write your message"
           aria-label="Write your message"
           required
-          className="h-[140px] w-full resize-none rounded-lg border border-[#97A2B1] bg-[#F9F9F9] px-6 py-4 text-[16px] font-normal leading-[26px] tracking-[-0.02em] text-[#2A313A] outline-none transition-colors duration-300 placeholder:text-[#64748B] focus:border-[#009344] focus:bg-white focus:ring-2 focus:ring-[#009344]/10"
+          className="h-[86px] w-full resize-none rounded-lg border border-[#97A2B1] bg-[#F9F9F9] px-4 py-3 text-[14px] font-normal leading-5 tracking-[-0.02em] text-[#2A313A] outline-none transition-colors duration-300 placeholder:text-[#64748B] focus:border-[#009344] focus:bg-white focus:ring-2 focus:ring-[#009344]/10 md:h-[103px] xl:h-[140px] xl:px-6 xl:py-4 xl:text-[16px] xl:leading-[26px]"
         />
       </div>
 
       <div className="flex w-full flex-col gap-3">
         <button
           type="submit"
-          className="primary-button flex h-14 w-full items-center justify-center gap-3 py-2.5 pr-3 pl-6 text-[18px] font-medium leading-7 tracking-[-0.02em] text-white shadow-[0_4px_4px_rgba(0,114,53,0.2)]"
+          className="primary-button flex h-11 w-full items-center justify-center gap-2 py-2.5 pr-3 pl-6 text-[14px] font-medium leading-5 tracking-[-0.02em] text-white shadow-[0_4px_4px_rgba(0,114,53,0.2)] xl:h-14 xl:gap-3 xl:text-[18px] xl:leading-7"
         >
           <span
             style={{
@@ -264,7 +263,7 @@ function ContactForm() {
             alt=""
             width={24}
             height={24}
-            className="size-6 shrink-0"
+            className="size-5 shrink-0 xl:size-6"
           />
         </button>
 
@@ -282,7 +281,7 @@ export default function ContactFormSection() {
   return (
     <section
       id="contact-form"
-      className="relative isolate w-full scroll-mt-8 pt-16 xl:pt-[79px]"
+      className="relative isolate w-full scroll-mt-8 pt-6 md:pt-12 xl:pt-[79px]"
     >
       <div
         aria-hidden="true"
@@ -291,7 +290,7 @@ export default function ContactFormSection() {
 
       <div className="site-container">
         <div className="@container mx-auto w-full max-w-[1400px]">
-          <div className="flex w-full flex-col items-start justify-between gap-12 xl:flex-row xl:items-end xl:gap-5">
+          <div className="flex w-full flex-col items-stretch justify-between gap-8 md:flex-row md:gap-12 xl:items-end xl:gap-5">
             <ContactInformation />
 
             <ContactForm />
