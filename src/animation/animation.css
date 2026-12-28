@@ -109,6 +109,13 @@ footer a:has(img) {
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .contact-page section h3 > button[aria-expanded]:hover {
+    color: var(--green);
+  }
+
+  .contact-page section h3 > button[aria-expanded]:hover > span {
+    background-color: var(--green);
+  }
   .primary-button:hover {
     box-shadow: 0 16px 34px rgba(0, 147, 68, 0.42);
     filter: brightness(1.06);

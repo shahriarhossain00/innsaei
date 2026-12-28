@@ -59,7 +59,7 @@ function SocialLinks() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={name}
-          className="flex size-6 shrink-0 items-center justify-center rounded-full border border-[#475263] md:size-8 xl:size-12"
+          className="brand-logo flex size-6 shrink-0 items-center justify-center rounded-full border border-[#475263] md:size-8 xl:size-12"
         >
           <Image
             src={icon}
@@ -77,7 +77,10 @@ function SocialLinks() {
 function ContactInformation() {
   return (
     <div className="flex w-full min-w-0 flex-col items-start justify-between gap-6 md:flex-1 md:gap-5 xl:min-h-[710px] xl:w-[49.2143%] xl:flex-none">
-      <div className="flex w-full flex-col items-start gap-2 md:gap-4 xl:gap-8">
+      <div
+        data-reveal
+        className="flex w-full flex-col items-start gap-2 md:gap-4 xl:gap-8"
+      >
         <h2 className="w-full text-[24px] font-medium leading-[1.3] tracking-[-0.02em] text-[#14153D] md:text-[32px] lg:text-[40px] xl:text-[4cqw]">
           <span className="xl:block">We are always ready to</span>{" "}
           <span
@@ -94,7 +97,7 @@ function ContactInformation() {
       </div>
 
       <div
-        data-no-animation
+        data-reveal
         className="relative z-10 flex w-full flex-col items-start gap-4 md:gap-6 xl:gap-10"
       >
         <div className="flex w-full flex-col items-start gap-2 md:max-w-[312px] xl:max-w-[403px] xl:gap-3">
@@ -199,7 +202,10 @@ function ContactForm() {
         `,
       }}
     >
-      <div className="flex w-full flex-col items-start gap-1 md:gap-2 xl:gap-3">
+      <div
+        data-reveal
+        className="flex w-full flex-col items-start gap-1 md:gap-2 xl:gap-3"
+      >
         <h2 className="text-[16px] font-medium leading-[1.3] tracking-[-0.02em] text-[#2A313A] md:text-[24px] xl:text-[32px]">
           Tell us more what you need
         </h2>
@@ -214,6 +220,7 @@ function ContactForm() {
         {formFields.map((field) => (
           <label
             key={field.name}
+            data-reveal
             className="flex h-10 w-full cursor-text items-center gap-3 rounded-lg border border-[#97A2B1] bg-[#F9F9F9] px-4 transition-colors duration-300 focus-within:border-[#009344] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#009344]/10 md:h-12 xl:h-14 xl:px-6"
           >
             <Image
@@ -237,6 +244,7 @@ function ContactForm() {
         ))}
 
         <textarea
+          data-reveal
           name="message"
           placeholder="Write your message"
           aria-label="Write your message"

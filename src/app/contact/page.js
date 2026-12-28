@@ -8,7 +8,7 @@ import FrequentQuestions from "@/components/product-details/FrequentQuestions";
 export default function ContactUsPage() {
   return (
     <>
-      <main className="relative flex-1 bg-[#FBFFF6]">
+      <main className="contact-page relative flex-1 bg-[#FBFFF6]">
         <Navbar variant="contact" />
 
         <div
