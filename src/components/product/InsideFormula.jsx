@@ -206,7 +206,7 @@ export default function InsideFormula() {
                   type="button"
                   aria-label="Close feature details"
                   onClick={() => setActiveIndex(null)}
-                  className="popup absolute top-2 right-2 flex size-8 items-center justify-center text-[#292929] md:top-[2cqw] md:right-[2.5cqw] xl:size-[3cqw]"
+                  className="popup absolute top-2 right-2 flex size-7 items-center justify-center rounded-full bg-white/70 text-[#292929] transition-colors duration-300 hover:bg-white md:top-[2.5cqw] md:right-[2.3cqw] xl:size-[2.5cqw]"
                 >
                   <Icon name="close" className="size-4 xl:size-[1.75cqw]" />
                 </button>
