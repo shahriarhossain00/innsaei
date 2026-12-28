@@ -1,4 +1,5 @@
 const nextConfig = {
+  allowedDevOrigins: ["192.168.68.*"],
   turbopack: {
     rules: {
       "*.css": {
