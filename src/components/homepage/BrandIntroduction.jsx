@@ -82,8 +82,11 @@ function BrandFeatureCard({
   icon,
   image,
   href,
+  linkLabel,
   alignRight = false,
 }) {
+  const hasLink = isPageVisible(href);
+
   return (
     <article
       className={`hover-card @container relative isolate aspect-[361/173] cursor-default overflow-hidden rounded-xl md:aspect-[352/257] md:rounded-2xl xl:aspect-auto xl:rounded-3xl ${
@@ -145,7 +148,9 @@ function BrandFeatureCard({
       />
 
       <div
-        className={`absolute top-[10.133%] flex flex-col gap-[2cqw] md:gap-[3.061cqw] text-white ${
+        className={`absolute flex flex-col gap-[2cqw] md:gap-[3.061cqw] text-white ${
+          hasLink ? "top-[10.133%]" : "inset-y-0 justify-center"
+        } ${
           alignRight
             ? "right-[5.102%] w-[60%] xl:w-[55.357%] items-end text-right"
             : "left-[5.102%] w-[60%] md:w-[76%] xl:w-[55.995%] items-start text-left"
@@ -179,13 +184,13 @@ function BrandFeatureCard({
           </p>
         </div>
 
-        {isPageVisible(href) && (
+        {hasLink && (
           <Link
             href={href}
             className="mt-[1.02cqw] inline-flex w-fit cursor-pointer items-center gap-[1.531cqw] text-[10px] leading-[1.4] font-medium md:text-sm md:leading-[1.4] xl:text-[2.551cqw] xl:leading-[1.4] tracking-[-0.02em]"
           >
             <span className="underline underline-offset-[0.2em]">
-              Explore Products
+              {linkLabel}
             </span>
 
             <Image
@@ -262,7 +267,8 @@ export default function BrandIntroduction() {
               description="Discover everyday skincare made with premium Ingredients for soft, fresh, and naturally healthy-looking skin"
               icon="/icons/leaf.svg"
               image="/images/homepage/natural-ingredients.png"
-              href="/product"
+              href="/ingredients"
+              linkLabel="Explore Ingredients"
             />
 
             <BrandFeatureCard
@@ -272,6 +278,7 @@ export default function BrandIntroduction() {
               icon="/icons/water-drop.svg"
               image="/images/homepage/every-skin-product.png"
               href="/product"
+              linkLabel="Explore Products"
               alignRight
             />
           </div>

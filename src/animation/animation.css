@@ -259,34 +259,27 @@ footer a:has(img) {
 @keyframes reviewFeed {
   0% {
     opacity: 0;
-    transform: translateY(calc(var(--review-step) * 3 + 60px));
+    transform: translateY(calc(var(--review-step) * 3.6));
   }
 
-  8%,
-  25% {
+  12%,
+  72% {
     opacity: 1;
-    transform: translateY(calc(var(--review-step) * 3));
-  }
-
-  33%,
-  50% {
-    transform: translateY(calc(var(--review-step) * 2));
-  }
-
-  58%,
-  75% {
-    transform: translateY(var(--review-step));
-  }
-
-  83%,
-  94% {
-    opacity: 1;
-    transform: none;
   }
 
   100% {
     opacity: 0;
-    transform: translateY(-40px);
+    transform: translateY(calc(var(--review-step) * -0.4));
+  }
+}
+
+@keyframes floatLabel {
+  from {
+    transform: translate(-0.12em, -0.25em) rotate(-2deg);
+  }
+
+  to {
+    transform: translate(0.12em, 0.25em) rotate(2deg);
   }
 }
 
@@ -339,12 +332,12 @@ footer a:has(img) {
 }
 
 .hero-reviews {
-  --review-time: 1.8s;
+  --review-time: 2.2s;
   --review-step: 68px;
   height: calc(var(--review-step) * 4 - 16px);
 
   > li {
-    animation: reviewFeed calc(var(--review-time) * 4) var(--ease-out)
+    animation: reviewFeed calc(var(--review-time) * 4) linear
       calc(0.8s + var(--review-time) * var(--i)) infinite backwards;
     transform: translateY(calc(var(--review-step) * var(--i)));
   }
@@ -357,6 +350,20 @@ footer a:has(img) {
     --review-step: 102px;
     height: calc(var(--review-step) * 4 - 26px);
   }
+}
+
+.floating-label {
+  animation:
+    fadeIn 800ms var(--ease-out) calc(900ms + var(--i) * 150ms) backwards,
+    floatLabel calc(2.4s + var(--i) * 0.3s) ease-in-out infinite alternate;
+}
+
+.mouse-tilt {
+  --offset-x: calc(var(--mouse-x, var(--center-x)) - var(--center-x));
+  --offset-y: calc(var(--mouse-y, 0.5) - 0.5);
+  transform: perspective(900px) rotateX(calc(var(--offset-y) * -20deg))
+    rotateY(clamp(-12deg, var(--offset-x) * 40deg, 12deg));
+  transition: transform 500ms var(--ease-out);
 }
 
 .testimonial-marquee-track {
@@ -499,6 +506,10 @@ dialog[open]::backdrop {
   *::backdrop {
     animation: none !important;
     transition: none !important;
+  }
+
+  .mouse-tilt {
+    transform: none;
   }
 
   .testimonial-marquee {

@@ -135,7 +135,7 @@ function VideoTestimonial() {
             Inthe end, the client found a 50% increase in traffic with in
             <span
               aria-hidden="true"
-              className="ml-[0.375cqw] inline-block align-middle font-sans text-[6.32cqw] leading-[0]"
+              className="relative top-[0.8cqw] ml-[0.375cqw] inline-block align-middle font-sans text-[6.32cqw] leading-[0]"
             >
               ”
             </span>
