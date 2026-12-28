@@ -33,6 +33,7 @@ button {
 }
 
 article:has(a[href]),
+article.hover-card,
 .testimonial-card,
 .product-preview-card {
   transition:
@@ -169,7 +170,7 @@ footer a:has(img) {
     }
   }
 
-  article.hover-card:has(a[href]):hover {
+  article.hover-card:hover {
     box-shadow: 0 26px 54px rgba(0, 68, 32, 0.26);
     translate: 0 -8px;
 

@@ -1,3 +1,4 @@
+import { isPageVisible } from "@/data/pageVisibility";
 import { socialUrls } from "@/data/socialLinks";
 import Image from "next/image";
 import Link from "next/link";
@@ -24,7 +25,7 @@ const footerLinks = [
     label: "Blogs",
     href: "/blogs",
   },
-];
+].filter(({ href }) => isPageVisible(href));
 
 const socialLinks = [
   {

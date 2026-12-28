@@ -1,3 +1,4 @@
+import { isPageVisible } from "@/data/pageVisibility";
 import Image from "next/image";
 import Link from "next/link";
 import { libreBaskerville, libreBaskervilleRegular } from "@/app/fonts";
@@ -178,22 +179,24 @@ function BrandFeatureCard({
           </p>
         </div>
 
-        <Link
-          href={href}
-          className="mt-[1.02cqw] inline-flex w-fit cursor-pointer items-center gap-[1.531cqw] text-[10px] leading-[1.4] font-medium md:text-sm md:leading-[1.4] xl:text-[2.551cqw] xl:leading-[1.4] tracking-[-0.02em]"
-        >
-          <span className="underline underline-offset-[0.2em]">
-            Explore Ingredients
-          </span>
+        {isPageVisible(href) && (
+          <Link
+            href={href}
+            className="mt-[1.02cqw] inline-flex w-fit cursor-pointer items-center gap-[1.531cqw] text-[10px] leading-[1.4] font-medium md:text-sm md:leading-[1.4] xl:text-[2.551cqw] xl:leading-[1.4] tracking-[-0.02em]"
+          >
+            <span className="underline underline-offset-[0.2em]">
+              Explore Products
+            </span>
 
-          <Image
-            src="/icons/arrow-right.svg"
-            alt=""
-            width={24}
-            height={24}
-            className="size-3 brightness-0 md:size-5 xl:size-[3.061cqw] invert"
-          />
-        </Link>
+            <Image
+              src="/icons/arrow-right.svg"
+              alt=""
+              width={24}
+              height={24}
+              className="size-3 brightness-0 md:size-5 xl:size-[3.061cqw] invert"
+            />
+          </Link>
+        )}
       </div>
     </article>
   );
@@ -259,7 +262,7 @@ export default function BrandIntroduction() {
               description="Discover everyday skincare made with premium Ingredients for soft, fresh, and naturally healthy-looking skin"
               icon="/icons/leaf.svg"
               image="/images/homepage/natural-ingredients.png"
-              href="/ingredients"
+              href="/product"
             />
 
             <BrandFeatureCard
@@ -268,7 +271,7 @@ export default function BrandIntroduction() {
               description="Discover everyday skincare made with premium Ingredients for soft, fresh, and naturally healthy looking skin"
               icon="/icons/water-drop.svg"
               image="/images/homepage/every-skin-product.png"
-              href="/ingredients"
+              href="/product"
               alignRight
             />
           </div>

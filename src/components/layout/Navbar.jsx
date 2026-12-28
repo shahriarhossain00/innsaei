@@ -1,5 +1,6 @@
 "use client";
 
+import { isPageVisible } from "@/data/pageVisibility";
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useRef, useState } from "react";
@@ -11,7 +12,7 @@ const navLinks = [
   { label: "Ingredients", href: "/ingredients" },
   { label: "Articles", href: "/articles" },
   { label: "Contact Us", href: "/contact" },
-];
+].filter(({ href }) => isPageVisible(href));
 
 function SearchField({ className = "", autoFocus = false }) {
   return (
