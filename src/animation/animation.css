@@ -431,6 +431,47 @@ dialog[open]::backdrop {
   animation: fadeIn 300ms ease;
 }
 
+.formula-image {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 500ms var(--ease-out),
+    visibility 500ms;
+
+  &[data-visible="true"] {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+.formula-details {
+  display: grid;
+  grid-template-rows: 0fr;
+  width: 0;
+  transition:
+    grid-template-rows 450ms var(--ease-out),
+    width 450ms var(--ease-out);
+
+  > * {
+    overflow: hidden;
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      visibility 450ms,
+      opacity 450ms;
+  }
+
+  &[data-open="true"] {
+    grid-template-rows: 1fr;
+    width: var(--details-width);
+
+    > * {
+      visibility: visible;
+      opacity: 1;
+    }
+  }
+}
+
 .accordion {
   display: grid;
   grid-template-rows: 0fr;

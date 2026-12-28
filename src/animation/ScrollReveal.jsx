@@ -12,6 +12,7 @@ const selector = [
 ].join(", ");
 
 const revealTypes = [
+  { match: "[data-reveal-delay]", duration: 1000, distance: "60px" },
   { match: "footer [data-reveal]", duration: 2200, distance: "35%" },
   { match: "div:has(> video)", duration: 1900, distance: "40px" },
   { match: "article, figure, li", duration: 1800, distance: "60px" },
@@ -21,6 +22,8 @@ const revealTypes = [
 
 function shouldReveal(element) {
   if (element.closest("header, dialog, [data-no-animation]")) return false;
+
+  if (element.dataset.revealDelay) return true;
 
   if (element.getBoundingClientRect().top < window.innerHeight) return false;
 
@@ -95,7 +98,11 @@ export default function ScrollReveal() {
 
           if (!animation) return;
 
-          animation.effect.updateTiming({ delay: Math.min(index * 180, 720) });
+          const delay = Number(
+            target.dataset.revealDelay ?? Math.min(index * 180, 720),
+          );
+
+          animation.effect.updateTiming({ delay });
 
           await waitForImage(target);
 
@@ -121,7 +128,7 @@ export default function ScrollReveal() {
 
         const type = element.closest("footer")
           ? "footer"
-          : element.matches(".product-card")
+          : element.matches(".product-card, [data-reveal-delay]")
             ? "product"
             : "main";
 

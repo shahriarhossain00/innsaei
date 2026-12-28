@@ -70,9 +70,11 @@ export default function ThoughtfulCare() {
           </div>
 
           <ol className="mx-2 mt-7 grid grid-cols-6 gap-px md:mx-7 md:mt-14 md:gap-0.5 xl:mx-0 xl:mt-[7.2cqw] xl:gap-[0.4cqw]">
-            {steps.map((step) => (
+            {steps.map((step, index) => (
               <li
                 key={step}
+                data-reveal
+                data-reveal-delay={index * 1000}
                 className="process-step flex aspect-[1/2] items-center justify-center rounded-r-full border border-[#004420] bg-white pr-[10%] text-center text-[8px] whitespace-pre-line leading-[1.3] font-semibold tracking-[-0.02em] text-[#004420] shadow-[0_12px_24px_rgba(0,68,32,0.1)] md:border-2 md:text-[1.4cqw] xl:border-4 xl:text-[1.5cqw]"
               >
                 {step}
