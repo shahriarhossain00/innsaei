@@ -10,7 +10,7 @@ const skinConcerns = [
     image: "/images/homepage/signs-of-aging.png",
     description:
       "Advanced age support designed to target fine lines, wrinkles, crow’s feet, and other visible signs of ageing.",
-    href: "/product-collections?concern=signs-of-aging",
+    href: "/product?concern=signs-of-aging",
   },
   {
     id: 2,
@@ -19,7 +19,7 @@ const skinConcerns = [
     imageClass: "origin-top scale-[1.25]",
     description:
       "Hydrating technologies to combat dryness and dehydration, and support skin barrier balance.",
-    href: "/product-collections?concern=hydration",
+    href: "/product?concern=hydration",
   },
   {
     id: 3,
@@ -27,7 +27,7 @@ const skinConcerns = [
     image: "/images/homepage/uneven-skin-tone.png",
     description:
       "Target irregularities in skin texture and tone, to promote a balanced and visibly uniform appearance to the skin.",
-    href: "/product-collections?concern=uneven-skin-tone",
+    href: "/product?concern=uneven-skin-tone",
   },
   {
     id: 4,
@@ -35,7 +35,7 @@ const skinConcerns = [
     image: "/images/homepage/signs-of-congestion.png",
     description:
       "Support skin clarity and help refine the appearance of congestion often associated with blemish-prone skin.",
-    href: "/product-collections?concern=signs-of-congestion",
+    href: "/product?concern=signs-of-congestion",
   },
 ];
 

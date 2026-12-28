@@ -154,7 +154,7 @@ function BrandIntroduction() {
         <ExploreLink className="mt-2 md:mt-3 xl:hidden" />
 
         <Link
-          href="/product-collections"
+          href="/product"
           className="text-link mt-4 hidden xl:inline-flex border-b-2 border-current py-2 text-[24px] font-medium tracking-[-0.03em] text-[#004420]"
         >
           Explore All Products

@@ -18,7 +18,7 @@ export default function ProductCard({ product }) {
       data-reveal-on-load
       className="hover-card product-card group flex h-full flex-col rounded-lg bg-white p-2 md:p-3 xl:p-4"
     >
-      <Link href={`/product-collections/${slug}`} className="flex flex-1 flex-col">
+      <Link href={`/product/${slug}`} className="flex flex-1 flex-col">
         <div className="relative aspect-square w-full overflow-hidden rounded-md bg-white">
           <Image
             src={image}

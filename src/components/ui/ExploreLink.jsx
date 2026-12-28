@@ -4,7 +4,7 @@ import Link from "next/link";
 export default function ExploreLink({ className = "" }) {
   return (
     <Link
-      href="/product-collections"
+      href="/product"
       className={`text-link inline-flex items-center gap-3 text-base leading-7 font-medium tracking-[-0.02em] text-[#004420] xl:text-xl ${className}`}
     >
       <span className="underline underline-offset-[0.2em]">

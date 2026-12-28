@@ -109,7 +109,7 @@ export default function HeroSection() {
           </p>
 
           <div className="hero-button mt-8 xl:mt-12">
-            <PrimaryButton href="/product-collections">
+            <PrimaryButton href="/product">
               Explore Products
             </PrimaryButton>
           </div>

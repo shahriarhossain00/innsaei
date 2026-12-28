@@ -31,7 +31,7 @@ function GalleryActions() {
       data-reveal
       className="mt-8 grid w-full max-w-[364px] grid-cols-2 gap-4 max-xl:*:w-full max-xl:*:min-w-0 max-xl:*:justify-center max-xl:*:gap-1.5! max-xl:*:px-2! max-xl:*:whitespace-nowrap max-md:*:text-sm! xl:mt-10 xl:flex xl:w-auto xl:max-w-none xl:flex-wrap xl:items-center xl:justify-center xl:gap-6"
     >
-      <PrimaryButton href="/product-collections">
+      <PrimaryButton href="/product">
         Explore Products
       </PrimaryButton>
 

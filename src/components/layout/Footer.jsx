@@ -10,7 +10,7 @@ const footerLinks = [
   },
   {
     label: "Products",
-    href: "/product-collections",
+    href: "/product",
   },
   {
     label: "Ingredients",
@@ -18,7 +18,7 @@ const footerLinks = [
   },
   {
     label: "About",
-    href: "/brand-story",
+    href: "/brand",
   },
   {
     label: "Blogs",

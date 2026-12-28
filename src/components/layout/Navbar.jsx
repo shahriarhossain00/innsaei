@@ -6,8 +6,8 @@ import { useCallback, useRef, useState } from "react";
 import useDismiss from "@/hooks/useDismiss";
 
 const navLinks = [
-  { label: "Products", href: "/product-collections" },
-  { label: "Brand Story", href: "/brand-story" },
+  { label: "Products", href: "/product" },
+  { label: "Brand Story", href: "/brand" },
   { label: "Ingredients", href: "/ingredients" },
   { label: "Articles", href: "/articles" },
   { label: "Contact Us", href: "/contact" },
@@ -64,8 +64,8 @@ export default function Navbar({ variant = "home" }) {
   const closePanel = useCallback(() => setOpenPanel(null), []);
 
   const activeRoutes = {
-    listing: "/product-collections",
-    "brand-story": "/brand-story",
+    listing: "/product",
+    "brand-story": "/brand",
     contact: "/contact",
   };
 
