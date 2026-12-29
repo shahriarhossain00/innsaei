@@ -40,3 +40,5 @@ export const getBrandIntroduction = () =>
 export const getHomeProducts = () => getList("home-product-section/");
 export const getSkinConcernHeading = () => getSection("skin-concern-section/");
 export const getSkinConcernItems = () => getList("skin-concern-item/");
+export const getGlowStory = () => getSection("glory-section/");
+export const getTestimonials = () => getList("text-testimonial-section/");

@@ -6,8 +6,14 @@ import MostLovedProducts from "@/components/homepage/MostLovedProducts";
 import SkinConcerns from "@/components/homepage/SkinConcerns";
 import GlowStories from "@/components/homepage/GlowStories";
 import Footer from "@/components/layout/Footer";
+import { getGlowStory, getTestimonials } from "@/services/api";
 
-export default function Home() {
+export default async function Home() {
+  const [story, testimonials] = await Promise.all([
+    getGlowStory(),
+    getTestimonials(),
+  ]);
+
   return (
     <>
       <main className="relative flex-1">
@@ -17,7 +23,7 @@ export default function Home() {
         <ClinicalProof />
         <MostLovedProducts />
         <SkinConcerns />
-        <GlowStories />
+        <GlowStories data={story} items={testimonials} />
       </main>
 
       <Footer />
