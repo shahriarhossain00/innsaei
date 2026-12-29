@@ -8,6 +8,7 @@ import InsideFormula from "@/components/product/productDetails/InsideFormula";
 import ProductDetailsHero from "@/components/product/productDetails/ProductDetailsHero";
 import ThoughtfulCare from "@/components/product/productDetails/ThoughtfulCare";
 import { getProduct, products } from "@/data/products";
+import { getBenefitHeading } from "@/services/api";
 
 export function generateStaticParams() {
   return products.map(({ slug }) => ({ slug }));
@@ -18,13 +19,14 @@ export default async function ProductDetailsPage({ params }) {
   const product = getProduct(slug);
 
   if (!product) notFound();
+  const benefitHeading = await getBenefitHeading();
 
   return (
     <>
       <main className="relative flex-1 bg-[#FBFFF6]">
         <Navbar />
         <ProductDetailsHero product={product} />
-        <InsideFormula />
+        <InsideFormula data={benefitHeading} />
         <div className="soft-glow">
           <BrandPartners />
           <ThoughtfulCare />

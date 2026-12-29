@@ -125,7 +125,7 @@ function FeatureControls({ activeIndex, onChange }) {
   );
 }
 
-export default function InsideFormula() {
+export default function InsideFormula({ data }) {
   const [activeIndex, setActiveIndex] = useState(null);
   const isOpen = activeIndex !== null;
 
@@ -134,8 +134,8 @@ export default function InsideFormula() {
       <div className="site-container @container md:max-xl:max-w-[calc(100%-128px)]">
         <div className="flex flex-col gap-6 xl:gap-[3cqw] xl:py-[5cqw]">
           <SectionHeading
-            title="Inside the Formula"
-            accent="Beyond the Freshness"
+            title={data?.title || "Inside the Formula"}
+            accent={data?.subtitle || "Beyond the Freshness"}
             className="text-center"
           />
 
@@ -144,7 +144,10 @@ export default function InsideFormula() {
             className="@container relative aspect-[361/234] overflow-hidden rounded-xl md:aspect-[1600/907] md:rounded-2xl xl:rounded-[2cqw]"
           >
             <Image
-              src="/images/product-details/formula-background.png"
+              src={
+                data?.background_image ||
+                "/images/product-details/formula-background.png"
+              }
               alt=""
               fill
               sizes="(min-width: 1280px) 84vw, 100vw"

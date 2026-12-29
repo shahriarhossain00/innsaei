@@ -46,3 +46,4 @@ export const getCategories = () => getList("categories/");
 export const getSkinTypes = () => getList("skin-type/");
 export const getIngredients = () => getList("ingredients/");
 export const getPromoImage = () => getSection("product-page-promo-image/");
+export const getBenefitHeading = () => getSection("products-benifit-heading/");
