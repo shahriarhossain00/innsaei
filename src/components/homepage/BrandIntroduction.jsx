@@ -3,31 +3,53 @@ import Image from "next/image";
 import Link from "next/link";
 import { libreBaskerville, libreBaskervilleRegular } from "@/app/fonts";
 import SectionHeading from "@/components/ui/SectionHeading";
+import { getBrandIntroduction, withDefaults } from "@/services/api";
 
-const customers = [
-  {
-    image: "/images/homepage/customer-1.png",
-    rotation: "-rotate-[6.61deg]",
-  },
-  {
-    image: "/images/homepage/customer-2.png",
-    rotation: "rotate-[6.25deg]",
-  },
-  {
-    image: "/images/homepage/customer-3.png",
-    rotation: "-rotate-[4.92deg]",
-  },
+const defaultContent = {
+  hero_title: "Naturally Elevate Your Skin",
+  hero_subtitle: "with Korean skincare formula",
+  rating_text: "5.8M+ Happy Customers",
+  avatar1: "/images/homepage/customer-1.png",
+  avatar2: "/images/homepage/customer-2.png",
+  avatar3: "/images/homepage/customer-3.png",
+  card_title1: "Korean care for \nevery skin",
+  card_desc1:
+    "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore",
+  card_image1: "/images/homepage/brand-care.png",
+  card_brand1: "Innsaei",
+  card_brand_desc1:
+    "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore",
+  card_title2: "100% Natural",
+  card_subtitle2: "& Non Harmful Ingredients",
+  card_desc2:
+    "Discover everyday skincare made with premium Ingredients for soft, fresh, and naturally healthy-looking skin",
+  card_image2: "/images/homepage/natural-ingredients.png",
+  card_link_text2: "Explore Ingredients",
+  card_link_url2: "/ingredients",
+  card_title3: "Loved by Millions",
+  card_subtitle3: "Made for Every Skin",
+  card_desc3:
+    "Discover everyday skincare made with premium Ingredients for soft, fresh, and naturally healthy looking skin",
+  card_image3: "/images/homepage/every-skin-product.png",
+  card_link_text3: "Explore Products",
+  card_link_url3: "/product",
+};
+
+const customerRotations = [
+  "-rotate-[6.61deg]",
+  "rotate-[6.25deg]",
+  "-rotate-[4.92deg]",
 ];
 
-function BrandCareCard() {
+function BrandCareCard({ content }) {
   return (
     <article
       data-no-animation
       className="@container relative aspect-square overflow-hidden rounded-2xl md:col-span-2 xl:col-span-1 xl:row-span-2 xl:aspect-auto xl:rounded-3xl bg-[#F3F2F7]"
     >
       <Image
-        src="/images/homepage/brand-care.png"
-        alt="Two women showcasing Korean skincare"
+        src={content.card_image1}
+        alt=""
         fill
         sizes="(min-width: 1920px) 602px, (min-width: 1280px) 32vw, 80vw"
         className="pointer-events-none object-contain object-right !scale-100"
@@ -35,15 +57,12 @@ function BrandCareCard() {
 
       <div className="group absolute inset-y-[3.571%] left-[3.571%] flex w-[55.485%] flex-col items-center justify-between overflow-hidden rounded-2xl bg-white pt-[6.122cqw] pb-[3.571cqw] text-center shadow-[0_1px_2px_rgba(179,179,179,0.1)] transition-[transform,box-shadow] duration-500 ease-out motion-safe:hover:-translate-y-1.5 hover:shadow-[0_16px_40px_rgba(0,0,0,0.14)]">
         <div className="flex w-full flex-col items-center gap-[2.041cqw]">
-          <h3 className="bg-linear-to-b from-[#78D0A1] to-[#005527] bg-clip-text text-[5.612cqw] leading-[1.2] font-bold text-transparent">
-            Korean care for
-            <br />
-            every skin
+          <h3 className="bg-linear-to-b from-[#78D0A1] to-[#005527] bg-clip-text text-[5.612cqw] leading-[1.2] font-bold whitespace-pre-line text-transparent">
+            {content.card_title1}
           </h3>
 
           <p className="w-[91%] text-[max(2.296cqw,11px)] leading-[1.3] md:leading-[1.556] tracking-[-0.02em] text-[#007235]">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-            eiusmod tempor incididunt ut labore et dolore
+            {content.card_desc1}
           </p>
         </div>
 
@@ -59,15 +78,14 @@ function BrandCareCard() {
         <div className="flex w-[90.8%] flex-col items-center gap-[0.765cqw]">
           <Image
             src="/logos/innsaei-dark.svg"
-            alt="Innsaei"
+            alt={content.card_brand1}
             width={114}
             height={40}
             className="h-auto w-[14.54cqw]"
           />
 
           <p className="hidden text-[1.786cqw] md:block leading-[1.43] tracking-[-0.02em] text-[#525D65]">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-            eiusmod tempor incididunt ut labore et dolore
+            {content.card_brand_desc1}
           </p>
         </div>
       </div>
@@ -207,15 +225,32 @@ function BrandFeatureCard({
   );
 }
 
-export default function BrandIntroduction() {
+function IngredientSubtitle({ text }) {
+  if (!text.startsWith("&")) return text;
+
+  return (
+    <>
+      <span className={libreBaskervilleRegular.className + " not-italic"}>
+        &amp;
+      </span>
+      {text.slice(1)}
+    </>
+  );
+}
+
+export default async function BrandIntroduction() {
+  const data = await getBrandIntroduction();
+  const content = withDefaults(data, defaultContent);
+  const [ratingCount, ...ratingLabel] = content.rating_text.split(" ");
+
   return (
     <section className="bg-[#FBFFF6]">
       <div className="site-container @container">
         <div className="py-8 md:pt-12 xl:py-[5.5cqw]">
           <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between md:gap-8">
             <SectionHeading
-              title="Naturally Elevate Your Skin"
-              accent="with Korean skincare formula"
+              title={content.hero_title}
+              accent={content.hero_subtitle}
             />
 
             <div className="flex shrink-0 items-center justify-between gap-5 md:max-xl:flex-col-reverse md:max-xl:items-end md:max-xl:gap-2">
@@ -229,20 +264,23 @@ export default function BrandIntroduction() {
                 />
 
                 <p className="text-sm leading-5 tracking-[-0.02em] whitespace-nowrap text-[#2D363A] xl:text-base xl:leading-7">
-                  <span className="font-medium xl:text-lg">5.8M+</span> Happy
-                  Customers
+                  <span className="font-medium xl:text-lg">{ratingCount}</span>{" "}
+                  {ratingLabel.join(" ")}
                 </p>
               </div>
 
               <div className="flex items-center gap-1">
-                {customers.map(({ image, rotation }) => (
+                {customerRotations.map((rotation, index) => (
                   <Image
-                    key={image}
-                    src={image}
+                    key={rotation}
+                    src={content["avatar" + (index + 1)]}
                     alt=""
                     width={48}
                     height={48}
-                    className={`size-7 rounded-[3.84px] border-2 border-white object-cover md:size-9 xl:size-12 ${rotation}`}
+                    className={
+                      "size-7 rounded-[3.84px] border-2 border-white object-cover md:size-9 xl:size-12 " +
+                      rotation
+                    }
                   />
                 ))}
               </div>
@@ -250,35 +288,26 @@ export default function BrandIntroduction() {
           </div>
 
           <div className="mt-6 grid gap-3 md:grid-cols-2 md:gap-4 xl:mt-[3cqw] xl:aspect-[1600/784] xl:grid-rows-2 xl:gap-x-[2cqw] xl:gap-y-[2.125cqw]">
-            <BrandCareCard />
+            <BrandCareCard content={content} />
 
             <BrandFeatureCard
-              title="100% Natural"
-              subtitle={
-                <>
-                  <span
-                    className={`${libreBaskervilleRegular.className} not-italic`}
-                  >
-                    &amp;
-                  </span>{" "}
-                  Non Harmful Ingredients
-                </>
-              }
-              description="Discover everyday skincare made with premium Ingredients for soft, fresh, and naturally healthy-looking skin"
+              title={content.card_title2}
+              subtitle={<IngredientSubtitle text={content.card_subtitle2} />}
+              description={content.card_desc2}
               icon="/icons/leaf.svg"
-              image="/images/homepage/natural-ingredients.png"
-              href="/ingredients"
-              linkLabel="Explore Ingredients"
+              image={content.card_image2}
+              href={content.card_link_url2}
+              linkLabel={content.card_link_text2}
             />
 
             <BrandFeatureCard
-              title="Loved by Millions"
-              subtitle="Made for Every Skin"
-              description="Discover everyday skincare made with premium Ingredients for soft, fresh, and naturally healthy looking skin"
+              title={content.card_title3}
+              subtitle={content.card_subtitle3}
+              description={content.card_desc3}
               icon="/icons/water-drop.svg"
-              image="/images/homepage/every-skin-product.png"
-              href="/product"
-              linkLabel="Explore Products"
+              image={content.card_image3}
+              href={content.card_link_url3}
+              linkLabel={content.card_link_text3}
               alignRight
             />
           </div>

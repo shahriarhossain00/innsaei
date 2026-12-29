@@ -34,3 +34,6 @@ export function withDefaults(data, defaults) {
 export const getNavbarLogo = () => getSection("navbar-logo/");
 export const getNavbarMenu = () => getList("navbar/");
 export const getHero = () => getSection("hero/");
+
+export const getBrandIntroduction = () =>
+  getSection("natural-elevate-section/");
