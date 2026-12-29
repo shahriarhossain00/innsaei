@@ -1,14 +1,19 @@
 import Image from "next/image";
 import { inter, libreBaskervilleRegular } from "@/app/fonts";
+import { getPromoImage } from "@/services/api";
 
-export default function ProductListingHero() {
+export default async function ProductListingHero() {
+  const promo = await getPromoImage();
   return (
     <section
       data-no-animation
       className="relative mt-3 h-[52px] w-full overflow-hidden md:mt-8 md:h-[100px] xl:mt-0 xl:h-[250.4px]"
     >
       <Image
-        src="/images/product-collections/daily-essentials-banner.png"
+        src={
+          promo?.image ??
+          "/images/product-collections/daily-essentials-banner.png"
+        }
         alt=""
         fill
         priority
