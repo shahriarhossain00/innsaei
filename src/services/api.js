@@ -13,11 +13,19 @@ async function getData(path) {
   }
 }
 
-async function getSection(path) {
+async function getList(path) {
   const data = await getData(path);
-  const list = data?.results ?? data;
 
-  return Array.isArray(list) ? (list[0] ?? null) : list;
+  return [].concat(data?.results ?? data ?? []);
+}
+
+async function getSection(path) {
+  const [section = null] = await getList(path);
+
+  return section;
 }
 
 export const getNavbarLogo = () => getSection("navbar-logo/");
+export const getNavbarMenu = () => getList("navbar/");
+
+

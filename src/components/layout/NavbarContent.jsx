@@ -1,18 +1,9 @@
 "use client";
 
-import { isPageVisible } from "@/data/pageVisibility";
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useRef, useState } from "react";
 import useDismiss from "@/hooks/useDismiss";
-
-const navLinks = [
-  { label: "Products", href: "/product" },
-  { label: "Brand Story", href: "/brand" },
-  { label: "Ingredients", href: "/ingredients" },
-  { label: "Articles", href: "/articles" },
-  { label: "Contact Us", href: "/contact" },
-].filter(({ href }) => isPageVisible(href));
 
 function SearchField({ className = "", autoFocus = false }) {
   return (
@@ -32,7 +23,7 @@ function SearchField({ className = "", autoFocus = false }) {
   );
 }
 
-function MobileMenu({ showSearch, onClose }) {
+function MobileMenu({ navLinks, showSearch, onClose }) {
   return (
     <div className="popup absolute inset-x-0 top-full mt-2 rounded-3xl bg-white p-5 shadow-[0_16px_40px_rgba(0,0,0,0.14)] xl:hidden">
       {showSearch ? (
@@ -59,7 +50,7 @@ function MobileMenu({ showSearch, onClose }) {
   );
 }
 
-export default function NavbarContent({ variant = "home", logo }) {
+export default function NavbarContent({ variant = "home", logo, navLinks }) {
   const [openPanel, setOpenPanel] = useState(null);
   const headerRef = useRef(null);
   const closePanel = useCallback(() => setOpenPanel(null), []);
@@ -151,6 +142,7 @@ export default function NavbarContent({ variant = "home", logo }) {
 
         {openPanel && (
           <MobileMenu
+            navLinks={navLinks}
             showSearch={openPanel === "search"}
             onClose={closePanel}
           />
