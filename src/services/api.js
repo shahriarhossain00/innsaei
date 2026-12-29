@@ -25,7 +25,12 @@ async function getSection(path) {
   return section;
 }
 
+export function withDefaults(data, defaults) {
+  return Object.fromEntries(
+    Object.entries(defaults).map(([key, value]) => [key, data?.[key] || value]),
+  );
+}
+
 export const getNavbarLogo = () => getSection("navbar-logo/");
 export const getNavbarMenu = () => getList("navbar/");
-
-
+export const getHero = () => getSection("hero/");
