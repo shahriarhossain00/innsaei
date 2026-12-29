@@ -2,11 +2,11 @@ import { notFound } from "next/navigation";
 import MostLovedProducts from "@/components/homepage/MostLovedProducts";
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
-import BrandPartners from "@/components/product/BrandPartners";
-import FrequentQuestions from "@/components/product/FrequentQuestions";
-import InsideFormula from "@/components/product/InsideFormula";
-import ProductDetailsHero from "@/components/product/ProductDetailsHero";
-import ThoughtfulCare from "@/components/product/ThoughtfulCare";
+import BrandPartners from "@/components/product/productDetails/BrandPartners";
+import FrequentQuestions from "@/components/product/productDetails/FrequentQuestions";
+import InsideFormula from "@/components/product/productDetails/InsideFormula";
+import ProductDetailsHero from "@/components/product/productDetails/ProductDetailsHero";
+import ThoughtfulCare from "@/components/product/productDetails/ThoughtfulCare";
 import { getProduct, products } from "@/data/products";
 
 export function generateStaticParams() {

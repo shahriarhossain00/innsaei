@@ -162,7 +162,10 @@ function ContactForm() {
       return;
     }
 
-    if (!/^\+?[\d\s()-]+$/.test(phone) || phone.replace(/\D/g, "").length < 7) {
+    if (
+      !/^\+?[\d\s()-]+$/.test(phone) ||
+      phone.replace(/\D/g, "").length < 11
+    ) {
       setFormNotice("Please enter a valid contact number.");
       return;
     }

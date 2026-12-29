@@ -3,7 +3,7 @@ import Footer from "@/components/layout/Footer";
 import ContactHeroSection from "@/components/contact-us/ContactHeroSection";
 import ContactFormSection from "@/components/contact-us/ContactFormSection";
 import ContactMapSection from "@/components/contact-us/ContactMapSection";
-import FrequentQuestions from "@/components/product/FrequentQuestions";
+import FrequentQuestions from "@/components/product/productDetails/FrequentQuestions";
 
 export default function ContactUsPage() {
   return (

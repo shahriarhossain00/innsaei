@@ -18,7 +18,7 @@ const footerLinks = [
     href: "/ingredients",
   },
   {
-    label: "About",
+    label: "Brand Story",
     href: "/brand",
   },
   {
