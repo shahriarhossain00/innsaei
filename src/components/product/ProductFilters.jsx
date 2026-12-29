@@ -6,7 +6,7 @@ import ChevronIcon from "@/components/ui/ChevronIcon";
 import FilterSheet from "./FilterSheet";
 import SortMenu from "./SortMenu";
 
-const filters = [
+const defaultFilters = [
   {
     key: "category",
     label: "Select category",
@@ -106,7 +106,12 @@ function SortDropdown() {
   );
 }
 
-export default function ProductFilters({ total = 123 }) {
+export default function ProductFilters({ lists, total = 123 }) {
+  const filters = defaultFilters.map((filter) =>
+    lists[filter.key].length > 0
+      ? { ...filter, options: lists[filter.key] }
+      : filter,
+  );
   return (
     <section
       data-reveal

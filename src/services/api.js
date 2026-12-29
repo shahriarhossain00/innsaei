@@ -42,3 +42,6 @@ export const getSkinConcernHeading = () => getSection("skin-concern-section/");
 export const getSkinConcernItems = () => getList("skin-concern-item/");
 export const getGlowStory = () => getSection("glory-section/");
 export const getTestimonials = () => getList("text-testimonial-section/");
+export const getCategories = () => getList("categories/");
+export const getSkinTypes = () => getList("skin-type/");
+export const getIngredients = () => getList("ingredients/");
