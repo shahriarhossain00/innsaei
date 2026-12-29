@@ -3,6 +3,17 @@ import Link from "next/link";
 import { libreBaskervilleMedium } from "@/app/fonts";
 import SectionHeading from "@/components/ui/SectionHeading";
 
+import {
+  getSkinConcernHeading,
+  getSkinConcernItems,
+  withDefaults,
+} from "@/services/api";
+
+const defaultHeading = {
+  title: "Find Skincare Solution",
+  subtitle: "For Every Skin Concern",
+};
+
 const skinConcerns = [
   {
     id: 1,
@@ -76,20 +87,40 @@ function SkinConcernCard({ concern }) {
   );
 }
 
-export default function SkinConcerns() {
+function getActiveConcerns(items) {
+  const concerns = items
+    .filter((item) => item.is_active && item.image)
+    .sort((first, second) => first.display_order - second.display_order)
+    .map((item) => ({
+      ...item,
+      href:
+        "/product?concern=" +
+        item.title.trim().toLowerCase().replaceAll(" ", "-"),
+    }));
+
+  return concerns.length > 0 ? concerns : skinConcerns;
+}
+
+export default async function SkinConcerns() {
+  const [data, items] = await Promise.all([
+    getSkinConcernHeading(),
+    getSkinConcernItems(),
+  ]);
+  const heading = withDefaults(data, defaultHeading);
+
   return (
     <section className="bg-[#FBFFF6]">
       <div className="site-container @container">
         <div className="flex flex-col gap-6 py-8 md:gap-8 md:py-12 xl:gap-[4cqw] xl:py-[5.5cqw]">
           <SectionHeading
             relaxed
-            title="Find Skincare Solution"
-            accent="For Every Skin Concern"
+            title={heading.title}
+            accent={heading.subtitle}
             className="text-center"
           />
 
           <div className="no-scrollbar -mx-4 flex snap-x scroll-px-4 gap-[22px] overflow-x-auto px-4 md:-mx-6 md:scroll-px-6 md:gap-6 md:px-6 xl:mx-0 xl:grid xl:grid-cols-4 xl:gap-[2cqw] xl:overflow-visible xl:px-0">
-            {skinConcerns.map((concern) => (
+            {getActiveConcerns(items).map((concern) => (
               <SkinConcernCard key={concern.id} concern={concern} />
             ))}
           </div>
