@@ -42,7 +42,7 @@ function MapRating() {
   );
 }
 
-function MapInformationCard() {
+function MapInformationCard({ data }) {
   return (
     <div className="absolute top-2 left-2 z-10 flex w-[266px] max-w-[calc(100%-16px)] items-start justify-between gap-[18px] rounded-lg bg-white p-2 text-[#2A313A] md:top-4 md:left-4 md:w-[355px] md:max-w-[calc(100%-32px)] md:gap-[15px] md:rounded-xl md:p-3 xl:top-8 xl:left-8 xl:w-[438px] xl:max-w-[calc(100%-64px)] xl:gap-12 xl:p-4">
       <div className="flex min-w-0 flex-1 flex-col items-start gap-1 md:gap-2 xl:max-w-[283px] xl:gap-3">
@@ -53,7 +53,7 @@ function MapInformationCard() {
             </h2>
 
             <address className="line-clamp-2 text-[10px] font-normal not-italic leading-4 tracking-[-0.02em] md:line-clamp-none md:text-[12px] md:leading-5 xl:text-[14px]">
-              {location.address}
+              {data?.location_address || location.address}
             </address>
           </div>
 
@@ -61,7 +61,7 @@ function MapInformationCard() {
         </div>
 
         <a
-          href={location.mapUrl}
+          href={data?.map_link || location.mapUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="text-link hidden items-center text-[14px] font-medium leading-[26px] tracking-[-0.02em] text-[#2A313A] md:inline-flex xl:text-[16px]"
@@ -91,7 +91,7 @@ function MapInformationCard() {
   );
 }
 
-export default function ContactMapSection() {
+export default function ContactMapSection({ data }) {
   return (
     <section className="relative isolate w-full pt-8 pb-12 md:pt-12 md:pb-12 xl:pt-[148px] xl:pb-[100px]">
       <div
@@ -112,7 +112,7 @@ export default function ContactMapSection() {
             className="object-cover object-center"
           />
 
-          <MapInformationCard />
+          <MapInformationCard data={data} />
         </div>
       </div>
     </section>

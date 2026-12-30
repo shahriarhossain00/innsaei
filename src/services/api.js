@@ -69,3 +69,19 @@ export const getOurStory = () => getSection("our-story-section/");
 export const getInnovatingSection = () => getSection("innovating-section/");
 export const getNetworksHeading = () => getSection("networks-section/");
 export const getNetworks = () => getList("networks-content/");
+export const getContactPage = () => getSection("contact-page/");
+
+export async function sendContactMessage(message) {
+  try {
+    const response = await fetch(BASE_URL + "contact-messages/", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(message),
+      signal: AbortSignal.timeout(10000),
+    });
+
+    return response.ok;
+  } catch {
+    return false;
+  }
+}

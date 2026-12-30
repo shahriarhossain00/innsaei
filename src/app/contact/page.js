@@ -4,8 +4,10 @@ import ContactHeroSection from "@/components/contact-us/ContactHeroSection";
 import ContactFormSection from "@/components/contact-us/ContactFormSection";
 import ContactMapSection from "@/components/contact-us/ContactMapSection";
 import FrequentQuestions from "@/components/product/productDetails/FrequentQuestions";
+import { getContactPage } from "@/services/api";
 
-export default function ContactUsPage() {
+export default async function ContactUsPage() {
+  const contactPage = await getContactPage();
   return (
     <>
       <main className="contact-page relative flex-1 bg-[#FBFFF6]">
@@ -24,9 +26,9 @@ export default function ContactUsPage() {
           />
         </div>
 
-        <ContactHeroSection />
-        <ContactFormSection />
-        <ContactMapSection />
+        <ContactHeroSection data={contactPage} />
+        <ContactFormSection data={contactPage} />
+        <ContactMapSection data={contactPage} />
         <FrequentQuestions contactHref="#contact-form" />
 
         <div

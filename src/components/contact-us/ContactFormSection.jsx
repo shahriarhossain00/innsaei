@@ -1,28 +1,48 @@
 "use client";
 
-import { socialUrls } from "@/data/socialLinks";
 import Image from "next/image";
 import { useState } from "react";
+import { submitContactMessage } from "@/app/contact/actions";
 import {
   libreBaskervilleMediumItalic,
   libreBaskervilleSemiBoldItalic,
 } from "@/app/fonts";
+import { socialUrls } from "@/data/socialLinks";
+import { withDefaults } from "@/services/api";
+
+const defaultContent = {
+  info_title: "We are always ready to",
+  info_subtitle: "answer your questions",
+  info_description:
+    "Innsaei was born from a simple belief that everyone deserves skincare that is honest, effective, and kind to the earth.",
+  location_label: "Location",
+  location_address:
+    "Chardike Limited, Floor 11 (Lift 10), 163-164, Sonargaon Road, Hatirpool, Dhaka 1205",
+  email_label: "Email Us",
+  email_address: "info@chardike.com",
+  instagram_url: socialUrls.Instagram,
+  facebook_url: socialUrls.Facebook,
+  linkedin_url: socialUrls.LinkedIn,
+  form_title: "Tell us more what you need",
+  form_description:
+    "Innsaei is a Bangladeshi skincare brand committed to making skincare simple, effective, and accessible",
+};
 
 const socialLinks = [
   {
     name: "Instagram",
     icon: "/images/contact-us/contact-instagram.svg",
-    href: socialUrls.Instagram,
+    field: "instagram_url",
   },
   {
     name: "Facebook",
     icon: "/images/contact-us/contact-facebook.svg",
-    href: socialUrls.Facebook,
+    field: "facebook_url",
   },
   {
     name: "LinkedIn",
     icon: "/images/contact-us/contact-linkedin.svg",
-    href: socialUrls.LinkedIn,
+    field: "linkedin_url",
   },
 ];
 
@@ -50,13 +70,13 @@ const formFields = [
   },
 ];
 
-function SocialLinks() {
+function SocialLinks({ content }) {
   return (
     <div className="flex items-center gap-1.5 md:gap-2 xl:gap-4">
-      {socialLinks.map(({ name, icon, href }) => (
+      {socialLinks.map(({ name, icon, field }) => (
         <a
           key={name}
-          href={href}
+          href={content[field]}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={name}
@@ -75,7 +95,7 @@ function SocialLinks() {
   );
 }
 
-function ContactInformation() {
+function ContactInformation({ content }) {
   return (
     <div className="flex w-full min-w-0 flex-col items-start justify-between gap-6 md:flex-1 md:gap-5 xl:min-h-[710px] xl:w-[49.2143%] xl:flex-none">
       <div
@@ -83,17 +103,16 @@ function ContactInformation() {
         className="flex w-full flex-col items-start gap-2 md:gap-4 xl:gap-8"
       >
         <h2 className="w-full text-[24px] font-medium leading-[1.3] tracking-[-0.02em] text-[#14153D] md:text-[32px] lg:text-[40px] xl:text-[4cqw]">
-          <span className="xl:block">We are always ready to</span>{" "}
+          <span className="xl:block">{content.info_title}</span>{" "}
           <span
             className={`${libreBaskervilleSemiBoldItalic.className} font-semibold italic xl:block`}
           >
-            answer your questions
+            {content.info_subtitle}
           </span>
         </h2>
 
         <p className="w-full text-[14px] font-normal leading-5 tracking-[-0.02em] text-[#475263] md:text-[16px] md:leading-[26px] xl:text-[18px] xl:leading-7">
-          Innsaei was born from a simple belief that everyone deserves skincare
-          that is honest, effective, and kind to the earth.
+          {content.info_description}
         </p>
       </div>
 
@@ -105,12 +124,11 @@ function ContactInformation() {
           <h3
             className={`${libreBaskervilleMediumItalic.className} text-[16px] font-medium italic leading-[1.3] tracking-[-0.02em] text-[#5B6A7E] md:text-[18px] xl:text-[20px]`}
           >
-            Location
+            {content.location_label}
           </h3>
 
           <address className="text-[14px] font-medium not-italic leading-5 tracking-[-0.02em] text-[#2A313A] md:text-[16px] md:leading-[26px] xl:text-[18px] xl:leading-7">
-            Chardike Limited, Floor 11 (Lift 10), 163-164, Sonargaon Road,
-            Hatirpool, Dhaka 1205
+            {content.location_address}
           </address>
         </div>
 
@@ -119,14 +137,14 @@ function ContactInformation() {
             <h3
               className={`${libreBaskervilleMediumItalic.className} text-[16px] font-medium italic leading-[1.3] tracking-[-0.02em] text-[#5B6A7E] md:text-[18px] xl:text-[20px]`}
             >
-              Email Us
+              {content.email_label}
             </h3>
 
             <a
-              href="mailto:info@chardike.com"
+              href={"mailto:" + content.email_address}
               className="text-link inline-block text-[14px] font-medium leading-5 tracking-[-0.02em] text-[#2A313A] md:text-[16px] md:leading-[26px] xl:text-[18px] xl:leading-7"
             >
-              info@chardike.com
+              {content.email_address}
             </a>
           </div>
 
@@ -137,7 +155,7 @@ function ContactInformation() {
               Follow us on
             </h3>
 
-            <SocialLinks />
+            <SocialLinks content={content} />
           </div>
         </div>
       </div>
@@ -145,16 +163,19 @@ function ContactInformation() {
   );
 }
 
-function ContactForm() {
+function ContactForm({ content }) {
   const [formNotice, setFormNotice] = useState("");
+  const [isSending, setIsSending] = useState(false);
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
 
-    const formData = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const formData = new FormData(form);
 
     const name = formData.get("name").trim();
     const phone = formData.get("phone").trim();
+    const email = formData.get("email").trim();
     const message = formData.get("message").trim();
 
     if (!name || !message) {
@@ -170,11 +191,29 @@ function ContactForm() {
       return;
     }
 
-    setFormNotice(
-      "Online submission is not available yet. Please email info@chardike.com.",
-    );
-  }
+    setIsSending(true);
 
+    const isSent = await submitContactMessage({
+      name,
+      contact_number: phone,
+      email,
+      message,
+    }).catch(() => false);
+
+    setIsSending(false);
+
+    if (!isSent) {
+      setFormNotice(
+        "Your message could not be sent. Please try again or email " +
+          content.email_address +
+          ".",
+      );
+      return;
+    }
+
+    form.reset();
+    setFormNotice("Thank you! Your message has been sent.");
+  }
   return (
     <form
       onSubmit={handleSubmit}
@@ -211,12 +250,11 @@ function ContactForm() {
         className="flex w-full flex-col items-start gap-1 md:gap-2 xl:gap-3"
       >
         <h2 className="text-[16px] font-medium leading-[1.3] tracking-[-0.02em] text-[#2A313A] md:text-[24px] xl:text-[32px]">
-          Tell us more what you need
+          {content.form_title}
         </h2>
 
         <p className="text-[12px] font-normal leading-5 tracking-[-0.02em] text-[#5B6A7E] md:text-[14px] xl:text-[16px] xl:leading-[26px]">
-          Innsaei is a Bangladeshi skincare brand committed to making skincare
-          simple, effective, and accessible
+          {content.form_description}
         </p>
       </div>
 
@@ -260,6 +298,7 @@ function ContactForm() {
       <div className="flex w-full flex-col gap-3">
         <button
           type="submit"
+          disabled={isSending}
           className="primary-button flex h-11 w-full items-center justify-center gap-2 py-2.5 pr-3 pl-6 text-[14px] font-medium leading-5 tracking-[-0.02em] text-white shadow-[0_4px_4px_rgba(0,114,53,0.2)] xl:h-14 xl:gap-3 xl:text-[18px] xl:leading-7"
         >
           <span
@@ -267,7 +306,7 @@ function ContactForm() {
               textShadow: "0px 2px 4px rgba(0, 114, 53, 0.5)",
             }}
           >
-            Submit
+            {isSending ? "Sending..." : "Submit"}
           </span>
 
           <Image
@@ -289,7 +328,8 @@ function ContactForm() {
   );
 }
 
-export default function ContactFormSection() {
+export default function ContactFormSection({ data }) {
+  const content = withDefaults(data, defaultContent);
   return (
     <section
       id="contact-form"
@@ -303,9 +343,9 @@ export default function ContactFormSection() {
       <div className="site-container">
         <div className="@container mx-auto w-full max-w-[1400px]">
           <div className="flex w-full flex-col items-stretch justify-between gap-8 md:flex-row md:gap-12 xl:items-end xl:gap-5">
-            <ContactInformation />
+            <ContactInformation content={content} />
 
-            <ContactForm />
+            <ContactForm content={content} />
           </div>
         </div>
       </div>
