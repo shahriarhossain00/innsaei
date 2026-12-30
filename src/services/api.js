@@ -59,3 +59,7 @@ export const getStoreLogos = () => getList("find-us/");
 export const getProductProcess = () => getSection("product-process/");
 export const getFeatureHighlights = () => getList("feature-highlight-view/");
 export const getRelatedHeading = () => getSection("related-product-heading/");
+export const getFaqHeading = () => getSection("faq-heading/");
+export const getFaqOptions = () => getList("faq-option/");
+export const getFaqs = (productId) =>
+  getList("faq-content/" + (productId ? "?product__id=" + productId : ""));

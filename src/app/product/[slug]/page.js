@@ -41,7 +41,7 @@ export default async function ProductDetailsPage({ params }) {
           <ThoughtfulCare />
         </div>
         <MostLovedProducts className="bg-transparent" data={relatedHeading} />
-        <FrequentQuestions />
+        <FrequentQuestions productId={product.id} />
       </main>
 
       <Footer />
