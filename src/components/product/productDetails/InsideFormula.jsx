@@ -4,17 +4,17 @@ import Image from "next/image";
 import { useState } from "react";
 import SectionHeading from "@/components/ui/SectionHeading";
 
-const features = [
+const defaultDescription =
+  "Helps protect your skin from everyday sun exposure while keeping your routine simple and comfortable.";
+
+const defaultFeatures = [
   "Daily Sun Protection",
   "Lightweight Non-Sticky Feel",
   "No Heavy White Cast",
   "Skin-Comfort Formula",
   "Made for Humid Days",
   "Easy Routine Fit",
-];
-
-const description =
-  "Helps protect your skin from everyday sun exposure while keeping your routine simple and comfortable.";
+].map((title) => ({ title, desc: defaultDescription }));
 
 const featureImages = [
   {
@@ -54,7 +54,7 @@ function Icon({ name, className }) {
   );
 }
 
-function FeatureItem({ title, isOpen, onOpen }) {
+function FeatureItem({ title, description, isOpen, onOpen }) {
   function handleClick({ currentTarget }) {
     const item = currentTarget.parentElement;
 
@@ -101,7 +101,7 @@ function FeatureItem({ title, isOpen, onOpen }) {
   );
 }
 
-function FeatureControls({ activeIndex, onChange }) {
+function FeatureControls({ activeIndex, total, onChange }) {
   const buttons = [
     { name: "up", label: "Previous feature", index: activeIndex - 1 },
     { name: "down", label: "Next feature", index: activeIndex + 1 },
@@ -114,7 +114,7 @@ function FeatureControls({ activeIndex, onChange }) {
           key={name}
           type="button"
           aria-label={label}
-          disabled={!features[index]}
+          disabled={index < 0 || index >= total}
           onClick={() => onChange(index)}
           className="flex size-6 items-center justify-center rounded-full bg-white text-[#292929] shadow-[0_2px_10px_rgba(0,0,0,0.08)] transition-opacity duration-300 disabled:opacity-40 xl:size-[3cqw]"
         >
@@ -125,9 +125,10 @@ function FeatureControls({ activeIndex, onChange }) {
   );
 }
 
-export default function InsideFormula({ data }) {
+export default function InsideFormula({ data, benefits = [] }) {
   const [activeIndex, setActiveIndex] = useState(null);
   const isOpen = activeIndex !== null;
+  const features = benefits.length > 0 ? benefits : defaultFeatures;
 
   return (
     <section className="py-8 md:bg-white md:py-12 xl:py-0">
@@ -188,10 +189,11 @@ export default function InsideFormula({ data }) {
               data-open={isOpen}
               className="no-scrollbar absolute inset-x-0 bottom-[12%] flex snap-x snap-mandatory items-end gap-2 overflow-x-auto px-4 transition-transform duration-500 md:inset-x-auto md:inset-y-0 md:left-[5%] md:flex-col md:items-start md:justify-center md:gap-[1.9cqw] md:overflow-visible md:px-0 md:data-[open=true]:translate-x-[4cqw] xl:left-[4cqw] xl:gap-[2cqw] xl:data-[open=true]:translate-x-[5cqw]"
             >
-              {features.map((title, index) => (
+              {features.map(({ title, desc }, index) => (
                 <FeatureItem
                   key={title}
                   title={title}
+                  description={desc}
                   isOpen={activeIndex === index}
                   onOpen={() => setActiveIndex(index)}
                 />
@@ -202,6 +204,7 @@ export default function InsideFormula({ data }) {
               <>
                 <FeatureControls
                   activeIndex={activeIndex}
+                  total={features.length}
                   onChange={setActiveIndex}
                 />
 

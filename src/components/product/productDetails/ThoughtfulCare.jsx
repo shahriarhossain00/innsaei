@@ -2,17 +2,29 @@ import Image from "next/image";
 import { libreBaskervilleSemiBold } from "@/app/fonts";
 import ExploreLink from "@/components/ui/ExploreLink";
 import SectionHeading from "@/components/ui/SectionHeading";
+import {
+  getFeatureHighlights,
+  getProductProcess,
+  withDefaults,
+} from "@/services/api";
 
-const steps = [
-  "Skin Research",
-  "Ingredient\nSelection",
-  "Formula Design",
-  "Texture Testing",
-  "Quality Check",
-  "Daily Protection",
-];
+const defaultProcess = {
+  title: "Thoughtfully Developed",
+  subtitle: "For Everyday Sun Care",
+  description:
+    "A lightweight protective mist infused with refreshing botanical extracts to help keep hair feeling cool, soft, and beautifully revitalized throughout the day—especially after sun exposure and outdoor moments.",
+  step_title1: "Skin Research",
+  step_title2: "Ingredient\nSelection",
+  step_title3: "Formula Design",
+  step_title4: "Texture Testing",
+  step_title5: "Quality Check",
+  step_title6: "Daily Protection",
+};
 
-const benefits = [
+const mobileDescription =
+  "Everyday skincare made with premium\nIngredients for soft, fresh, & healthy-looking skin";
+
+const defaultBenefits = [
   {
     title: "Hydration",
     icon: "/icons/hydration.svg",
@@ -40,32 +52,47 @@ const benefits = [
   },
 ];
 
-export default function ThoughtfulCare() {
+function getBenefitItems(highlights) {
+  const items = highlights.flatMap((highlight) =>
+    [1, 2, 3, 4, 5].map((number) => ({
+      title: highlight["title" + number],
+      icon: highlight["icon" + number],
+      description: highlight["description" + number],
+    })),
+  );
+  const benefits = items.filter(({ title, icon }) => title && icon);
+
+  return benefits.length > 0 ? benefits : defaultBenefits;
+}
+
+export default async function ThoughtfulCare() {
+  const [data, highlights] = await Promise.all([
+    getProductProcess(),
+    getFeatureHighlights(),
+  ]);
+  const content = withDefaults(data, defaultProcess);
+  const benefits = getBenefitItems(highlights);
+  const steps = [1, 2, 3, 4, 5, 6].map(
+    (number) => content["step_title" + number],
+  );
+
   return (
     <section>
       <div className="site-container @container">
         <div className="py-8 xl:pt-[11cqw] xl:pb-[8.5cqw]">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <SectionHeading
-              title="Thoughtfully Developed"
-              accent="For Everyday Sun Care"
-            />
+            <SectionHeading title={content.title} accent={content.subtitle} />
 
             <p className="hidden w-[252px] text-right text-xs leading-4 tracking-[-0.02em] text-[#2A313A] md:block xl:w-[32cqw] xl:text-[1.125cqw] xl:leading-[1.3]">
-              A lightweight protective mist infused with refreshing botanical
-              extracts to help keep hair feeling cool, soft, and beautifully
-              revitalized throughout the day—especially after sun exposure and
-              outdoor moments.
+              {content.description}
             </p>
 
             <div className="flex flex-col items-start gap-3 md:hidden">
-              <p className="text-sm leading-[22px] tracking-[-0.02em] text-[#2A313A]">
-                Everyday skincare made with premium
-                <br />
-                Ingredients for soft, fresh, &amp; healthy-looking skin
+              <p className="text-sm leading-[22px] tracking-[-0.02em] whitespace-pre-line text-[#2A313A]">
+                {data?.description || mobileDescription}
               </p>
 
-              <ExploreLink />
+              <ExploreLink text={data?.cta_text} href={data?.cta_url} />
             </div>
           </div>
 

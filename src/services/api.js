@@ -31,6 +31,10 @@ export function withDefaults(data, defaults) {
   );
 }
 
+function getProductList(path, productId) {
+  return productId ? getList(path + "?product_id=" + productId) : [];
+}
+
 export const getNavbarLogo = () => getSection("navbar-logo/");
 export const getNavbarMenu = () => getList("navbar/");
 export const getHero = () => getSection("hero/");
@@ -47,3 +51,11 @@ export const getSkinTypes = () => getList("skin-type/");
 export const getIngredients = () => getList("ingredients/");
 export const getPromoImage = () => getSection("product-page-promo-image/");
 export const getBenefitHeading = () => getSection("products-benifit-heading/");
+export const getBenefits = (productId) =>
+  getProductList("products-benifit-content/", productId);
+export const getProductHero = async (productId) =>
+  (await getProductList("products-brand-hero/", productId))[0];
+export const getStoreLogos = () => getList("find-us/");
+export const getProductProcess = () => getSection("product-process/");
+export const getFeatureHighlights = () => getList("feature-highlight-view/");
+export const getRelatedHeading = () => getSection("related-product-heading/");
