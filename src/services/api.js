@@ -65,3 +65,7 @@ export const getFaqs = (productId) =>
   getList("faq-content/" + (productId ? "?product__id=" + productId : ""));
 export const getBrandStoryHero = () => getSection("brand-story-hero/");
 export const getSkincareStats = () => getSection("provide-skincare/");
+export const getOurStory = () => getSection("our-story-section/");
+export const getInnovatingSection = () => getSection("innovating-section/");
+export const getNetworksHeading = () => getSection("networks-section/");
+export const getNetworks = () => getList("networks-content/");

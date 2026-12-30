@@ -2,7 +2,19 @@ import Image from "next/image";
 import Link from "next/link";
 import { libreBaskerville } from "@/app/fonts";
 import PrimaryButton from "@/components/ui/PrimaryButton";
+import { getInnovatingSection, withDefaults } from "@/services/api";
 import GalleryTiles from "./GalleryTiles";
+
+const defaultContent = {
+  heading: "Innovating For",
+  heading_italic: "Skin That Glows",
+  description:
+    "Webflow is a powerful visual development platform that allows designers to build fully responsive websites without writing a single line of code.",
+  primary_cta_text: "Explore Products",
+  primary_cta_link: "/product",
+  secondary_cta_text: "Contact Us",
+  secondary_cta_link: "/contact",
+};
 
 function GalleryDecoration() {
   return (
@@ -25,21 +37,21 @@ function GalleryDecoration() {
   );
 }
 
-function GalleryActions() {
+function GalleryActions({ content }) {
   return (
     <div
       data-reveal
       className="mt-8 grid w-full max-w-[364px] grid-cols-2 gap-4 max-xl:*:w-full max-xl:*:min-w-0 max-xl:*:justify-center max-xl:*:gap-1.5! max-xl:*:px-2! max-xl:*:whitespace-nowrap max-md:*:text-sm! xl:mt-10 xl:flex xl:w-auto xl:max-w-none xl:flex-wrap xl:items-center xl:justify-center xl:gap-6"
     >
-      <PrimaryButton href="/product">
-        Explore Products
+      <PrimaryButton href={content.primary_cta_link}>
+        {content.primary_cta_text}
       </PrimaryButton>
 
       <Link
-        href="/contact"
+        href={content.secondary_cta_link}
         className="text-link inline-flex h-11 min-w-[180px] items-center justify-center gap-3 rounded-lg border-[1.5px] border-[#E5E5E5] bg-gradient-to-b from-[#E8E8E8] to-white px-6 text-base font-medium tracking-[-0.02em] text-[#1A1A1A] shadow-[0_4px_4px_rgba(186,186,186,0.2)] max-md:px-3 hover:shadow-[0_10px_24px_rgba(0,0,0,0.12)] md:h-12 xl:h-14 xl:w-[213px] xl:text-lg"
       >
-        Contact Us
+        {content.secondary_cta_text}
         <span aria-hidden="true" className="text-xl leading-none">
           →
         </span>
@@ -81,7 +93,9 @@ function GalleryCollage() {
   );
 }
 
-export default function BrandStoryGallerySection() {
+export default async function BrandStoryGallerySection() {
+  const data = await getInnovatingSection();
+  const content = withDefaults(data, defaultContent);
   return (
     <section className="relative w-full overflow-hidden bg-white pt-8 pb-6 max-xl:bg-[radial-gradient(circle_at_100%_12%,rgba(208,234,250,0.45),transparent_42%)] md:pb-10 xl:pt-[140px] xl:pb-[min(5.15625vw,99px)]">
       <GalleryDecoration />
@@ -90,23 +104,21 @@ export default function BrandStoryGallerySection() {
         <div className="mx-auto flex max-w-[1000px] flex-col items-center text-center">
           <div data-reveal>
             <h2 className="text-2xl leading-[1.3] font-semibold tracking-[-0.02em] text-[#14153D] md:text-[32px] md:leading-[1.3] xl:text-[clamp(32px,3.125vw,60px)]">
-              Innovating For
+              {content.heading}
             </h2>
 
             <p
               className={`${libreBaskerville.className} text-[28px] leading-[1.3] text-[#14153D] italic md:text-4xl md:leading-[1.3] xl:text-[clamp(38px,3.75vw,72px)] xl:tracking-[-0.03em]`}
             >
-              Skin That Glows
+              {content.heading_italic}
             </p>
           </div>
 
           <p className="mt-3 max-w-[415px] text-sm leading-5 text-[#475263] xl:mt-5 xl:max-w-[800px] xl:text-[18px] xl:leading-7">
-            Webflow is a powerful visual development platform that allows
-            designers to build fully responsive websites without writing a
-            single line of code.
+            {content.description}
           </p>
 
-          <GalleryActions />
+          <GalleryActions content={content} />
         </div>
 
         <GalleryTiles />

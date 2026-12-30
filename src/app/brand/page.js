@@ -5,8 +5,13 @@ import BrandStoryStatsSection from "@/components/brand-story/BrandStoryStatsSect
 import BrandStoryAboutSection from "@/components/brand-story/BrandStoryAboutSection";
 import BrandStoryGallerySection from "@/components/brand-story/BrandStoryGallerySection";
 import BrandStoryNetworksSection from "@/components/brand-story/BrandStoryNetworksSection";
+import { getNetworks, getNetworksHeading } from "@/services/api";
 
-export default function BrandStoryPage() {
+export default async function BrandStoryPage() {
+  const [networksHeading, networks] = await Promise.all([
+    getNetworksHeading(),
+    getNetworks(),
+  ]);
   return (
     <>
       <main className="relative flex-1 bg-[#FBFFF6]">
@@ -29,7 +34,7 @@ export default function BrandStoryPage() {
         <BrandStoryStatsSection />
         <BrandStoryAboutSection />
         <BrandStoryGallerySection />
-        <BrandStoryNetworksSection />
+        <BrandStoryNetworksSection data={networksHeading} items={networks} />
 
         <div
           aria-hidden="true"

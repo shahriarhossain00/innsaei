@@ -5,21 +5,27 @@ import { useRef, useState } from "react";
 import SectionHeading from "@/components/ui/SectionHeading";
 import ChevronIcon from "@/components/ui/ChevronIcon";
 import { libreBaskervilleRegular, libreBaskervilleMedium } from "@/app/fonts";
+import { withDefaults } from "@/services/api";
 
-const networks = [
+const defaultContent = {
+  heading: "Creating",
+  heading_italic: "Stronger Networks",
+  description:
+    "Innsaei continues to expand through strategic partnerships, collaborative meetings, and meaningful agreements with trusted brands and leading super shops.",
+};
+
+const defaultNetworks = [
   {
     image: "/images/brand-story/network-arogga.png",
-    title: "Celebrating 2 years success with Arogga",
+    heading: "Celebrating 2 years success with Arogga",
     description:
       "Innsaei collaborates with Korean skincare researchers, visual artists, wellness creators, and beauty professionals",
-    alt: "Innsaei celebrating its partnership with Arogga",
   },
   {
     image: "/images/brand-story/network-partnership.png",
-    title: "Building stronger partnerships",
+    heading: "Building stronger partnerships",
     description:
       "Innsaei continues to build meaningful relationships with trusted partners and leading retailers.",
-    alt: "Innsaei business partnership meeting",
   },
 ];
 
@@ -49,7 +55,7 @@ function NetworkCard({ item, onOpen }) {
       <div className="concern-image relative aspect-square w-full overflow-hidden rounded-xl">
         <Image
           src={item.image}
-          alt={item.alt}
+          alt={item.heading}
           fill
           draggable={false}
           sizes="(min-width: 1920px) 600px, (min-width: 1280px) 31.25vw, 80vw"
@@ -62,7 +68,7 @@ function NetworkCard({ item, onOpen }) {
           <h3
             className={`${libreBaskervilleMedium.className} text-base leading-[1.3] tracking-[-0.02em] text-[#1A1A1A] md:text-sm lg:text-lg xl:text-[clamp(18px,1.5cqw,24px)]`}
           >
-            {item.title}
+            {item.heading}
           </h3>
 
           <p className="text-sm leading-5 tracking-[-0.02em] text-[#5B6A7E] md:max-xl:line-clamp-2 xl:text-base xl:leading-[26px]">
@@ -73,7 +79,7 @@ function NetworkCard({ item, onOpen }) {
         <button
           type="button"
           onClick={onOpen}
-          aria-label={`View ${item.title}`}
+          aria-label={"View " + item.heading}
           aria-haspopup="dialog"
           className="formula-pill flex size-8 shrink-0 items-center justify-center rounded-full bg-[#00A14B] xl:size-10 text-white hover:bg-[#007F3B]"
         >
@@ -101,7 +107,7 @@ function NetworkPreview({ dialogRef, item }) {
   return (
     <dialog
       ref={dialogRef}
-      aria-label={item?.title || "Partnership image preview"}
+      aria-label={item?.heading || "Partnership image preview"}
       onClick={(event) => {
         if (event.target === event.currentTarget) {
           dialogRef.current?.close();
@@ -113,7 +119,7 @@ function NetworkPreview({ dialogRef, item }) {
         <div className="relative">
           <Image
             src={item.image}
-            alt={item.alt}
+            alt={item.heading}
             width={800}
             height={800}
             className="max-h-[80vh] w-full rounded-xl object-contain"
@@ -133,7 +139,10 @@ function NetworkPreview({ dialogRef, item }) {
   );
 }
 
-export default function BrandStoryNetworksSection() {
+export default function BrandStoryNetworksSection({ data, items = [] }) {
+  const content = withDefaults(data, defaultContent);
+  const networks = items.length > 0 ? items : defaultNetworks;
+
   const sliderRef = useRef(null);
   const dialogRef = useRef(null);
   const dragRef = useRef(null);
@@ -264,16 +273,14 @@ export default function BrandStoryNetworksSection() {
           <div className="flex flex-col items-start justify-between gap-6 md:h-full xl:h-[37.5cqw] xl:gap-10">
             <div className="flex flex-col items-start gap-3 xl:gap-6">
               <SectionHeading
-                title="Creating"
-                accent="Stronger Networks"
+                title={content.heading}
+                accent={content.heading_italic}
                 relaxed
                 className="md:max-xl:whitespace-nowrap md:max-xl:[&>span:first-child]:text-2xl md:max-xl:[&>span:last-child]:text-[32px]"
               />
 
               <p className="max-w-[473px] text-sm leading-5 font-normal tracking-[-0.02em] text-[#2A313A] xl:text-[18px] xl:leading-[1.5] xl:tracking-[-0.03em]">
-                Innsaei continues to expand through strategic partnerships,
-                collaborative meetings, and meaningful agreements with trusted
-                brands and leading super shops.
+                {content.description}
               </p>
             </div>
 
